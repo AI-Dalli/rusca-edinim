@@ -990,6 +990,31 @@ async function copyProgressJson() {
   }
 }
 
+async function handleImportJsonFile(ev) {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  try {
+    const raw = await file.text();
+    const parsed = JSON.parse(raw);
+    const res = await store.importProgressBackup(parsed);
+    refreshAppState();
+    await loadEpisode(state.currentEpisodeId, false);
+    const c = res.counts;
+    const summaryTxt = `${c.words} kelime, ${c.daily} gün, ${c.runs} bölüm, ${c.notes} not`;
+    if (res.uploadedToCloud) {
+      showToast(`Buluta yüklendi ✓ (${summaryTxt})`);
+      closeAuthModal();
+    } else {
+      showToast(`Bu cihaza yüklendi (${summaryTxt}). Buluta aktarmak için giriş yap.`);
+      openAuthModal();
+    }
+  } catch (err) {
+    showToast((err && err.message) || "JSON dosyası okunamadı.");
+  } finally {
+    els.importJsonFile.value = "";
+  }
+}
+
 function openAuthModal() {
   els.authError.hidden = true;
   els.authError.textContent = "";
@@ -1168,6 +1193,9 @@ function bindEvents() {
 
   els.btnCompleteEpisode.addEventListener("click", completeEpisode);
   els.btnAnalyzeText.addEventListener("click", analyzeText);
+  els.btnImportJson.addEventListener("click", () => els.importJsonFile.click());
+  els.authImportJsonBtn.addEventListener("click", () => els.importJsonFile.click());
+  els.importJsonFile.addEventListener("change", handleImportJsonFile);
   els.btnExportJson.addEventListener("click", downloadProgressJson);
   els.btnCopyJson.addEventListener("click", copyProgressJson);
 
@@ -1240,6 +1268,8 @@ async function init() {
     ["ytVideosList", "yt-videos-list"],
     ["analyzeInput", "analyze-input"],
     ["btnAnalyzeText", "btn-analyze-text"],
+    ["btnImportJson", "btn-import-json"],
+    ["importJsonFile", "import-json-file"],
     ["btnExportJson", "btn-export-json"],
     ["btnCopyJson", "btn-copy-json"],
     ["btnFillSample", "btn-fill-sample"],
@@ -1265,6 +1295,7 @@ async function init() {
     ["authSubmitBtn", "auth-submit-btn"],
     ["authUserEmail", "auth-user-email"],
     ["authCloudStatus", "auth-cloud-status"],
+    ["authImportJsonBtn", "auth-import-json-btn"],
     ["authLogoutBtn", "auth-logout-btn"],
     ["toast", "toast"],
     ["audioEl", "audio-el"],

@@ -199,8 +199,10 @@
         <div class="panel-head-row">
           <h2>Metin Ölç (Doruk %95–%98 Testi)</h2>
           <div class="export-actions">
+            <button class="outline-btn" id="btn-import-json" type="button">↑ JSON Yükle</button>
             <button class="outline-btn" id="btn-export-json" type="button">↓ İlerlemeyi İndir (JSON)</button>
             <button class="outline-btn" id="btn-copy-json" type="button">Kopyala</button>
+            <input id="import-json-file" type="file" accept="application/json,.json" hidden />
           </div>
         </div>
         <p class="muted small">
@@ -285,6 +287,7 @@
           <strong id="auth-user-email">—</strong>
           <div class="muted small" id="auth-cloud-status" style="margin-top:4px;">Senkronize</div>
         </div>
+        <button class="primary-btn auth-submit" id="auth-import-json-btn" type="button" style="margin-bottom:8px;">↑ Yerel Veriyi Yükle (.json)</button>
         <button class="outline-btn auth-logout-btn" id="auth-logout-btn" type="button">Çıkış Yap</button>
       </div>
     </div>

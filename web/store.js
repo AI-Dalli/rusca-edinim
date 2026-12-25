@@ -980,6 +980,248 @@ class AppStore {
     return this.getAppState();
   }
 
+  async importProgressBackup(payload) {
+    if (!payload || typeof payload !== "object") {
+      throw new Error("Geçersiz JSON dosyası.");
+    }
+
+    const now = nowIso();
+    const isFullBackup =
+      payload.format === "rusca-edinim-backup-v1" ||
+      (payload.words && typeof payload.words === "object") ||
+      (payload.daily && typeof payload.daily === "object");
+
+    // 1. Merge profile
+    const nextProfile = {
+      goalMin: clampInt(
+        (payload.profile && payload.profile.goalMin) ||
+          (this.progress.profile && this.progress.profile.goalMin) ||
+          DAILY_GOAL_MIN,
+        1,
+        600
+      ),
+      schemaVersion: 1,
+      updatedAt: now,
+    };
+    this.progress.profile = nextProfile;
+
+    // 2. Merge words (idempotent max counters, 'known' sticky)
+    const incomingWords = [];
+    if (payload.words && typeof payload.words === "object" && !Array.isArray(payload.words)) {
+      Object.entries(payload.words).forEach(([k, w]) => {
+        if (w && typeof w === "object") {
+          incomingWords.push({ ...w, lemma: w.lemma || k });
+        }
+      });
+    } else if (Array.isArray(payload.learning_words_top)) {
+      payload.learning_words_top.forEach((w) => {
+        if (w && typeof w === "object" && w.lemma) incomingWords.push(w);
+      });
+    }
+
+    const changedWords = [];
+    for (const rawW of incomingWords) {
+      const lemma = safeDocId(normalizeWord(rawW.lemma));
+      if (!lemma) continue;
+      const inStatus = VALID_STATUSES.has(rawW.status) ? rawW.status : "learning";
+      const inEnc = clampInt(rawW.encounters, 0, 100000);
+      const inClicks = clampInt(rawW.clicks, 0, 100000);
+      const inTr = clipStr(rawW.sample_tr, 300);
+      const inSeen = clipStr(rawW.last_seen || now, 64);
+      const prev = this.progress.words[lemma];
+      let merged;
+      if (!prev) {
+        merged = {
+          lemma,
+          status: inStatus,
+          encounters: inEnc,
+          clicks: inClicks,
+          sample_tr: inTr,
+          last_seen: inSeen,
+        };
+      } else {
+        const prevStatus = VALID_STATUSES.has(prev.status) ? prev.status : "learning";
+        const mergedStatus =
+          prevStatus === "known" || inStatus === "known"
+            ? "known"
+            : prevStatus === "learning" || inStatus === "learning"
+            ? "learning"
+            : "new";
+        const prevSeen = clipStr(prev.last_seen, 64);
+        merged = {
+          lemma,
+          status: mergedStatus,
+          encounters: Math.max(clampInt(prev.encounters, 0, 100000), inEnc),
+          clicks: Math.max(clampInt(prev.clicks, 0, 100000), inClicks),
+          sample_tr: clipStr(prev.sample_tr, 300) || inTr,
+          last_seen: inSeen >= prevSeen ? inSeen : prevSeen,
+        };
+      }
+      this.progress.words[lemma] = merged;
+      changedWords.push(this._sanitizedWordDoc(merged));
+    }
+
+    // 3. Merge daily activity (idempotent max per day)
+    const changedDays = [];
+    if (payload.daily && typeof payload.daily === "object" && !Array.isArray(payload.daily)) {
+      Object.entries(payload.daily).forEach(([dayKey, rec]) => {
+        if (!rec || typeof rec !== "object") return;
+        const cleanDay = clipStr(rec.day || dayKey, 10);
+        if (!DAY_RE.test(cleanDay)) return;
+        const prev = this.progress.daily[cleanDay];
+        const merged = this._sanitizedDailyDoc(cleanDay, {
+          day: cleanDay,
+          reading_sec: Math.max(
+            clampInt(prev && prev.reading_sec, 0, 86400),
+            clampInt(rec.reading_sec, 0, 86400)
+          ),
+          video_sec: Math.max(
+            clampInt(prev && prev.video_sec, 0, 86400),
+            clampInt(rec.video_sec, 0, 86400)
+          ),
+          updatedAt: now,
+        });
+        this.progress.daily[cleanDay] = merged;
+        changedDays.push(merged);
+      });
+    }
+
+    // 4. Merge episode_runs (deduplicated)
+    const existingRunKeys = new Set(
+      (this.progress.episode_runs || []).map(
+        (r) => `${clipStr(r.episode_id, 40)}|${clipStr(r.created_at, 64)}`
+      )
+    );
+    const incomingRuns = Array.isArray(payload.episode_runs)
+      ? payload.episode_runs
+      : Array.isArray(payload.recent_episode_runs)
+      ? payload.recent_episode_runs
+      : [];
+    const newRuns = [];
+    for (const r of incomingRuns) {
+      if (!r || typeof r !== "object") continue;
+      const epId = clipStr(r.episode_id, 40);
+      const createdAt = clipStr(r.created_at || now, 64);
+      if (!epId) continue;
+      const key = `${epId}|${createdAt}`;
+      if (existingRunKeys.has(key)) continue;
+      existingRunKeys.add(key);
+      const cleanRun = {
+        episode_id: epId,
+        pass_mode: clipStr(r.pass_mode || "bilingual", 30),
+        duration_sec: clampInt(r.duration_sec, 0, 14400),
+        difficulty: clipStr(r.difficulty, 30),
+        note: clipStr(r.note, 2000),
+        created_at: createdAt,
+      };
+      this.progress.episode_runs.push(cleanRun);
+      newRuns.push(cleanRun);
+    }
+
+    // 5. Merge video_logs (deduplicated)
+    const existingVidKeys = new Set(
+      (this.progress.video_logs || []).map(
+        (v) => `${clipStr(v.video_id, 40)}|${clipStr(v.created_at, 64)}`
+      )
+    );
+    const incomingVids = Array.isArray(payload.video_logs) ? payload.video_logs : [];
+    const newVids = [];
+    for (const v of incomingVids) {
+      if (!v || typeof v !== "object") continue;
+      const vidId = clipStr(v.video_id, 40);
+      const createdAt = clipStr(v.created_at || now, 64);
+      if (!vidId) continue;
+      const key = `${vidId}|${createdAt}`;
+      if (existingVidKeys.has(key)) continue;
+      existingVidKeys.add(key);
+      const cleanVid = {
+        video_id: vidId,
+        title: clipStr(v.title || "Video", 300),
+        duration_min: clampInt(v.duration_min, 1, 300),
+        created_at: createdAt,
+      };
+      this.progress.video_logs.push(cleanVid);
+      newVids.push(cleanVid);
+    }
+
+    // 6. Merge notes (deduplicated)
+    const existingNoteKeys = new Set(
+      (this.progress.notes || []).map(
+        (n) => `${clipStr(n.episode_id, 40)}|${clipStr(n.created_at, 64)}|${clipStr(n.note, 2000)}`
+      )
+    );
+    const incomingNotes = Array.isArray(payload.notes)
+      ? payload.notes
+      : Array.isArray(payload.recent_notes)
+      ? payload.recent_notes
+      : [];
+    const newNotes = [];
+    for (const n of incomingNotes) {
+      if (!n || typeof n !== "object") continue;
+      const noteText = clipStr(n.note, 2000);
+      if (!noteText) continue;
+      const epId = clipStr(n.episode_id, 40);
+      const createdAt = clipStr(n.created_at || now, 64);
+      const key = `${epId}|${createdAt}|${noteText}`;
+      if (existingNoteKeys.has(key)) continue;
+      existingNoteKeys.add(key);
+      const cleanNote = {
+        episode_id: epId,
+        note: noteText,
+        created_at: createdAt,
+      };
+      this.progress.notes.push(cleanNote);
+      newNotes.push(cleanNote);
+    }
+
+    if (!isFullBackup && changedWords.length === 0 && newRuns.length === 0 && newNotes.length === 0) {
+      throw new Error("Bu JSON dosyasında içe aktarılacak veri bulunamadı.");
+    }
+
+    this._persistLocal();
+
+    let uploadedToCloud = false;
+    if (this.currentUser && fbDb) {
+      const uid = this.currentUser.uid;
+      const batchOps = [[doc(fbDb, "users", uid, "profile", "main"), nextProfile]];
+      for (const w of changedWords) {
+        batchOps.push([doc(fbDb, "users", uid, "words", w.lemma), w]);
+      }
+      for (const d of changedDays) {
+        batchOps.push([doc(fbDb, "users", uid, "daily", d.day), d]);
+      }
+      for (let i = 0; i < batchOps.length; i += 400) {
+        const batch = writeBatch(fbDb);
+        for (const [ref, data] of batchOps.slice(i, i + 400)) {
+          batch.set(ref, data, { merge: true });
+        }
+        await batch.commit();
+      }
+      const addWrites = [
+        ...newRuns.map((r) => addDoc(collection(fbDb, "users", uid, "episode_runs"), r)),
+        ...newVids.map((v) => addDoc(collection(fbDb, "users", uid, "video_logs"), v)),
+        ...newNotes.map((n) => addDoc(collection(fbDb, "users", uid, "notes"), n)),
+      ];
+      if (addWrites.length) {
+        await Promise.all(addWrites);
+      }
+      this.cloudStatus = "synced";
+      this._persistLocal();
+      uploadedToCloud = true;
+    }
+
+    return {
+      uploadedToCloud,
+      counts: {
+        words: changedWords.length,
+        daily: changedDays.length,
+        runs: newRuns.length,
+        videos: newVids.length,
+        notes: newNotes.length,
+      },
+    };
+  }
+
   exportProgressReport() {
     const summary = this.getSummary();
     const grouped = this.getWordsGrouped();
@@ -987,8 +1229,15 @@ class AppStore {
       .sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")))
       .slice(0, 30);
     return {
+      format: "rusca-edinim-backup-v1",
       generated_at: nowIso(),
       storage_mode: this.currentUser ? "firebase-firestore" : "local-guest",
+      profile: this.progress.profile,
+      words: this.progress.words,
+      daily: this.progress.daily,
+      episode_runs: this.progress.episode_runs,
+      video_logs: this.progress.video_logs,
+      notes: this.progress.notes,
       summary,
       learning_words_top: grouped.learning.slice(0, 80),
       known_words_count: grouped.known.length,
