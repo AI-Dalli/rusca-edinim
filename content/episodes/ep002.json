@@ -1,0 +1,374 @@
+{
+  "id": "ep002",
+  "number": 2,
+  "series": "Мину́та вперёд",
+  "series_tr": "Bir Dakika İleri",
+  "title_ru": "Ко́фе и вре́мя",
+  "title_tr": "Kahve ve Zaman",
+  "level": "Seviye 1 (A0)",
+  "social_focus": "Kafede buluşma, sipariş verme, soru sorma ve tekrar",
+  "sentences": [
+    {
+      "id": 1,
+      "ru_stressed": "Че́рез час я иду́ в кафе́. Там меня́ ждёт А́нна.",
+      "ru": "Через час я иду в кафе. Там меня ждёт Анна.",
+      "tr": "Bir saat sonra kafeye gidiyorum. Orada Anna beni bekliyor.",
+      "gloss": {
+        "через": {"lemma": "через", "tr": "sonra (süre için)"},
+        "час": {"lemma": "час", "tr": "bir saat"},
+        "я": {"lemma": "я", "tr": "ben"},
+        "иду": {"lemma": "идти", "tr": "gidiyorum (yürüyerek)"},
+        "в": {"lemma": "в", "tr": "-e / içine"},
+        "кафе": {"lemma": "кафе", "tr": "kafe"},
+        "там": {"lemma": "там", "tr": "orada"},
+        "меня": {"lemma": "я", "tr": "beni"},
+        "ждёт": {"lemma": "ждать", "tr": "bekliyor"},
+        "анна": {"lemma": "анна", "tr": "Anna (isim)"}
+      }
+    },
+    {
+      "id": 2,
+      "ru_stressed": "На у́лице всё ещё идёт си́льный дождь.",
+      "ru": "На улице всё ещё идёт сильный дождь.",
+      "tr": "Sokakta hâlâ şiddetli yağmur yağıyor.",
+      "gloss": {
+        "на": {"lemma": "на", "tr": "-de"},
+        "улице": {"lemma": "улица", "tr": "sokakta"},
+        "всё": {"lemma": "всё", "tr": "hâlâ (всё ещё = hâlâ)"},
+        "ещё": {"lemma": "ещё", "tr": "daha / hâlâ"},
+        "идёт": {"lemma": "идти", "tr": "yağıyor (идёт дождь = yağmur yağıyor)"},
+        "сильный": {"lemma": "сильный", "tr": "şiddetli"},
+        "дождь": {"lemma": "дождь", "tr": "yağmur"}
+      }
+    },
+    {
+      "id": 3,
+      "ru_stressed": "«Приве́т! Как дела́?» — говорю́ я.",
+      "ru": "«Привет! Как дела?» — говорю я.",
+      "tr": "\"Selam! Nasılsın?\" diyorum.",
+      "gloss": {
+        "привет": {"lemma": "привет", "tr": "selam"},
+        "как": {"lemma": "как", "tr": "nasıl"},
+        "дела": {"lemma": "дело", "tr": "işler (как дела́ = nasılsın?)"},
+        "говорю": {"lemma": "говорить", "tr": "söylüyorum / diyorum"},
+        "я": {"lemma": "я", "tr": "ben"}
+      }
+    },
+    {
+      "id": 4,
+      "ru_stressed": "«Хорошо́, спаси́бо! А ты как?» — отвеча́ет А́нна.",
+      "ru": "«Хорошо, спасибо! А ты как?» — отвечает Анна.",
+      "tr": "\"İyiyim, teşekkürler! Ya sen nasılsın?\" diye cevap veriyor Anna.",
+      "gloss": {
+        "хорошо": {"lemma": "хорошо", "tr": "iyi"},
+        "спасибо": {"lemma": "спасибо", "tr": "teşekkürler"},
+        "а": {"lemma": "а", "tr": "peki / ya"},
+        "ты": {"lemma": "ты", "tr": "sen"},
+        "как": {"lemma": "как", "tr": "nasıl"},
+        "отвечает": {"lemma": "отвечать", "tr": "cevap veriyor"},
+        "анна": {"lemma": "анна", "tr": "Anna"}
+      }
+    },
+    {
+      "id": 5,
+      "ru_stressed": "Мы сади́мся за ма́ленький стол у окна́.",
+      "ru": "Мы садимся за маленький стол у окна.",
+      "tr": "Pencere kenarındaki küçük masaya oturuyoruz.",
+      "gloss": {
+        "мы": {"lemma": "мы", "tr": "biz"},
+        "садимся": {"lemma": "садиться", "tr": "oturuyoruz"},
+        "за": {"lemma": "за", "tr": "-e (masaya)"},
+        "маленький": {"lemma": "маленький", "tr": "küçük"},
+        "стол": {"lemma": "стол", "tr": "masa"},
+        "у": {"lemma": "у", "tr": "yanında"},
+        "окна": {"lemma": "окно", "tr": "pencerenin"}
+      }
+    },
+    {
+      "id": 6,
+      "ru_stressed": "Я прошу́ официа́нта: «Два горя́чих ко́фе, пожа́луйста».",
+      "ru": "Я прошу официанта: «Два горячих кофе, пожалуйста».",
+      "tr": "Garsondan rica ediyorum: \"İki sıcak kahve, lütfen.\"",
+      "gloss": {
+        "я": {"lemma": "я", "tr": "ben"},
+        "прошу": {"lemma": "просить", "tr": "rica ediyorum / istiyorum"},
+        "официанта": {"lemma": "официант", "tr": "garsondan"},
+        "два": {"lemma": "два", "tr": "iki"},
+        "горячих": {"lemma": "горячий", "tr": "sıcak"},
+        "кофе": {"lemma": "кофе", "tr": "kahve"},
+        "пожалуйста": {"lemma": "пожалуйста", "tr": "lütfen"}
+      }
+    },
+    {
+      "id": 7,
+      "ru_stressed": "«И оди́н чай, пожа́луйста», — добавля́ет А́нна.",
+      "ru": "«И один чай, пожалуйста», — добавляет Анна.",
+      "tr": "\"Ve bir çay, lütfen,\" diye ekliyor Anna.",
+      "gloss": {
+        "и": {"lemma": "и", "tr": "ve"},
+        "один": {"lemma": "один", "tr": "bir"},
+        "чай": {"lemma": "чай", "tr": "çay"},
+        "пожалуйста": {"lemma": "пожалуйста", "tr": "lütfen"},
+        "добавляет": {"lemma": "добавлять", "tr": "ekliyor"},
+        "анна": {"lemma": "анна", "tr": "Anna"}
+      }
+    },
+    {
+      "id": 8,
+      "ru_stressed": "Я пока́зываю А́нне свой телефо́н.",
+      "ru": "Я показываю Анне свой телефон.",
+      "tr": "Anna'ya telefonumu gösteriyorum.",
+      "gloss": {
+        "я": {"lemma": "я", "tr": "ben"},
+        "показываю": {"lemma": "показывать", "tr": "gösteriyorum"},
+        "анне": {"lemma": "анна", "tr": "Anna'ya"},
+        "свой": {"lemma": "свой", "tr": "kendi (benim)"},
+        "телефон": {"lemma": "телефон", "tr": "telefon"}
+      }
+    },
+    {
+      "id": 9,
+      "ru_stressed": "«А́нна, у́тром ты отпра́вила это сообще́ние?»",
+      "ru": "«Анна, утром ты отправила это сообщение?»",
+      "tr": "\"Anna, sabah bu mesajı sen mi gönderdin?\"",
+      "gloss": {
+        "анна": {"lemma": "анна", "tr": "Anna"},
+        "утром": {"lemma": "утро", "tr": "sabah / sabahleyin"},
+        "ты": {"lemma": "ты", "tr": "sen"},
+        "отправила": {"lemma": "отправить", "tr": "gönderdin (kadın için)"},
+        "это": {"lemma": "это", "tr": "bu"},
+        "сообщение": {"lemma": "сообщение", "tr": "mesaj"}
+      }
+    },
+    {
+      "id": 10,
+      "ru_stressed": "Она́ чита́ет и не понима́ет.",
+      "ru": "Она читает и не понимает.",
+      "tr": "Okuyor ve anlamıyor.",
+      "gloss": {
+        "она": {"lemma": "она", "tr": "o (kadın)"},
+        "читает": {"lemma": "читать", "tr": "okuyor"},
+        "и": {"lemma": "и", "tr": "ve"},
+        "не": {"lemma": "не", "tr": "olumsuzluk"},
+        "понимает": {"lemma": "понимать", "tr": "anlıyor"}
+      }
+    },
+    {
+      "id": 11,
+      "ru_stressed": "«Нет! Я не писа́ла про дождь!»",
+      "ru": "«Нет! Я не писала про дождь!»",
+      "tr": "\"Hayır! Yağmur hakkında yazmadım!\"",
+      "gloss": {
+        "нет": {"lemma": "нет", "tr": "hayır"},
+        "я": {"lemma": "я", "tr": "ben"},
+        "не": {"lemma": "не", "tr": "olumsuzluk"},
+        "писала": {"lemma": "писать", "tr": "yazdım (kadın için)"},
+        "про": {"lemma": "про", "tr": "hakkında"},
+        "дождь": {"lemma": "дождь", "tr": "yağmur"}
+      }
+    },
+    {
+      "id": 12,
+      "ru_stressed": "«У́тром я спала́!» — говори́т она́.",
+      "ru": "«Утром я спала!» — говорит она.",
+      "tr": "\"Sabah uyuyordum!\" diyor.",
+      "gloss": {
+        "утром": {"lemma": "утро", "tr": "sabah"},
+        "я": {"lemma": "я", "tr": "ben"},
+        "спала": {"lemma": "спать", "tr": "uyuyordum (kadın için)"},
+        "говорит": {"lemma": "говорить", "tr": "söylüyor / diyor"},
+        "она": {"lemma": "она", "tr": "o (kadın)"}
+      }
+    },
+    {
+      "id": 13,
+      "ru_stressed": "Я спра́шиваю: «Пра́вда? Но тут твоё и́мя!»",
+      "ru": "Я спрашиваю: «Правда? Но тут твоё имя!»",
+      "tr": "Soruyorum: \"Gerçekten mi? Ama burada senin adın var!\"",
+      "gloss": {
+        "я": {"lemma": "я", "tr": "ben"},
+        "спрашиваю": {"lemma": "спрашивать", "tr": "soruyorum"},
+        "правда": {"lemma": "правда", "tr": "gerçekten mi / doğru mu"},
+        "но": {"lemma": "но", "tr": "ama"},
+        "тут": {"lemma": "тут", "tr": "burada"},
+        "твоё": {"lemma": "твой", "tr": "senin (nötr)"},
+        "имя": {"lemma": "имя", "tr": "isim / ad"}
+      }
+    },
+    {
+      "id": 14,
+      "ru_stressed": "Вдруг игра́ет телефо́н А́нны!",
+      "ru": "Вдруг играет телефон Анны!",
+      "tr": "Birden Anna'nın telefonu çalıyor!",
+      "gloss": {
+        "вдруг": {"lemma": "вдруг", "tr": "birden"},
+        "играет": {"lemma": "играть", "tr": "çalıyor"},
+        "телефон": {"lemma": "телефон", "tr": "telefon"},
+        "анны": {"lemma": "анна", "tr": "Anna'nın"}
+      }
+    },
+    {
+      "id": 15,
+      "ru_stressed": "Но́вое сообще́ние от меня́!",
+      "ru": "Новое сообщение от меня!",
+      "tr": "Benden yeni bir mesaj!",
+      "gloss": {
+        "новое": {"lemma": "новый", "tr": "yeni"},
+        "сообщение": {"lemma": "сообщение", "tr": "mesaj"},
+        "от": {"lemma": "от", "tr": "-den"},
+        "меня": {"lemma": "я", "tr": "benden"}
+      }
+    },
+    {
+      "id": 16,
+      "ru_stressed": "А́нна чита́ет: «Осторо́жно! Горя́чий ко́фе!»",
+      "ru": "Анна читает: «Осторожно! Горячий кофе!»",
+      "tr": "Anna okuyor: \"Dikkat! Sıcak kahve!\"",
+      "gloss": {
+        "анна": {"lemma": "анна", "tr": "Anna"},
+        "читает": {"lemma": "читать", "tr": "okuyor"},
+        "осторожно": {"lemma": "осторожно", "tr": "dikkat / dikkatli ol"},
+        "горячий": {"lemma": "горячий", "tr": "sıcak"},
+        "кофе": {"lemma": "кофе", "tr": "kahve"}
+      }
+    },
+    {
+      "id": 17,
+      "ru_stressed": "Она́ смо́трит на вре́мя: 10:15.",
+      "ru": "Она смотрит на время: 10:15.",
+      "tr": "Saate bakıyor: 10:15.",
+      "gloss": {
+        "она": {"lemma": "она", "tr": "o (kadın)"},
+        "смотрит": {"lemma": "смотреть", "tr": "bakıyor"},
+        "на": {"lemma": "на", "tr": "-e"},
+        "время": {"lemma": "время", "tr": "zaman / saat"}
+      }
+    },
+    {
+      "id": 18,
+      "ru_stressed": "Но на часа́х сейча́с 10:14!",
+      "ru": "Но на часах сейчас 10:14!",
+      "tr": "Ama saat şu an 10:14!",
+      "gloss": {
+        "но": {"lemma": "но", "tr": "ama"},
+        "на": {"lemma": "на", "tr": "-de"},
+        "часах": {"lemma": "часы", "tr": "saatte"},
+        "сейчас": {"lemma": "сейчас", "tr": "şu an"}
+      }
+    },
+    {
+      "id": 19,
+      "ru_stressed": "«Артём, ты это отпра́вил?» — спра́шивает она́.",
+      "ru": "«Артём, ты это отправил?» — спрашивает она.",
+      "tr": "\"Artyom, bunu sen mi gönderdin?\" diye soruyor.",
+      "gloss": {
+        "артём": {"lemma": "артём", "tr": "Artyom"},
+        "ты": {"lemma": "ты", "tr": "sen"},
+        "это": {"lemma": "это", "tr": "bunu"},
+        "отправил": {"lemma": "отправить", "tr": "gönderdin (erkek için)"},
+        "спрашивает": {"lemma": "спрашивать", "tr": "soruyor"},
+        "она": {"lemma": "она", "tr": "o (kadın)"}
+      }
+    },
+    {
+      "id": 20,
+      "ru_stressed": "«Нет! Мой телефо́н тут, на столе́!»",
+      "ru": "«Нет! Мой телефон тут, на столе!»",
+      "tr": "\"Hayır! Telefonum burada, masada!\"",
+      "gloss": {
+        "нет": {"lemma": "нет", "tr": "hayır"},
+        "мой": {"lemma": "мой", "tr": "benim"},
+        "телефон": {"lemma": "телефон", "tr": "telefon"},
+        "тут": {"lemma": "тут", "tr": "burada"},
+        "на": {"lemma": "на", "tr": "-de"},
+        "столе": {"lemma": "стол", "tr": "masada"}
+      }
+    },
+    {
+      "id": 21,
+      "ru_stressed": "Сно́ва одна́ мину́та вперёд!",
+      "ru": "Снова одна минута вперёд!",
+      "tr": "Yine bir dakika ileri!",
+      "gloss": {
+        "снова": {"lemma": "снова", "tr": "yine / tekrar"},
+        "одна": {"lemma": "один", "tr": "bir"},
+        "минута": {"lemma": "минута", "tr": "dakika"},
+        "вперёд": {"lemma": "вперёд", "tr": "ileri"}
+      }
+    },
+    {
+      "id": 22,
+      "ru_stressed": "«Встава́й, А́нна! Бы́стро!» — говорю́ я.",
+      "ru": "«Вставай, Анна! Быстро!» — говорю я.",
+      "tr": "\"Kalk, Anna! Çabuk!\" diyorum.",
+      "gloss": {
+        "вставай": {"lemma": "вставать", "tr": "kalk"},
+        "анна": {"lemma": "анна", "tr": "Anna"},
+        "быстро": {"lemma": "быстро", "tr": "çabuk / hızlı"},
+        "говорю": {"lemma": "говорить", "tr": "diyorum"},
+        "я": {"lemma": "я", "tr": "ben"}
+      }
+    },
+    {
+      "id": 23,
+      "ru_stressed": "Мы встаём и отхо́дим от стола́.",
+      "ru": "Мы встаём и отходим от стола.",
+      "tr": "Kalkıyoruz ve masadan uzaklaşıyoruz.",
+      "gloss": {
+        "мы": {"lemma": "мы", "tr": "biz"},
+        "встаём": {"lemma": "вставать", "tr": "kalkıyoruz"},
+        "и": {"lemma": "и", "tr": "ve"},
+        "отходим": {"lemma": "отходить", "tr": "uzaklaşıyoruz"},
+        "от": {"lemma": "от", "tr": "-den"},
+        "стола": {"lemma": "стол", "tr": "masadan"}
+      }
+    },
+    {
+      "id": 24,
+      "ru_stressed": "Че́рез мину́ту официа́нт па́дает ря́дом с на́ми.",
+      "ru": "Через минуту официант падает рядом с нами.",
+      "tr": "Bir dakika sonra garson yanımızda düşüyor.",
+      "gloss": {
+        "через": {"lemma": "через", "tr": "sonra"},
+        "минуту": {"lemma": "минута", "tr": "bir dakika"},
+        "официант": {"lemma": "официант", "tr": "garson"},
+        "падает": {"lemma": "падать", "tr": "düşüyor"},
+        "рядом": {"lemma": "рядом", "tr": "yanında"},
+        "с": {"lemma": "с", "tr": "ile"},
+        "нами": {"lemma": "мы", "tr": "bizimle (ря́дом с на́ми = yanımızda)"}
+      }
+    },
+    {
+      "id": 25,
+      "ru_stressed": "Горя́чий ко́фе па́дает на наш пусто́й стол!",
+      "ru": "Горячий кофе падает на наш пустой стол!",
+      "tr": "Sıcak kahve boş masamıza dökülüyor/düşüyor!",
+      "gloss": {
+        "горячий": {"lemma": "горячий", "tr": "sıcak"},
+        "кофе": {"lemma": "кофе", "tr": "kahve"},
+        "падает": {"lemma": "падать", "tr": "düşüyor / dökülüyor"},
+        "на": {"lemma": "на", "tr": "üzerine"},
+        "наш": {"lemma": "наш", "tr": "bizim"},
+        "пустой": {"lemma": "пустой", "tr": "boş"},
+        "стол": {"lemma": "стол", "tr": "masa"}
+      }
+    },
+    {
+      "id": 26,
+      "ru_stressed": "Мы мо́лча смо́трим друг на дру́га. Кто нам пи́шет?",
+      "ru": "Мы молча смотрим друг на друга. Кто нам пишет?",
+      "tr": "Sessizce birbirimize bakıyoruz. Bize kim yazıyor?",
+      "gloss": {
+        "мы": {"lemma": "мы", "tr": "biz"},
+        "молча": {"lemma": "молча", "tr": "sessizce"},
+        "смотрим": {"lemma": "смотреть", "tr": "bakıyoruz"},
+        "друг": {"lemma": "друг", "tr": "birbiri (друг на дру́га = birbirimize)"},
+        "на": {"lemma": "на", "tr": "-e"},
+        "друга": {"lemma": "друг", "tr": "birbiri"},
+        "кто": {"lemma": "кто", "tr": "kim"},
+        "нам": {"lemma": "мы", "tr": "bize"},
+        "пишет": {"lemma": "писать", "tr": "yazıyor"}
+      }
+    }
+  ]
+}

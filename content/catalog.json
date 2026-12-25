@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "youtube_url": "./content/youtube_queue.json",
+  "word_audio_manifest_url": "./audio/words/manifest.json",
+  "lemma_map_url": "./content/lemma_map.json",
+  "episodes": [
+    {
+      "id": "ep001",
+      "number": 1,
+      "series": "Мину́та вперёд",
+      "series_tr": "Bir Dakika İleri",
+      "title_ru": "Стра́нное сообще́ние",
+      "title_tr": "Tuhaf Mesaj",
+      "level": "Seviye 1 (A0)",
+      "social_focus": "Sabah selamlaşma, kafe, mesajlaşma, zaman ve hava",
+      "sentence_count": 24,
+      "word_count": 134,
+      "episode_url": "./content/episodes/ep001.json",
+      "audio_manifest_url": "./audio/ep001/manifest.json",
+      "voice_name": "Aida",
+      "audio_engine": "edge-tts",
+      "full_audio_url": "./audio/ep001/full.mp3"
+    },
+    {
+      "id": "ep002",
+      "number": 2,
+      "series": "Мину́та вперёд",
+      "series_tr": "Bir Dakika İleri",
+      "title_ru": "Ко́фе и вре́мя",
+      "title_tr": "Kahve ve Zaman",
+      "level": "Seviye 1 (A0)",
+      "social_focus": "Kafede buluşma, sipariş verme, soru sorma ve tekrar",
+      "sentence_count": 26,
+      "word_count": 154,
+      "episode_url": "./content/episodes/ep002.json",
+      "audio_manifest_url": "./audio/ep002/manifest.json",
+      "voice_name": "Aida",
+      "audio_engine": "macos-offline",
+      "full_audio_url": "./audio/ep002/full.m4a"
+    },
+    {
+      "id": "ep003",
+      "number": 3,
+      "series": "Мину́та вперёд",
+      "series_tr": "Bir Dakika İleri",
+      "title_ru": "У́жин у семьи́",
+      "title_tr": "Aile Yemeği",
+      "level": "Seviye 1 (A0)",
+      "social_focus": "Sevgilinin ailesiyle tanışma, sofra kalıpları, çay/kahve, iş sohbeti",
+      "sentence_count": 27,
+      "word_count": 155,
+      "episode_url": "./content/episodes/ep003.json",
+      "audio_manifest_url": "./audio/ep003/manifest.json",
+      "voice_name": "Aida",
+      "audio_engine": "macos-offline",
+      "full_audio_url": "./audio/ep003/full.m4a"
+    }
+  ]
+}

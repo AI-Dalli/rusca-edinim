@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2f5d50" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Rusça Edinim" />
+  <title>Rusça Edinim · Aida</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./web/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">А</span>
+        <div>
+          <h1 class="brand-title">Rusça Edinim <span class="brand-dot">·</span> Aida</h1>
+          <p class="brand-sub">Мину́та вперёд — Seviye 1 (A0)</p>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-goal">
+          <div class="stat-label-row">
+            <span>Bugün</span>
+            <strong id="today-min-text">0 / 45 dk</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="today-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="stat-chip">
+          <span class="stat-k">Toplam</span>
+          <strong id="lifetime-hours-text">0,0 saat</strong>
+        </div>
+
+        <div class="stat-chip">
+          <span class="stat-k">Kökler</span>
+          <strong id="word-counts-text">0 oturmuş · 0 tekrar</strong>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="pill-btn auth-pill" id="auth-btn" type="button" title="Firebase Spark bulut hesabı">
+          <span id="auth-btn-label">☁️ Giriş Yap</span>
+        </button>
+        <button class="icon-btn" id="theme-toggle-btn" type="button" title="Tema değiştir" aria-label="Tema değiştir">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-bar" aria-label="Ana sekmeler">
+    <div class="tabs-inner">
+      <button class="tab-btn active" data-tab="read" type="button">Bugün &amp; Okuma</button>
+      <button class="tab-btn" data-tab="youtube" type="button">YouTube (Gerçek Ses · 20 dk)</button>
+      <button class="tab-btn" data-tab="tools" type="button">Metin Ölç &amp; Kelime Havuzu</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: BUGÜN & OKUMA -->
+    <section id="tab-read" class="tab-panel active">
+      <div class="daily-card">
+        <div class="daily-card-head">
+          <h2>Bugünün 45 Dakikalık Akışı</h2>
+          <span class="muted small" id="daily-breakdown-text">Okuma: 0 dk · Video: 0 dk</span>
+        </div>
+        <div class="daily-grid">
+          <button class="task-pill" id="task-new-ep" type="button">
+            <span class="task-num">1</span>
+            <span class="task-body">
+              <strong>Yeni Bölüm (~15 dk)</strong>
+              <span id="task-new-ep-sub">Bölüm 1 · Tuhaf Mesaj</span>
+            </span>
+          </button>
+          <button class="task-pill" id="task-review-ep" type="button">
+            <span class="task-num">2</span>
+            <span class="task-body">
+              <strong>Tekrar Bölümü (~10 dk)</strong>
+              <span id="task-review-ep-sub">Türkçesiz 2. tur akış</span>
+            </span>
+          </button>
+          <button class="task-pill" id="task-video" type="button">
+            <span class="task-num">3</span>
+            <span class="task-body">
+              <strong>Gerçek Rusça Video (20 dk)</strong>
+              <span id="task-video-sub">Comprehensible Russian (A0)</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="episode-toolbar">
+        <div class="episode-pills" id="episode-pills"></div>
+        <div class="episode-meta-actions">
+          <span class="coverage-badge" id="episode-coverage-badge" title="Mevcut kelime havuzuna göre gerçek ölçüm"></span>
+          <a class="outline-btn" id="download-full-audio" href="#" download>↓ Tam Sesi İndir</a>
+        </div>
+      </div>
+
+      <article class="reader-card">
+        <div class="reader-header">
+          <div>
+            <p class="series-tag" id="ep-series-tag">Мину́та вперёд · Bir Dakika İleri</p>
+            <h2 class="episode-title-ru" id="ep-title-ru">—</h2>
+            <p class="episode-title-tr" id="ep-title-tr">—</p>
+            <p class="social-focus" id="ep-social-focus"></p>
+          </div>
+          <div class="reader-header-right">
+            <span class="voice-badge" id="voice-badge">Ses: Aida</span>
+            <span class="timer-badge" id="active-timer-badge" title="Aktif okuma/dinleme süresi (sekme gizlenince durur)">⏱ 00:00</span>
+          </div>
+        </div>
+
+        <div class="mode-bar">
+          <div class="segmented" role="group" aria-label="Okuma modu">
+            <button class="seg-btn active" data-mode="bilingual" type="button">1. Tur: Paralel (TR Açık)</button>
+            <button class="seg-btn" data-mode="flow" type="button">2. Tur: Akış (TR Gizli)</button>
+            <button class="seg-btn" data-mode="unstressed" type="button">İleri: Vurgusuz</button>
+          </div>
+        </div>
+
+        <div class="player-bar" id="player-bar">
+          <div class="player-main-controls">
+            <button class="play-btn" id="btn-play-toggle" type="button" aria-label="Oynat veya duraklat">▶ Oynat</button>
+            <button class="ctrl-btn" id="btn-prev-sent" type="button" title="Önceki cümle / 5 sn geri">↺ Önceki / -5 sn</button>
+            <button class="ctrl-btn" id="btn-stop" type="button" title="Durdur">■</button>
+          </div>
+          <div class="player-options">
+            <label class="ctrl-select">
+              <span>Hız</span>
+              <select id="speed-select">
+                <option value="0.75">0.75x</option>
+                <option value="0.85" selected>0.85x</option>
+                <option value="1">1.0x</option>
+                <option value="1.15">1.15x</option>
+              </select>
+            </label>
+            <label class="ctrl-select">
+              <span>Cümle arası</span>
+              <select id="pause-select">
+                <option value="400">0.4 sn</option>
+                <option value="1000" selected>1.0 sn</option>
+              </select>
+            </label>
+            <span class="player-status" id="player-status">Hazır</span>
+          </div>
+        </div>
+
+        <p class="reader-hint">
+          Bilmediğin veya emin olmadığın herhangi bir Rusça kelimeye tıkla: anlamı açılır, <strong>Aida</strong> sesli okur ve kökü tekrar havuzuna eklenir.
+        </p>
+
+        <div class="sentences-list" id="sentences-list"></div>
+
+        <div class="complete-card">
+          <h3>Bölümü Tamamla</h3>
+          <p class="muted small">Bu tur senin için nasıldı? Bir sonraki bölümleri bu geri bildirime göre ayarlayacağım.</p>
+          <div class="difficulty-row" role="group" aria-label="Zorluk seçimi">
+            <button class="diff-btn" data-difficulty="easy" type="button">Çok kolaydı</button>
+            <button class="diff-btn selected" data-difficulty="just_right" type="button">Tam kararında</button>
+            <button class="diff-btn" data-difficulty="hard" type="button">Zor geldi</button>
+          </div>
+          <label class="note-label" for="episode-note-input">Not (opsiyonel — ör. sevgilinin ailesinin sofrada sık kullandığı bir ifade):</label>
+          <textarea id="episode-note-input" rows="2" placeholder="Sonraki bölüme eklenmesini istediğin kelime, ifade veya not..."></textarea>
+          <div class="complete-actions">
+            <button class="primary-btn" id="btn-complete-episode" type="button">Bölümü Tamamla ve Kaydet</button>
+            <span class="feedback-msg" id="complete-feedback"></span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 2: YOUTUBE -->
+    <section id="tab-youtube" class="tab-panel">
+      <div class="panel-card">
+        <h2>Gerçek İnsan Sesi · Başlangıç Rusça (A0)</h2>
+        <p class="tip-box" id="yt-tip-box"></p>
+        <div class="playlist-grid" id="yt-playlists"></div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-head-row">
+          <h3>Doğrulanmış İlk 10 Video — Comprehensible Russian</h3>
+          <span class="muted small">İdeal: her video 2× (1 gün arayla)</span>
+        </div>
+        <div class="video-list" id="yt-videos-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: METİN ÖLÇ & KELİME HAVUZU -->
+    <section id="tab-tools" class="tab-panel">
+      <div class="panel-card">
+        <div class="panel-head-row">
+          <h2>Metin Ölç (Doruk %95–%98 Testi)</h2>
+          <div class="export-actions">
+            <button class="outline-btn" id="btn-export-json" type="button">↓ İlerlemeyi İndir (JSON)</button>
+            <button class="outline-btn" id="btn-copy-json" type="button">Kopyala</button>
+          </div>
+        </div>
+        <p class="muted small">
+          Dışarıdan bir Rusça hikâye, mesaj veya altyazı yapıştır. Tarayıcıdaki kök haritası (bölüm kelimeleri için tam, yeni metinlerde yaklaşık) mevcut kelime havuzuna göre kapsam oranını ölçer.
+        </p>
+        <textarea id="analyze-input" rows="5" placeholder="Örn: Привет! Как дела? Сегодня хорошая погода, мы идём в кафе..."></textarea>
+        <div class="tool-actions">
+          <button class="primary-btn" id="btn-analyze-text" type="button">Oranı Ölç</button>
+          <button class="outline-btn" id="btn-fill-sample" type="button">Bölüm 1 ile Test Et</button>
+        </div>
+        <div id="analyze-result" class="analyze-result" hidden></div>
+      </div>
+
+      <div class="words-grid">
+        <div class="panel-card">
+          <div class="panel-head-row">
+            <h3>Tekrar Havuzu (Öğreniliyor)</h3>
+            <span class="count-pill" id="learning-count-pill">0</span>
+          </div>
+          <p class="muted small">Tıkladığın veya henüz 3 kez tıklamadan geçmediğin kökler.</p>
+          <div class="word-table" id="learning-words-list"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head-row">
+            <h3>Oturmuş Kökler</h3>
+            <span class="count-pill known" id="known-count-pill">0</span>
+          </div>
+          <p class="muted small">En az 3 farklı bölüm/turda tıklamadan okunan veya elle işaretlenen kökler.</p>
+          <div class="word-table" id="known-words-list"></div>
+        </div>
+      </div>
+
+      <div class="panel-card" id="notes-card">
+        <h3>Son Notların</h3>
+        <div id="recent-notes-list" class="notes-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Inline word popover -->
+  <div id="word-popover" class="word-popover" role="dialog" aria-live="polite" hidden>
+    <div class="popover-head">
+      <div class="popover-word" id="popover-word"></div>
+      <button class="popover-speak-btn" id="popover-speak-btn" type="button" title="Kelimeyi tekrar dinle">🔊</button>
+    </div>
+    <div class="popover-lemma" id="popover-lemma"></div>
+    <div class="popover-tr" id="popover-tr"></div>
+    <div class="popover-foot">Tekrar havuzuna eklendi ✓</div>
+  </div>
+
+  <!-- Firebase Auth Modal -->
+  <div id="auth-modal-backdrop" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <div class="modal-head">
+        <h2 id="auth-modal-title">Bulut Hesabı</h2>
+        <button class="icon-btn" id="auth-modal-close" type="button" aria-label="Kapat">✕</button>
+      </div>
+      <p class="muted small modal-note">
+        Ücretsiz Firebase Spark bulut kaydı — bilgisayar ve telefon aynı ilerlemeyi paylaşır. Verilerin yalnızca senin hesabına özeldir.
+      </p>
+
+      <div id="auth-signed-out-view">
+        <div class="segmented modal-tabs" role="group" aria-label="Hesap işlemi">
+          <button class="seg-btn active" data-auth-mode="login" type="button">Giriş Yap</button>
+          <button class="seg-btn" data-auth-mode="signup" type="button">Yeni Hesap Oluştur</button>
+        </div>
+
+        <form id="auth-form" class="auth-form">
+          <label class="note-label" for="auth-email">E-posta</label>
+          <input class="text-input" id="auth-email" type="email" autocomplete="email" required placeholder="ornek@gmail.com" />
+          <label class="note-label" for="auth-password">Şifre (en az 6 karakter)</label>
+          <input class="text-input" id="auth-password" type="password" autocomplete="current-password" minlength="6" required placeholder="••••••" />
+          <div id="auth-error" class="auth-error" hidden></div>
+          <button class="primary-btn auth-submit" id="auth-submit-btn" type="submit">Giriş Yap</button>
+        </form>
+      </div>
+
+      <div id="auth-signed-in-view" hidden>
+        <div class="auth-account-box">
+          <div class="muted small">Bağlı hesap</div>
+          <strong id="auth-user-email">—</strong>
+          <div class="muted small" id="auth-cloud-status" style="margin-top:4px;">Senkronize</div>
+        </div>
+        <button class="outline-btn auth-logout-btn" id="auth-logout-btn" type="button">Çıkış Yap</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" hidden></div>
+
+  <audio id="audio-el" preload="auto"></audio>
+  <audio id="word-audio-el" preload="auto"></audio>
+  <script type="module" src="./web/app.js"></script>
+</body>
+</html>

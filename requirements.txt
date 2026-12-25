@@ -1,0 +1,3 @@
+edge-tts
+pymorphy3
+pymorphy3-dicts-ru

@@ -1,0 +1,319 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Database: Cloud Firestore Standard `(default)` (Spark free plan)
+// Auth: Firebase Authentication (email/password). No public access,
+//       no cross-user reads/writes, and no listing of `/users`.
+//
+// Schema Flexibility Note:
+//   Per owner requirement (future schema evolution), each document
+//   allows bounded optional extra keys (`keys().size() <= N`) rather
+//   than `hasOnly(...)`. Core fields are strictly type-, range-, enum-,
+//   and length-validated on BOTH create and update. Reserved privilege
+//   field names (`role`, `roles`, `isAdmin`, `admin`, `permissions`)
+//   are rejected, and any optional `uid` field is locked to the owner.
+//   Trade-off: Firestore Rules (CEL) cannot loop over unknown keys, so
+//   arbitrary extra field values are bounded only by the key-count cap
+//   and Firestore's 1 MiB document size limit.
+//
+// Timestamp Note:
+//   `updatedAt`, `last_seen`, and `created_at` are stored as ISO 8601
+//   strings (supporting both Python `+00:00` and JS `Z` formats, plus
+//   empty string `""` for compatibility with SQLite imports). Rules
+//   validate type and length (`<= 64`) rather than logical calendar
+//   dates or `request.time`. Consider migrating to Firestore `timestamp`
+//   values if server-enforced temporal accuracy is needed later.
+//
+// Collection: /users/{userId}
+//   Not directly readable or writable (denied by default rule). Prevents
+//   listing `/users`. All user data lives in owner-isolated subcollections.
+//
+// Collection: /users/{userId}/profile/{docId}
+// Document ID: Must be 'main' (singleton; collection listing denied)
+// Core Fields (optional if absent; strictly validated when present):
+//   - goalMin: int (1..600) - daily study goal in minutes
+//   - schemaVersion: int (1..100) - client schema version marker
+//   - updatedAt: string (0..64) - ISO timestamp string
+// Total Keys: <= 20 (allows bounded future fields)
+//
+// Collection: /users/{userId}/words/{lemma}
+// Document ID: lemma string (1..60 chars, must match data.lemma)
+// Required Fields (on both create and update):
+//   - lemma: string (1..60, immutable via docId match)
+//   - status: string enum ['new', 'learning', 'known']
+//   - encounters: int (0..100000)
+//   - clicks: int (0..100000)
+//   - sample_tr: string (0..300)
+//   - last_seen: string (0..64)
+// Total Keys: <= 15 (allows bounded future fields)
+//
+// Collection: /users/{userId}/daily/{day}
+// Document ID: YYYY-MM-DD string (size == 10, must match data.day)
+// Required Fields (on both create and update):
+//   - day: string (size == 10, ^[0-9]{4}-[0-9]{2}-[0-9]{2}$, immutable via docId match)
+//   - reading_sec: int (0..86400)
+//   - video_sec: int (0..86400)
+//   - updatedAt: string (0..64)
+// Total Keys: <= 15 (allows bounded future fields)
+//
+// Collection: /users/{userId}/episode_runs/{runId}
+// Document ID: runId (1..128 chars)
+// Required Fields (on both create and update):
+//   - episode_id: string (1..40)
+//   - pass_mode: string (1..30)
+//   - duration_sec: int (0..14400)
+//   - difficulty: string (0..30)
+//   - note: string (0..2000)
+//   - created_at: string (0..64, immutable on update)
+// Total Keys: <= 15 (allows bounded future fields)
+//
+// Collection: /users/{userId}/video_logs/{logId}
+// Document ID: logId (1..128 chars)
+// Required Fields (on both create and update):
+//   - video_id: string (1..40)
+//   - title: string (1..300)
+//   - duration_min: int (1..300)
+//   - created_at: string (0..64, immutable on update)
+// Total Keys: <= 15 (allows bounded future fields)
+//
+// Collection: /users/{userId}/notes/{noteId}
+// Document ID: noteId (1..128 chars)
+// Required Fields (on both create and update):
+//   - episode_id: string (0..40)
+//   - note: string (1..2000)
+//   - created_at: string (0..64, immutable on update)
+// Total Keys: <= 15 (allows bounded future fields)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request is from an authenticated user.
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Strict per-user ownership check based on path wildcard.
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // If an optional `uid` field is supplied on create, lock it to caller UID.
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+             request.resource.data.uid == request.auth.uid;
+    }
+
+    // Prevent modifying, removing, or spoofing an optional `uid` field on update.
+    function uidNotModified() {
+      return (!('uid' in resource.data) &&
+                (!('uid' in request.resource.data) || request.resource.data.uid == request.auth.uid)) ||
+             ('uid' in resource.data &&
+                'uid' in request.resource.data &&
+                request.resource.data.uid == resource.data.uid);
+    }
+
+    // Verify all required fields are present in the resulting document data.
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Defense-in-depth: block client writes to reserved privilege field names.
+    function hasNoPrivilegeFields(data) {
+      return !data.keys().hasAny(['role', 'roles', 'isAdmin', 'admin', 'permissions']);
+    }
+
+    // Verify specified fields did not change on update.
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate integer type and inclusive bounds.
+    function isValidIntRange(val, minVal, maxVal) {
+      return val is int && val >= minVal && val <= maxVal;
+    }
+
+    // Validate string type and inclusive character length bounds.
+    function isValidStringRange(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    // Validate generic document ID length for auto-ID / deterministic-ID collections.
+    function isValidDocId(docId) {
+      return docId.size() >= 1 && docId.size() <= 128;
+    }
+
+    // Validate YYYY-MM-DD day format (format check only, not calendar validity).
+    function isValidDayFormat(dayStr) {
+      return dayStr is string &&
+             dayStr.size() == 10 &&
+             dayStr.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ===============================================================
+
+    function isValidProfile(data) {
+      return data.keys().size() <= 20 &&
+             hasNoPrivilegeFields(data) &&
+             (!('goalMin' in data) || isValidIntRange(data.goalMin, 1, 600)) &&
+             (!('schemaVersion' in data) || isValidIntRange(data.schemaVersion, 1, 100)) &&
+             (!('updatedAt' in data) || isValidStringRange(data.updatedAt, 0, 64));
+    }
+
+    function isValidWord(data, lemma) {
+      return hasRequiredFields(data, ['lemma', 'status', 'encounters', 'clicks', 'sample_tr', 'last_seen']) &&
+             data.keys().size() <= 15 &&
+             hasNoPrivilegeFields(data) &&
+             isValidStringRange(data.lemma, 1, 60) &&
+             data.lemma == lemma &&
+             data.status in ['new', 'learning', 'known'] &&
+             isValidIntRange(data.encounters, 0, 100000) &&
+             isValidIntRange(data.clicks, 0, 100000) &&
+             isValidStringRange(data.sample_tr, 0, 300) &&
+             isValidStringRange(data.last_seen, 0, 64);
+    }
+
+    function isValidDaily(data, day) {
+      return hasRequiredFields(data, ['day', 'reading_sec', 'video_sec', 'updatedAt']) &&
+             data.keys().size() <= 15 &&
+             hasNoPrivilegeFields(data) &&
+             isValidDayFormat(data.day) &&
+             data.day == day &&
+             isValidIntRange(data.reading_sec, 0, 86400) &&
+             isValidIntRange(data.video_sec, 0, 86400) &&
+             isValidStringRange(data.updatedAt, 0, 64);
+    }
+
+    function isValidEpisodeRun(data) {
+      return hasRequiredFields(data, ['episode_id', 'pass_mode', 'duration_sec', 'difficulty', 'note', 'created_at']) &&
+             data.keys().size() <= 15 &&
+             hasNoPrivilegeFields(data) &&
+             isValidStringRange(data.episode_id, 1, 40) &&
+             isValidStringRange(data.pass_mode, 1, 30) &&
+             isValidIntRange(data.duration_sec, 0, 14400) &&
+             isValidStringRange(data.difficulty, 0, 30) &&
+             isValidStringRange(data.note, 0, 2000) &&
+             isValidStringRange(data.created_at, 0, 64);
+    }
+
+    function isValidVideoLog(data) {
+      return hasRequiredFields(data, ['video_id', 'title', 'duration_min', 'created_at']) &&
+             data.keys().size() <= 15 &&
+             hasNoPrivilegeFields(data) &&
+             isValidStringRange(data.video_id, 1, 40) &&
+             isValidStringRange(data.title, 1, 300) &&
+             isValidIntRange(data.duration_min, 1, 300) &&
+             isValidStringRange(data.created_at, 0, 64);
+    }
+
+    function isValidNote(data) {
+      return hasRequiredFields(data, ['episode_id', 'note', 'created_at']) &&
+             data.keys().size() <= 15 &&
+             hasNoPrivilegeFields(data) &&
+             isValidStringRange(data.episode_id, 0, 40) &&
+             isValidStringRange(data.note, 1, 2000) &&
+             isValidStringRange(data.created_at, 0, 64);
+    }
+
+    // ===============================================================
+    // User-Isolated Subcollections
+    // ===============================================================
+
+    match /users/{userId} {
+
+      // 1. User profile singleton (`/users/{userId}/profile/main`)
+      match /profile/{docId} {
+        allow read, delete: if isOwner(userId) && docId == 'main';
+        allow create: if isOwner(userId) &&
+                         docId == 'main' &&
+                         uidUnchanged() &&
+                         isValidProfile(request.resource.data);
+        allow update: if isOwner(userId) &&
+                         docId == 'main' &&
+                         uidNotModified() &&
+                         isValidProfile(request.resource.data);
+      }
+
+      // 2. Learned/tracked Russian lemmas (`/users/{userId}/words/{lemma}`)
+      match /words/{lemma} {
+        allow read, delete: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         uidUnchanged() &&
+                         isValidWord(request.resource.data, lemma);
+        allow update: if isOwner(userId) &&
+                         uidNotModified() &&
+                         isValidWord(request.resource.data, lemma);
+      }
+
+      // 3. Daily study activity (`/users/{userId}/daily/{day}`)
+      match /daily/{day} {
+        allow read, delete: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         uidUnchanged() &&
+                         isValidDaily(request.resource.data, day);
+        allow update: if isOwner(userId) &&
+                         uidNotModified() &&
+                         isValidDaily(request.resource.data, day);
+      }
+
+      // 4. Episode reading/listening run logs (`/users/{userId}/episode_runs/{runId}`)
+      match /episode_runs/{runId} {
+        allow read, delete: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidDocId(runId) &&
+                         uidUnchanged() &&
+                         isValidEpisodeRun(request.resource.data);
+        allow update: if isOwner(userId) &&
+                         isValidDocId(runId) &&
+                         uidNotModified() &&
+                         areImmutableFieldsUnchanged(['created_at']) &&
+                         isValidEpisodeRun(request.resource.data);
+      }
+
+      // 5. Video watch logs (`/users/{userId}/video_logs/{logId}`)
+      match /video_logs/{logId} {
+        allow read, delete: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidDocId(logId) &&
+                         uidUnchanged() &&
+                         isValidVideoLog(request.resource.data);
+        allow update: if isOwner(userId) &&
+                         isValidDocId(logId) &&
+                         uidNotModified() &&
+                         areImmutableFieldsUnchanged(['created_at']) &&
+                         isValidVideoLog(request.resource.data);
+      }
+
+      // 6. User notes (`/users/{userId}/notes/{noteId}`)
+      match /notes/{noteId} {
+        allow read, delete: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidDocId(noteId) &&
+                         uidUnchanged() &&
+                         isValidNote(request.resource.data);
+        allow update: if isOwner(userId) &&
+                         isValidDocId(noteId) &&
+                         uidNotModified() &&
+                         areImmutableFieldsUnchanged(['created_at']) &&
+                         isValidNote(request.resource.data);
+      }
+    }
+
+    // ===============================================================
+    // Default Deny All Unmatched Paths (including /users listing)
+    // ===============================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "tip_tr": "Doruk'un başlangıç kuralı: Her A0 videosunu 1 gün arayla en az 2 kez izle. İlk turda %20–30 anlaman normal; amaç görselle, mimikle ve gerçek insan sesiyle kulağı Rusça ritmine alıştırmak.",
+  "playlists": [
+    {
+      "id": "cr-a0",
+      "title": "Comprehensible Russian — BEGINNER 0 (A0) (62 video)",
+      "channel": "@ComprehensibleRussian",
+      "url": "https://www.youtube.com/playlist?list=PL3Pw2oUcx3zq1ZhChW5G7iraeBM6Ybbvx",
+      "note_tr": "Çevirisiz, görsel ve mimik odaklı sıfırdan başlangıç oynatma listesi."
+    },
+    {
+      "id": "sergey-a0",
+      "title": "Sergey Storyteller — A0-A1 Story for Complete Beginners!",
+      "channel": "@SergeyStoryteller",
+      "url": "https://www.youtube.com/playlist?list=PLWQv2HCp7bQvQ_WAvMlFPiQgZUlt9Zvgh",
+      "note_tr": "Hikâye anlatımlı başlangıç (eski adıyla In Russian From Afar)."
+    }
+  ],
+  "videos": [
+    {
+      "id": "qOFjv-UguGE",
+      "order": 1,
+      "title": "Basic Russian Vocabulary You Can Understand Instantly: Birth, Life, Death",
+      "channel": "@ComprehensibleRussian",
+      "duration": "4:37",
+      "duration_min": 5,
+      "url": "https://www.youtube.com/watch?v=qOFjv-UguGE"
+    },
+    {
+      "id": "SC1yLY1m1ZU",
+      "order": 2,
+      "title": "Old and Elder (Zero Beginners - Russian with Natural Approach)",
+      "channel": "@ComprehensibleRussian",
+      "duration": "5:57",
+      "duration_min": 6,
+      "url": "https://www.youtube.com/watch?v=SC1yLY1m1ZU"
+    },
+    {
+      "id": "6pDtYgw_o2E",
+      "order": 3,
+      "title": "Man, Woman, Boy, Girl, etc (Zero Beginner - Russian with Comprehensible Input)",
+      "channel": "@ComprehensibleRussian",
+      "duration": "5:26",
+      "duration_min": 6,
+      "url": "https://www.youtube.com/watch?v=6pDtYgw_o2E"
+    },
+    {
+      "id": "YhJkNeikjBI",
+      "order": 4,
+      "title": "Cold, Pharmacy and Doctor (Zero Beginners - Russian with Natural Approach)",
+      "channel": "@ComprehensibleRussian",
+      "duration": "6:01",
+      "duration_min": 6,
+      "url": "https://www.youtube.com/watch?v=YhJkNeikjBI"
+    },
+    {
+      "id": "Mi87RYZLwN0",
+      "order": 5,
+      "title": "Breakfast, Lunch and Dinner Time in Russia (Zero Beginner - Comprehensible Russian)",
+      "channel": "@ComprehensibleRussian",
+      "duration": "5:02",
+      "duration_min": 5,
+      "url": "https://www.youtube.com/watch?v=Mi87RYZLwN0"
+    },
+    {
+      "id": "Yrfm39Pd5wg",
+      "order": 6,
+      "title": "Traditional Russian Breakfast (Zero Beginner - Acquire Russian with Massive Immersion Approach)",
+      "channel": "@ComprehensibleRussian",
+      "duration": "6:53",
+      "duration_min": 7,
+      "url": "https://www.youtube.com/watch?v=Yrfm39Pd5wg"
+    },
+    {
+      "id": "s_8MhL8_x-M",
+      "order": 7,
+      "title": "Food for Breakfast (Zero Beginner - Comprehensible Russian)",
+      "channel": "@ComprehensibleRussian",
+      "duration": "8:12",
+      "duration_min": 8,
+      "url": "https://www.youtube.com/watch?v=s_8MhL8_x-M"
+    },
+    {
+      "id": "iSYUk3Nl8oA",
+      "order": 8,
+      "title": "Food for Lunch and Dinner (Russian with Comprehensible Input - Zero Beginner)",
+      "channel": "@ComprehensibleRussian",
+      "duration": "7:28",
+      "duration_min": 8,
+      "url": "https://www.youtube.com/watch?v=iSYUk3Nl8oA"
+    },
+    {
+      "id": "Ep3zj05Vu-M",
+      "order": 9,
+      "title": "Body Parts (Zero Beginner - Comprehensible Russian)",
+      "channel": "@ComprehensibleRussian",
+      "duration": "5:52",
+      "duration_min": 6,
+      "url": "https://www.youtube.com/watch?v=Ep3zj05Vu-M"
+    },
+    {
+      "id": "Jy00h2MguCk",
+      "order": 10,
+      "title": "People's Appearance (Beginner - Russian with Comprehensible Input)",
+      "channel": "@ComprehensibleRussian",
+      "duration": "5:31",
+      "duration_min": 6,
+      "url": "https://www.youtube.com/watch?v=Jy00h2MguCk"
+    }
+  ]
+}

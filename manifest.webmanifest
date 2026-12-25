@@ -1,0 +1,11 @@
+{
+  "name": "Rusça Edinim · Aida",
+  "short_name": "Rusça Edinim",
+  "description": "Gündelik bilim kurgu hikâyeleri ve Aida seslendirmesiyle anlaşılabilir Rusça edinim uygulaması.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f2ea",
+  "theme_color": "#2f5d50",
+  "lang": "tr"
+}
