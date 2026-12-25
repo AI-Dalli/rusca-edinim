@@ -1,4 +1,4 @@
-import { store, stripStress } from "./store.js";
+import { store, stripStress } from "./store.js?v=20261225c";
 
 const WORD_RE = /([а-яА-ЯёЁ\u0301]+)/g;
 
@@ -1228,6 +1228,12 @@ function bindEvents() {
     });
   });
   els.btnExportJson.addEventListener("click", downloadProgressJson);
+  if (els.authExportJsonBtn) {
+    els.authExportJsonBtn.addEventListener("click", () => {
+      downloadProgressJson();
+      setImportStatus("Yedek JSON dosyası indirildi ✓", "var(--accent)");
+    });
+  }
   els.btnCopyJson.addEventListener("click", copyProgressJson);
 
   els.btnFillSample.addEventListener("click", () => {
@@ -1327,6 +1333,7 @@ async function init() {
     ["authUserEmail", "auth-user-email"],
     ["authCloudStatus", "auth-cloud-status"],
     ["authImportJsonBtn", "auth-import-json-btn"],
+    ["authExportJsonBtn", "auth-export-json-btn"],
     ["authImportStatus", "auth-import-status"],
     ["authLogoutBtn", "auth-logout-btn"],
     ["toast", "toast"],
@@ -1373,4 +1380,8 @@ async function init() {
   }
 }
 
-document.addEventListener("DOMContentLoaded", init);
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
+}

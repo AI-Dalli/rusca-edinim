@@ -20,7 +20,7 @@ import {
   writeBatch,
 } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-import { firebaseConfig, firebaseEnabled } from "./firebase-config.js";
+import { firebaseConfig, firebaseEnabled } from "./firebase-config.js?v=20261225c";
 
 const GUEST_STORAGE_KEY = "rusca_edinim_guest_v1";
 const CLOUD_CACHE_PREFIX = "rusca_edinim_cloud_cache_";

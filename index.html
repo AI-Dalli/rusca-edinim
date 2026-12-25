@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="Rusça Edinim" />
   <title>Rusça Edinim · Aida</title>
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="stylesheet" href="./web/styles.css" />
+  <link rel="stylesheet" href="./web/styles.css?v=20261225c" />
 </head>
 <body>
   <header class="topbar">
@@ -286,9 +286,14 @@
           <strong id="auth-user-email">—</strong>
           <div class="muted small" id="auth-cloud-status" style="margin-top:4px;">Senkronize</div>
         </div>
-        <label class="primary-btn auth-submit" id="auth-import-json-btn" for="import-json-file" role="button" tabindex="0" style="margin-bottom:8px; display:inline-flex; align-items:center; justify-content:center;">↑ Yerel Veriyi Yükle (.json)</label>
-        <div id="auth-import-status" class="muted small" style="margin-bottom:10px; text-align:center;" hidden></div>
         <button class="outline-btn auth-logout-btn" id="auth-logout-btn" type="button">Çıkış Yap</button>
+      </div>
+
+      <div class="modal-data-section">
+        <div class="muted small">Veri Yedekle / Geri Yükle</div>
+        <label class="primary-btn auth-submit" id="auth-import-json-btn" for="import-json-file" role="button" tabindex="0">↑ Veriyi İçe Aktar (.json)</label>
+        <button class="outline-btn auth-submit" id="auth-export-json-btn" type="button">↓ Veriyi Dışa Aktar (.json)</button>
+        <div id="auth-import-status" class="muted small" style="text-align:center;" hidden></div>
       </div>
     </div>
   </div>
@@ -299,6 +304,6 @@
   <input id="import-json-file" type="file" accept=".json,application/json" class="sr-only-file" />
   <audio id="audio-el" preload="auto"></audio>
   <audio id="word-audio-el" preload="auto"></audio>
-  <script type="module" src="./web/app.js"></script>
+  <script type="module" src="./web/app.js?v=20261225c"></script>
 </body>
 </html>

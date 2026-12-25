@@ -1201,7 +1201,19 @@ textarea:focus {
 .auth-submit,
 .auth-logout-btn {
   width: 100%;
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
+  text-align: center;
+}
+
+.modal-data-section {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .auth-account-box {
