@@ -990,9 +990,24 @@ async function copyProgressJson() {
   }
 }
 
+function setImportStatus(msg, color = "") {
+  if (!els.authImportStatus) return;
+  if (!msg) {
+    els.authImportStatus.hidden = true;
+    els.authImportStatus.textContent = "";
+    els.authImportStatus.style.color = "";
+    return;
+  }
+  els.authImportStatus.hidden = false;
+  els.authImportStatus.textContent = msg;
+  els.authImportStatus.style.color = color;
+}
+
 async function handleImportJsonFile(ev) {
   const file = ev.target.files && ev.target.files[0];
   if (!file) return;
+  setImportStatus("Yükleniyor...", "var(--text-muted)");
+  showToast("Veriler yükleniyor...");
   try {
     const raw = await file.text();
     const parsed = JSON.parse(raw);
@@ -1002,14 +1017,23 @@ async function handleImportJsonFile(ev) {
     const c = res.counts;
     const summaryTxt = `${c.words} kelime, ${c.daily} gün, ${c.runs} bölüm, ${c.notes} not`;
     if (res.uploadedToCloud) {
-      showToast(`Buluta yüklendi ✓ (${summaryTxt})`);
-      closeAuthModal();
+      const okMsg = `Buluta yüklendi ✓ (${summaryTxt})`;
+      setImportStatus(okMsg, "var(--accent)");
+      showToast(okMsg);
+      setTimeout(() => {
+        if (!els.authModalBackdrop.hidden) closeAuthModal();
+      }, 1200);
     } else {
-      showToast(`Bu cihaza yüklendi (${summaryTxt}). Buluta aktarmak için giriş yap.`);
+      const localMsg = `Bu cihaza yüklendi (${summaryTxt}). Buluta aktarmak için giriş yap.`;
+      setImportStatus(localMsg, "var(--learning-underline)");
+      showToast(localMsg);
       openAuthModal();
     }
   } catch (err) {
-    showToast((err && err.message) || "JSON dosyası okunamadı.");
+    console.error("JSON import error:", err);
+    const errMsg = (err && err.message) || "JSON dosyası okunamadı.";
+    setImportStatus(`Hata: ${errMsg}`, "var(--danger)");
+    showToast(errMsg);
   } finally {
     els.importJsonFile.value = "";
   }
@@ -1018,6 +1042,7 @@ async function handleImportJsonFile(ev) {
 function openAuthModal() {
   els.authError.hidden = true;
   els.authError.textContent = "";
+  setImportStatus("");
   renderAuthUI();
   els.authModalBackdrop.hidden = false;
 }
@@ -1193,9 +1218,15 @@ function bindEvents() {
 
   els.btnCompleteEpisode.addEventListener("click", completeEpisode);
   els.btnAnalyzeText.addEventListener("click", analyzeText);
-  els.btnImportJson.addEventListener("click", () => els.importJsonFile.click());
-  els.authImportJsonBtn.addEventListener("click", () => els.importJsonFile.click());
   els.importJsonFile.addEventListener("change", handleImportJsonFile);
+  [els.btnImportJson, els.authImportJsonBtn].forEach((lbl) => {
+    lbl.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        els.importJsonFile.click();
+      }
+    });
+  });
   els.btnExportJson.addEventListener("click", downloadProgressJson);
   els.btnCopyJson.addEventListener("click", copyProgressJson);
 
@@ -1296,6 +1327,7 @@ async function init() {
     ["authUserEmail", "auth-user-email"],
     ["authCloudStatus", "auth-cloud-status"],
     ["authImportJsonBtn", "auth-import-json-btn"],
+    ["authImportStatus", "auth-import-status"],
     ["authLogoutBtn", "auth-logout-btn"],
     ["toast", "toast"],
     ["audioEl", "audio-el"],

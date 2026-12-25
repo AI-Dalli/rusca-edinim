@@ -1073,7 +1073,7 @@ textarea:focus {
   position: fixed;
   bottom: 20px;
   right: 20px;
-  z-index: 70;
+  z-index: 120;
   background: var(--text);
   color: var(--surface);
   padding: 10px 16px;
@@ -1211,4 +1211,14 @@ textarea:focus {
   background: var(--bg);
   margin-bottom: 14px;
   word-break: break-word;
+}
+
+.sr-only-file {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
 }

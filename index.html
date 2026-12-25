@@ -199,10 +199,9 @@
         <div class="panel-head-row">
           <h2>Metin Ölç (Doruk %95–%98 Testi)</h2>
           <div class="export-actions">
-            <button class="outline-btn" id="btn-import-json" type="button">↑ JSON Yükle</button>
+            <label class="outline-btn" id="btn-import-json" for="import-json-file" role="button" tabindex="0">↑ JSON Yükle</label>
             <button class="outline-btn" id="btn-export-json" type="button">↓ İlerlemeyi İndir (JSON)</button>
             <button class="outline-btn" id="btn-copy-json" type="button">Kopyala</button>
-            <input id="import-json-file" type="file" accept="application/json,.json" hidden />
           </div>
         </div>
         <p class="muted small">
@@ -287,7 +286,8 @@
           <strong id="auth-user-email">—</strong>
           <div class="muted small" id="auth-cloud-status" style="margin-top:4px;">Senkronize</div>
         </div>
-        <button class="primary-btn auth-submit" id="auth-import-json-btn" type="button" style="margin-bottom:8px;">↑ Yerel Veriyi Yükle (.json)</button>
+        <label class="primary-btn auth-submit" id="auth-import-json-btn" for="import-json-file" role="button" tabindex="0" style="margin-bottom:8px; display:inline-flex; align-items:center; justify-content:center;">↑ Yerel Veriyi Yükle (.json)</label>
+        <div id="auth-import-status" class="muted small" style="margin-bottom:10px; text-align:center;" hidden></div>
         <button class="outline-btn auth-logout-btn" id="auth-logout-btn" type="button">Çıkış Yap</button>
       </div>
     </div>
@@ -296,6 +296,7 @@
   <!-- Toast notification -->
   <div id="toast" class="toast" hidden></div>
 
+  <input id="import-json-file" type="file" accept=".json,application/json" class="sr-only-file" />
   <audio id="audio-el" preload="auto"></audio>
   <audio id="word-audio-el" preload="auto"></audio>
   <script type="module" src="./web/app.js"></script>
