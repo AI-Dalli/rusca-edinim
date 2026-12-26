@@ -35,8 +35,8 @@
       "episode_url": "./content/episodes/ep002.json",
       "audio_manifest_url": "./audio/ep002/manifest.json",
       "voice_name": "Aida",
-      "audio_engine": "macos-offline",
-      "full_audio_url": "./audio/ep002/full.m4a"
+      "audio_engine": "edge-tts",
+      "full_audio_url": "./audio/ep002/full.mp3"
     },
     {
       "id": "ep003",
@@ -52,8 +52,59 @@
       "episode_url": "./content/episodes/ep003.json",
       "audio_manifest_url": "./audio/ep003/manifest.json",
       "voice_name": "Aida",
-      "audio_engine": "macos-offline",
-      "full_audio_url": "./audio/ep003/full.m4a"
+      "audio_engine": "edge-tts",
+      "full_audio_url": "./audio/ep003/full.mp3"
+    },
+    {
+      "id": "ep004",
+      "number": 4,
+      "series": "Мину́та вперёд",
+      "series_tr": "Bir Dakika İleri",
+      "title_ru": "Ста́рые часы́",
+      "title_tr": "Eski Saat",
+      "level": "Seviye 1 (A0)",
+      "social_focus": "Nazikçe özür dileme, yemekten sonra teşekkür edip kalkma, neden sorma (почему́) ve yarın planı",
+      "sentence_count": 33,
+      "word_count": 256,
+      "episode_url": "./content/episodes/ep004.json",
+      "audio_manifest_url": "./audio/ep004/manifest.json",
+      "voice_name": "Aida",
+      "audio_engine": "edge-tts",
+      "full_audio_url": "./audio/ep004/full.mp3"
+    },
+    {
+      "id": "ep005",
+      "number": 5,
+      "series": "Мину́та вперёд",
+      "series_tr": "Bir Dakika İleri",
+      "title_ru": "Секре́т па́пы",
+      "title_tr": "Babanın Sırrı",
+      "level": "Seviye 1 (A0)",
+      "social_focus": "Sabah kafede sohbet, işten bahsetme (рабо́тать), birlikte hareket etme ve yardım teklifi",
+      "sentence_count": 37,
+      "word_count": 296,
+      "episode_url": "./content/episodes/ep005.json",
+      "audio_manifest_url": "./audio/ep005/manifest.json",
+      "voice_name": "Aida",
+      "audio_engine": "edge-tts",
+      "full_audio_url": "./audio/ep005/full.mp3"
+    },
+    {
+      "id": "ep006",
+      "number": 6,
+      "series": "Мину́та вперёд",
+      "series_tr": "Bir Dakika İleri",
+      "title_ru": "Ста́рый дом",
+      "title_tr": "Eski Ev",
+      "level": "Seviye 1 (A0)",
+      "social_focus": "İzin isteme (мо́жно?), fikir sorma (что ты ду́маешь?), neden-sonuç (почему́ / потому́ что), ev kelimeleri",
+      "sentence_count": 35,
+      "word_count": 282,
+      "episode_url": "./content/episodes/ep006.json",
+      "audio_manifest_url": "./audio/ep006/manifest.json",
+      "voice_name": "Aida",
+      "audio_engine": "edge-tts",
+      "full_audio_url": "./audio/ep006/full.mp3"
     }
   ]
 }

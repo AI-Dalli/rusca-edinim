@@ -23,12 +23,29 @@ OFFLINE_RATE = "145"
 
 _ALIGN_RE = re.compile(r"[^а-я0-9]+")
 _VALID_WORD_RE = re.compile(r"^[а-яё]{1,40}$")
+_TTS_STRIP_CHARS_RE = re.compile(r"[«»\"“”„‟‹›'‘’\\/\[\]\(\)]+")
+_TTS_COMMA_DASH_RE = re.compile(r",\s*[—–\-]+\s*")
+_TTS_END_DASH_RE = re.compile(r"([!?.…])\s*[—–\-]+\s*")
+_TTS_MID_DASH_RE = re.compile(r"\s+[—–]\s+")
+_TTS_LEAD_DASH_RE = re.compile(r"^\s*[—–]+\s*")
+_TTS_MULTI_SPACE_RE = re.compile(r"\s+")
 _WORD_LOCKS_GUARD = threading.Lock()
 _WORD_LOCKS: Dict[str, threading.Lock] = {}
 
 
 def _norm_align(text: str) -> str:
     return _ALIGN_RE.sub("", strip_stress(text).lower().replace("ё", "е"))
+
+
+def sanitize_for_tts(text: str) -> str:
+    s = strip_stress(text)
+    s = _TTS_STRIP_CHARS_RE.sub("", s)
+    s = _TTS_LEAD_DASH_RE.sub("", s)
+    s = _TTS_COMMA_DASH_RE.sub(", ", s)
+    s = _TTS_END_DASH_RE.sub(r"\1 ", s)
+    s = _TTS_MID_DASH_RE.sub(", ", s)
+    s = _TTS_MULTI_SPACE_RE.sub(" ", s).strip()
+    return s
 
 
 async def _edge_stream_episode(
@@ -125,10 +142,10 @@ def _align_sentence_bounds(
 def synthesize_edge_episode(
     sentences: List[Dict[str, object]],
     out_mp3: Path,
-    retries: int = 6,
+    retries: int = 15,
 ) -> Optional[List[Dict[str, float]]]:
     full_text = "\n".join(
-        strip_stress(str(s.get("ru") or s.get("ru_stressed") or "")).strip()
+        sanitize_for_tts(str(s.get("ru") or s.get("ru_stressed") or ""))
         for s in sentences
     )
     if not full_text.strip():
@@ -159,7 +176,7 @@ def synthesize_edge_episode(
                 except OSError:
                     pass
             if attempt < retries:
-                wait_s = min(6.0, 1.5 + attempt)
+                wait_s = min(4.0, 1.0 + attempt * 0.5)
                 print(
                     f"    [edge-tts tekrar {attempt + 1}/{retries}] "
                     f"{type(exc).__name__}, {wait_s:.1f}s bekleniyor...",
@@ -170,7 +187,7 @@ def synthesize_edge_episode(
 
 
 def synthesize_offline(text: str, out_m4a: Path, min_bytes: int = 1024) -> bool:
-    clean_text = strip_stress(text).strip()
+    clean_text = sanitize_for_tts(text)
     if not clean_text:
         return False
     out_m4a.parent.mkdir(parents=True, exist_ok=True)
@@ -256,7 +273,7 @@ def build_episode_audio(
             pass
 
     full_mp3 = ep_dir / "full.mp3"
-    segments = synthesize_edge_episode(sentences, full_mp3, retries=6)
+    segments = synthesize_edge_episode(sentences, full_mp3, retries=15)
     if segments is not None:
         # Clean up stale per-sentence mp3 and offline m4a files
         for stale in list(ep_dir.glob("s*.mp3")) + list(ep_dir.glob("*.m4a")):
@@ -291,14 +308,14 @@ def build_episode_audio(
 
     sentence_files: List[str] = []
     for idx, sent in enumerate(sentences, start=1):
-        text = strip_stress(str(sent.get("ru") or sent.get("ru_stressed") or ""))
+        text = sanitize_for_tts(str(sent.get("ru") or sent.get("ru_stressed") or ""))
         out_m4a = ep_dir / f"s{idx:02d}.m4a"
         if not synthesize_offline(text, out_m4a):
             raise RuntimeError(f"Offline TTS failed on {episode_id} sentence {idx}")
         sentence_files.append(out_m4a.name)
 
     full_text = " ... \n".join(
-        strip_stress(str(s.get("ru") or s.get("ru_stressed") or "")).strip()
+        sanitize_for_tts(str(s.get("ru") or s.get("ru_stressed") or ""))
         for s in sentences
     )
     full_m4a = ep_dir / "full.m4a"
@@ -419,6 +436,21 @@ def _align_word_bounds(
     return cues
 
 
+def _next_sprite_index(words_dir: Path, existing_cues: Dict[str, Dict[str, object]]) -> int:
+    max_idx = 1 if existing_cues else 0
+    for cue in existing_cues.values():
+        if isinstance(cue, dict):
+            fname = str(cue.get("file", ""))
+            m = re.match(r"^sprite_(\d+)\.mp3$", fname)
+            if m:
+                max_idx = max(max_idx, int(m.group(1)))
+    for p in words_dir.glob("sprite_*.mp3"):
+        m = re.match(r"^sprite_(\d+)\.mp3$", p.name)
+        if m:
+            max_idx = max(max_idx, int(m.group(1)))
+    return max_idx + 1
+
+
 def build_words_audio(
     episodes_dir: Path, audio_root: Path, force: bool = False
 ) -> Dict[str, object]:
@@ -427,98 +459,148 @@ def build_words_audio(
     words_dir.mkdir(parents=True, exist_ok=True)
     manifest_path = words_dir / "manifest.json"
     sprite_path = words_dir / "sprite.mp3"
-    cache_dir = words_dir / "cache"
+    existing_cues: Dict[str, Dict[str, object]] = {}
 
     if not force and manifest_path.exists():
         try:
             existing = json.loads(manifest_path.read_text(encoding="utf-8"))
-            mode = str(existing.get("mode", ""))
-            if mode == "sprite":
-                cues = existing.get("cues", {})
-                if (
-                    sprite_path.exists()
-                    and sprite_path.stat().st_size > 1024
-                    and isinstance(cues, dict)
-                    and all(w in cues for w in words)
-                ):
-                    return existing
-            elif mode == "endpoint":
-                if all(
-                    (cache_dir / word_cache_filename(w)).exists()
-                    and (cache_dir / word_cache_filename(w)).stat().st_size > 256
-                    for w in words
-                ):
-                    return existing
+            if str(existing.get("mode", "")) == "sprite":
+                raw_cues = existing.get("cues", {})
+                base_file = str(existing.get("sprite_file", "sprite.mp3"))
+                if isinstance(raw_cues, dict) and raw_cues:
+                    referenced_files = {
+                        str(c.get("file", base_file)) if isinstance(c, dict) else base_file
+                        for c in raw_cues.values()
+                    }
+                    all_files_ok = all(
+                        (words_dir / fname).exists() and (words_dir / fname).stat().st_size > 1024
+                        for fname in referenced_files
+                    )
+                    if all_files_ok:
+                        existing_cues = {
+                            str(k): dict(v)
+                            for k, v in raw_cues.items()
+                            if isinstance(v, dict)
+                        }
+                        if all(w in existing_cues for w in words):
+                            return existing
         except Exception:
-            pass
+            existing_cues = {}
 
-    full_text = "\n".join(f"{w}." for w in words)
-    if words:
-        for attempt in range(3):
+    missing = [w for w in words if w not in existing_cues]
+    if not missing and existing_cues:
+        manifest: Dict[str, object] = {
+            "mode": "sprite",
+            "engine": "edge-tts",
+            "voice_name": VOICE_DISPLAY_NAME,
+            "sprite_file": "sprite.mp3",
+            "word_count": len(existing_cues),
+            "cues": dict(sorted(existing_cues.items())),
+        }
+        return manifest
+
+    if force:
+        existing_cues = {}
+        for old_sprite in words_dir.glob("sprite_*.mp3"):
+            try:
+                old_sprite.unlink()
+            except OSError:
+                pass
+        missing = list(words)
+
+    CHUNK_SIZE = 50
+    merged_cues: Dict[str, Dict[str, object]] = dict(existing_cues)
+    next_idx = _next_sprite_index(words_dir, merged_cues)
+    chunks = [missing[i : i + CHUNK_SIZE] for i in range(0, len(missing), CHUNK_SIZE)]
+
+    for ci, chunk in enumerate(chunks):
+        if ci > 0:
+            time.sleep(1.5)
+        if next_idx == 1 and not merged_cues:
+            chunk_name = "sprite.mp3"
+        else:
+            chunk_name = f"sprite_{max(2, next_idx):02d}.mp3"
+        next_idx = max(2, next_idx + 1) if chunk_name == "sprite.mp3" else next_idx + 1
+        chunk_path = words_dir / chunk_name
+        tmp_mp3 = words_dir / f".{chunk_name}.tmp.mp3"
+        full_text = "\n".join(f"{w}." for w in chunk)
+
+        print(
+            f"  [kelime parçası {ci + 1}/{len(chunks)}] {len(chunk)} kelime -> {chunk_name} ...",
+            flush=True,
+        )
+        chunk_cues: Optional[Dict[str, Dict[str, float]]] = None
+        last_err: Optional[str] = None
+        for attempt in range(12):
             try:
                 audio_bytes, bounds = asyncio.run(
-                    _edge_stream_episode(full_text, sprite_path)
+                    _edge_stream_episode(full_text, tmp_mp3)
                 )
-                if audio_bytes <= 1024 or not sprite_path.exists():
-                    raise RuntimeError(f"Sprite audio too small: {audio_bytes} bytes")
-                cues = _align_word_bounds(words, bounds)
-                if cues is None:
-                    print(
-                        f"    [kelime hizalama hatası] bounds={len(bounds)} words={len(words)}",
-                        flush=True,
-                    )
+                if audio_bytes <= 1024 or not tmp_mp3.exists():
+                    raise RuntimeError(f"Sprite chunk too small: {audio_bytes} bytes")
+                aligned = _align_word_bounds(chunk, bounds)
+                if aligned is None:
+                    last_err = f"alignment mismatch: bounds={len(bounds)} words={len(chunk)}"
+                    print(f"    [kelime hizalama hatası] {last_err}", flush=True)
                     try:
-                        sprite_path.unlink()
+                        tmp_mp3.unlink()
                     except OSError:
                         pass
                     break
-                manifest: Dict[str, object] = {
-                    "mode": "sprite",
-                    "engine": "edge-tts",
-                    "voice_name": VOICE_DISPLAY_NAME,
-                    "sprite_file": "sprite.mp3",
-                    "word_count": len(cues),
-                    "cues": cues,
-                }
-                manifest_path.write_text(
-                    json.dumps(manifest, ensure_ascii=False, indent=2),
-                    encoding="utf-8",
-                )
-                return manifest
+                tmp_mp3.replace(chunk_path)
+                chunk_cues = aligned
+                break
             except Exception as exc:
-                if sprite_path.exists():
+                last_err = f"{type(exc).__name__}: {exc}"
+                if tmp_mp3.exists():
                     try:
-                        sprite_path.unlink()
+                        tmp_mp3.unlink()
                     except OSError:
                         pass
-                if attempt < 2:
-                    wait_s = 2.0 + attempt
+                if attempt < 11:
+                    wait_s = min(4.0, 1.5 + attempt * 0.5)
                     print(
-                        f"    [edge-tts kelime tekrar {attempt + 1}/2] "
+                        f"    [edge-tts kelime tekrar {attempt + 1}/11] "
                         f"{type(exc).__name__}, {wait_s:.1f}s bekleniyor...",
                         flush=True,
                     )
                     time.sleep(wait_s)
 
-    print(
-        "    [kelime sesi] edge-tts kullanılamadı; çevrimdışı Aida kelime önbelleği üretiliyor...",
-        flush=True,
-    )
-    cache_dir.mkdir(parents=True, exist_ok=True)
-    built = 0
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        results = list(pool.map(lambda w: ensure_word_audio_file(w, cache_dir), words))
-    built = sum(1 for r in results if r is not None)
-    if built != len(words):
-        raise RuntimeError(f"Offline word audio incomplete: {built}/{len(words)}")
+        if chunk_cues is None:
+            raise RuntimeError(
+                f"edge-tts failed for word chunk {chunk_name} ({len(chunk)} words): {last_err}"
+            )
 
-    manifest = {
-        "mode": "endpoint",
-        "engine": "macos-offline",
+        for word, cue in chunk_cues.items():
+            entry: Dict[str, object] = {
+                "start": cue["start"],
+                "end": cue["end"],
+                "file": chunk_name,
+            }
+            merged_cues[word] = entry
+
+        manifest = {
+            "mode": "sprite",
+            "engine": "edge-tts",
+            "voice_name": VOICE_DISPLAY_NAME,
+            "sprite_file": "sprite.mp3",
+            "word_count": len(merged_cues),
+            "cues": dict(sorted(merged_cues.items())),
+        }
+        manifest_path.write_text(
+            json.dumps(manifest, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        print(
+            f"  [kelime parçası {ci + 1}/{len(chunks)}] tamamlandı -> {chunk_name} (toplam {len(merged_cues)} kelime)",
+            flush=True,
+        )
+
+    return {
+        "mode": "sprite",
+        "engine": "edge-tts",
         "voice_name": VOICE_DISPLAY_NAME,
-        "word_count": built,
+        "sprite_file": "sprite.mp3",
+        "word_count": len(merged_cues),
+        "cues": dict(sorted(merged_cues.items())),
     }
-    manifest_path.write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-    return manifest

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+import time
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -39,7 +40,9 @@ def main() -> int:
         print("Üretilecek bölüm bulunamadı.", file=sys.stderr)
         return 1
 
-    for ep_path in episode_files:
+    for idx, ep_path in enumerate(episode_files):
+        if idx > 0:
+            time.sleep(2.0)
         print(f"Ses üretiliyor: {ep_path.stem} ...", flush=True)
         manifest = build_episode_audio(ep_path, audio_dir, force=args.force)
         mode = str(manifest.get("mode", "files"))

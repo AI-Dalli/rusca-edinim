@@ -20,8 +20,9 @@ import {
   writeBatch,
 } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-import { firebaseConfig, firebaseEnabled } from "./firebase-config.js?v=20261225c";
+import { firebaseConfig, firebaseEnabled } from "./firebase-config.js?v=20261226a";
 
+const ASSET_VERSION = "20261226a";
 const GUEST_STORAGE_KEY = "rusca_edinim_guest_v1";
 const CLOUD_CACHE_PREFIX = "rusca_edinim_cloud_cache_";
 const DAILY_GOAL_MIN = 45;
@@ -52,6 +53,12 @@ if (firebaseEnabled) {
     fbAuth = null;
     fbDb = null;
   }
+}
+
+function withAssetVersion(url) {
+  if (!url) return "";
+  const sep = url.includes("?") ? "&" : "?";
+  return `${url}${sep}v=${ASSET_VERSION}`;
 }
 
 export function stripStress(text) {
@@ -202,18 +209,18 @@ class AppStore {
   }
 
   async loadStaticAssets() {
-    const catRes = await fetch("./content/catalog.json", { cache: "no-store" });
+    const catRes = await fetch(withAssetVersion("./content/catalog.json"), { cache: "no-store" });
     if (!catRes.ok) throw new Error("catalog.json yüklenemedi");
     this.catalog = await catRes.json();
 
     const [ytData, lemmaData, wordManifest] = await Promise.all([
-      fetch(this.catalog.youtube_url || "./content/youtube_queue.json", { cache: "no-store" })
+      fetch(withAssetVersion(this.catalog.youtube_url || "./content/youtube_queue.json"), { cache: "no-store" })
         .then((r) => (r.ok ? r.json() : { tip_tr: "", playlists: [], videos: [] }))
         .catch(() => ({ tip_tr: "", playlists: [], videos: [] })),
-      fetch(this.catalog.lemma_map_url || "./content/lemma_map.json", { cache: "no-store" })
+      fetch(withAssetVersion(this.catalog.lemma_map_url || "./content/lemma_map.json"), { cache: "no-store" })
         .then((r) => (r.ok ? r.json() : {}))
         .catch(() => ({})),
-      fetch(this.catalog.word_audio_manifest_url || "./audio/words/manifest.json", { cache: "no-store" })
+      fetch(withAssetVersion(this.catalog.word_audio_manifest_url || "./audio/words/manifest.json"), { cache: "no-store" })
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null),
     ]);
@@ -221,12 +228,23 @@ class AppStore {
     this.youtubeQueue = ytData;
     this.lemmaMap = lemmaData || {};
     if (wordManifest && wordManifest.mode === "sprite" && wordManifest.sprite_file) {
+      const resolvedCues = {};
+      Object.entries(wordManifest.cues || {}).forEach(([k, c]) => {
+        if (c && typeof c === "object") {
+          const file = String(c.file || wordManifest.sprite_file);
+          resolvedCues[k] = {
+            start: Number(c.start || 0),
+            end: Number(c.end || 0),
+            url: withAssetVersion(`./audio/words/${file}`),
+          };
+        }
+      });
       this.wordAudio = {
         mode: "sprite",
         engine: String(wordManifest.engine || "edge-tts"),
         voice_name: String(wordManifest.voice_name || "Aida"),
-        sprite_url: `./audio/words/${wordManifest.sprite_file}`,
-        cues: wordManifest.cues || {},
+        sprite_url: withAssetVersion(`./audio/words/${wordManifest.sprite_file}`),
+        cues: resolvedCues,
       };
     }
 
@@ -253,7 +271,7 @@ class AppStore {
     const meta = ((this.catalog && this.catalog.episodes) || []).find((e) => e.id === epId);
     if (!meta) throw new Error("Bölüm bulunamadı");
 
-    const epData = await fetch(meta.episode_url, { cache: "no-store" }).then((r) => {
+    const epData = await fetch(withAssetVersion(meta.episode_url), { cache: "no-store" }).then((r) => {
       if (!r.ok) throw new Error("Bölüm JSON yüklenemedi");
       return r.json();
     });
@@ -261,7 +279,7 @@ class AppStore {
     let audioInfo = null;
     if (meta.audio_manifest_url) {
       try {
-        const amRes = await fetch(meta.audio_manifest_url, { cache: "no-store" });
+        const amRes = await fetch(withAssetVersion(meta.audio_manifest_url), { cache: "no-store" });
         if (amRes.ok) {
           const manifest = await amRes.json();
           const fullFile = manifest.full_file || "";
@@ -271,9 +289,9 @@ class AppStore {
             engine: manifest.engine || "unknown",
             mode: manifest.mode || "files",
             ext: manifest.ext || "mp3",
-            full_url: fullFile ? `./audio/${epId}/${fullFile}` : "",
+            full_url: fullFile ? withAssetVersion(`./audio/${epId}/${fullFile}`) : "",
             segments: Array.isArray(manifest.segments) ? manifest.segments : [],
-            sentence_urls: sents.map((name) => `./audio/${epId}/${name}`),
+            sentence_urls: sents.map((name) => withAssetVersion(`./audio/${epId}/${name}`)),
           };
         }
       } catch (_err) {
@@ -771,7 +789,7 @@ class AppStore {
     return next;
   }
 
-  async setWordStatus(lemmaRaw, statusRaw) {
+  async setWordStatus(lemmaRaw, statusRaw, sampleTrRaw = "") {
     const lemma = safeDocId(normalizeWord(lemmaRaw));
     const status = String(statusRaw || "").toLowerCase();
     if (!lemma || !VALID_STATUSES.has(status)) throw new Error("Geçersiz kelime durumu");
@@ -786,7 +804,7 @@ class AppStore {
       status,
       encounters: clampInt(prev.encounters, 0, 100000),
       clicks: clampInt(prev.clicks, 0, 100000),
-      sample_tr: clipStr(prev.sample_tr, 300),
+      sample_tr: clipStr(prev.sample_tr, 300) || clipStr(sampleTrRaw, 300),
       last_seen: nowIso(),
     };
     this.progress.words[lemma] = next;

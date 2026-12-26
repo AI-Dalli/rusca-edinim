@@ -1,4 +1,4 @@
-import { store, stripStress } from "./store.js?v=20261225c";
+import { store, stripStress } from "./store.js?v=20261226a";
 
 const WORD_RE = /([а-яА-ЯёЁ\u0301]+)/g;
 
@@ -26,6 +26,7 @@ const state = {
   // Word pronunciation audio
   wordAudioEl: null,
   wordAudioTimer: null,
+  wordMetaHandler: null,
   loadedWordSpriteUrl: "",
   lastClickedWord: "",
 
@@ -267,6 +268,7 @@ function renderEpisode() {
 
       const span = document.createElement("span");
       span.className = "ru-word";
+      span.dataset.lemma = lemma;
       if (status === "learning" || state.clickedLemmasThisRun.has(lemma)) {
         span.classList.add("word-learning");
       } else if (status === "known") {
@@ -441,6 +443,10 @@ function clearWordAudioTimer() {
 
 function stopWordAudio() {
   clearWordAudioTimer();
+  if (els.wordAudioEl && state.wordMetaHandler) {
+    els.wordAudioEl.removeEventListener("loadedmetadata", state.wordMetaHandler);
+    state.wordMetaHandler = null;
+  }
   if (els.wordAudioEl) {
     els.wordAudioEl.pause();
   }
@@ -565,12 +571,14 @@ function handlePrevOrRewind() {
   playSentenceAt(prev, state.isPlayingSequence);
 }
 
-function ensureWordSpriteLoaded() {
+function ensureWordSpriteLoaded(targetUrl = "") {
   const wa = state.appState && state.appState.word_audio;
-  if (!wa || wa.mode !== "sprite" || !wa.sprite_url) return;
-  if (state.loadedWordSpriteUrl !== wa.sprite_url) {
-    state.loadedWordSpriteUrl = wa.sprite_url;
-    els.wordAudioEl.src = wa.sprite_url;
+  if (!wa || wa.mode !== "sprite") return;
+  const url = targetUrl || wa.sprite_url || "";
+  if (!url) return;
+  if (state.loadedWordSpriteUrl !== url) {
+    state.loadedWordSpriteUrl = url;
+    els.wordAudioEl.src = url;
     els.wordAudioEl.load();
   }
 }
@@ -594,9 +602,10 @@ function playWordPronunciation(rawWord) {
 
   const wa = state.appState && state.appState.word_audio;
   const cue = wa && wa.mode === "sprite" && wa.cues ? wa.cues[key] : null;
+  const targetUrl = (cue && cue.url) || (wa && wa.sprite_url) || "";
 
-  if (cue && wa.sprite_url) {
-    ensureWordSpriteLoaded();
+  if (cue && targetUrl) {
+    ensureWordSpriteLoaded(targetUrl);
     const el = els.wordAudioEl;
     const startSpriteCue = () => {
       try {
@@ -621,14 +630,15 @@ function playWordPronunciation(rawWord) {
       });
     };
 
-    if (el.readyState >= 1) {
+    if (el.readyState >= 1 && state.loadedWordSpriteUrl === targetUrl) {
       startSpriteCue();
     } else {
-      const onMeta = () => {
-        el.removeEventListener("loadedmetadata", onMeta);
+      state.wordMetaHandler = () => {
+        el.removeEventListener("loadedmetadata", state.wordMetaHandler);
+        state.wordMetaHandler = null;
         startSpriteCue();
       };
-      el.addEventListener("loadedmetadata", onMeta);
+      el.addEventListener("loadedmetadata", state.wordMetaHandler);
     }
     return;
   }
@@ -650,6 +660,26 @@ function hidePopover() {
   els.wordPopover.hidden = true;
 }
 
+function syncWordSpansAndCoverage(lemma, status) {
+  if (els.sentencesList) {
+    els.sentencesList.querySelectorAll(".ru-word").forEach((el) => {
+      if (el.dataset.lemma === lemma) {
+        el.classList.toggle("word-learning", status === "learning");
+        el.classList.toggle("word-known", status === "known");
+      }
+    });
+  }
+  if (state.episodePayload && state.episodePayload.episode) {
+    const plain = (state.episodePayload.episode.sentences || [])
+      .map((s) => s.ru || "")
+      .join("\n");
+    const cov = store.analyzeText(plain);
+    state.episodePayload.coverage = cov;
+    els.episodeCoverageBadge.textContent =
+      `Bilinen: %${formatTrDecimal(cov.known_pct, 1)} · Tanıdık: %${formatTrDecimal(cov.familiar_pct, 1)} (${cov.total_tokens} kelime)`;
+  }
+}
+
 async function handleWordClick(spanEl, surfaceWord, lemma, trMeaning) {
   const rect = spanEl.getBoundingClientRect();
   state.lastClickedWord = surfaceWord;
@@ -668,14 +698,44 @@ async function handleWordClick(spanEl, surfaceWord, lemma, trMeaning) {
 
   playWordPronunciation(surfaceWord);
 
+  const currentStatus =
+    (state.episodePayload &&
+      state.episodePayload.word_statuses &&
+      state.episodePayload.word_statuses[lemma]) ||
+    "new";
+  const isCurrentlyLearning =
+    currentStatus === "learning" || state.clickedLemmasThisRun.has(lemma);
+
+  if (isCurrentlyLearning) {
+    state.clickedLemmasThisRun.delete(lemma);
+    els.popoverFoot.textContent = "Oturmuş işaretlendi · Tekrardan çıkarıldı ✓";
+    els.popoverFoot.classList.add("known-foot");
+    if (state.episodePayload && state.episodePayload.word_statuses) {
+      state.episodePayload.word_statuses[lemma] = "known";
+    }
+    syncWordSpansAndCoverage(lemma, "known");
+
+    try {
+      await store.setWordStatus(lemma, "known", trMeaning);
+      syncWordSpansAndCoverage(lemma, "known");
+      refreshAppState();
+    } catch (_err) {
+      // Keep UI calm
+    }
+    return;
+  }
+
   state.clickedLemmasThisRun.add(lemma);
-  spanEl.classList.add("word-learning");
+  els.popoverFoot.textContent = "Tekrar havuzuna eklendi ✓ (çıkarmak için tekrar tıkla)";
+  els.popoverFoot.classList.remove("known-foot");
+  if (state.episodePayload && state.episodePayload.word_statuses) {
+    state.episodePayload.word_statuses[lemma] = "learning";
+  }
+  syncWordSpansAndCoverage(lemma, "learning");
 
   try {
     await store.recordWordClick(lemma, trMeaning);
-    if (state.episodePayload && state.episodePayload.word_statuses) {
-      state.episodePayload.word_statuses[lemma] = "learning";
-    }
+    syncWordSpansAndCoverage(lemma, "learning");
     refreshAppState();
   } catch (_err) {
     // Keep UI calm
@@ -1321,6 +1381,7 @@ async function init() {
     ["popoverSpeakBtn", "popover-speak-btn"],
     ["popoverLemma", "popover-lemma"],
     ["popoverTr", "popover-tr"],
+    ["popoverFoot", "popover-foot"],
     ["authModalBackdrop", "auth-modal-backdrop"],
     ["authModalClose", "auth-modal-close"],
     ["authSignedOutView", "auth-signed-out-view"],
