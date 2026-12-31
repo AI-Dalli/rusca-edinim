@@ -31,7 +31,7 @@ rules_version = '2';
 //   Not directly readable or writable (denied by default rule). Prevents
 //   listing `/users`. All user data lives in owner-isolated subcollections.
 //
-// Collection: /users/{userId}/profile/{docId}
+// Collection: /users/{userId}/profile/{docId} and /users/{userId}/en_profile/{docId}
 // Document ID: Must be 'main' (singleton; collection listing denied)
 // Core Fields (optional if absent; strictly validated when present):
 //   - goalMin: int (1..600) - daily study goal in minutes
@@ -39,7 +39,7 @@ rules_version = '2';
 //   - updatedAt: string (0..64) - ISO timestamp string
 // Total Keys: <= 20 (allows bounded future fields)
 //
-// Collection: /users/{userId}/words/{lemma}
+// Collection: /users/{userId}/words/{lemma} and /users/{userId}/en_words/{lemma}
 // Document ID: lemma string (1..60 chars, must match data.lemma)
 // Required Fields (on both create and update):
 //   - lemma: string (1..60, immutable via docId match)
@@ -50,7 +50,7 @@ rules_version = '2';
 //   - last_seen: string (0..64)
 // Total Keys: <= 15 (allows bounded future fields)
 //
-// Collection: /users/{userId}/daily/{day}
+// Collection: /users/{userId}/daily/{day} and /users/{userId}/en_daily/{day}
 // Document ID: YYYY-MM-DD string (size == 10, must match data.day)
 // Required Fields (on both create and update):
 //   - day: string (size == 10, ^[0-9]{4}-[0-9]{2}-[0-9]{2}$, immutable via docId match)
@@ -59,7 +59,7 @@ rules_version = '2';
 //   - updatedAt: string (0..64)
 // Total Keys: <= 15 (allows bounded future fields)
 //
-// Collection: /users/{userId}/episode_runs/{runId}
+// Collection: /users/{userId}/episode_runs/{runId} and /users/{userId}/en_episode_runs/{runId}
 // Document ID: runId (1..128 chars)
 // Required Fields (on both create and update):
 //   - episode_id: string (1..40)
@@ -70,7 +70,7 @@ rules_version = '2';
 //   - created_at: string (0..64, immutable on update)
 // Total Keys: <= 15 (allows bounded future fields)
 //
-// Collection: /users/{userId}/video_logs/{logId}
+// Collection: /users/{userId}/video_logs/{logId} and /users/{userId}/en_video_logs/{logId}
 // Document ID: logId (1..128 chars)
 // Required Fields (on both create and update):
 //   - video_id: string (1..40)
@@ -79,7 +79,7 @@ rules_version = '2';
 //   - created_at: string (0..64, immutable on update)
 // Total Keys: <= 15 (allows bounded future fields)
 //
-// Collection: /users/{userId}/notes/{noteId}
+// Collection: /users/{userId}/notes/{noteId} and /users/{userId}/en_notes/{noteId}
 // Document ID: noteId (1..128 chars)
 // Required Fields (on both create and update):
 //   - episode_id: string (0..40)
@@ -296,6 +296,87 @@ service cloud.firestore {
 
       // 6. User notes (`/users/{userId}/notes/{noteId}`)
       match /notes/{noteId} {
+        allow read, delete: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidDocId(noteId) &&
+                         uidUnchanged() &&
+                         isValidNote(request.resource.data);
+        allow update: if isOwner(userId) &&
+                         isValidDocId(noteId) &&
+                         uidNotModified() &&
+                         areImmutableFieldsUnchanged(['created_at']) &&
+                         isValidNote(request.resource.data);
+      }
+
+      // ---------------------------------------------------------------
+      // Parallel English Subcollections (`en_*`)
+      // ---------------------------------------------------------------
+
+      // 7. English profile singleton (`/users/{userId}/en_profile/main`)
+      match /en_profile/{docId} {
+        allow read, delete: if isOwner(userId) && docId == 'main';
+        allow create: if isOwner(userId) &&
+                         docId == 'main' &&
+                         uidUnchanged() &&
+                         isValidProfile(request.resource.data);
+        allow update: if isOwner(userId) &&
+                         docId == 'main' &&
+                         uidNotModified() &&
+                         isValidProfile(request.resource.data);
+      }
+
+      // 8. Learned/tracked English lemmas (`/users/{userId}/en_words/{lemma}`)
+      match /en_words/{lemma} {
+        allow read, delete: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         uidUnchanged() &&
+                         isValidWord(request.resource.data, lemma);
+        allow update: if isOwner(userId) &&
+                         uidNotModified() &&
+                         isValidWord(request.resource.data, lemma);
+      }
+
+      // 9. Daily English study activity (`/users/{userId}/en_daily/{day}`)
+      match /en_daily/{day} {
+        allow read, delete: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         uidUnchanged() &&
+                         isValidDaily(request.resource.data, day);
+        allow update: if isOwner(userId) &&
+                         uidNotModified() &&
+                         isValidDaily(request.resource.data, day);
+      }
+
+      // 10. English episode reading/listening run logs (`/users/{userId}/en_episode_runs/{runId}`)
+      match /en_episode_runs/{runId} {
+        allow read, delete: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidDocId(runId) &&
+                         uidUnchanged() &&
+                         isValidEpisodeRun(request.resource.data);
+        allow update: if isOwner(userId) &&
+                         isValidDocId(runId) &&
+                         uidNotModified() &&
+                         areImmutableFieldsUnchanged(['created_at']) &&
+                         isValidEpisodeRun(request.resource.data);
+      }
+
+      // 11. English video watch logs (`/users/{userId}/en_video_logs/{logId}`)
+      match /en_video_logs/{logId} {
+        allow read, delete: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidDocId(logId) &&
+                         uidUnchanged() &&
+                         isValidVideoLog(request.resource.data);
+        allow update: if isOwner(userId) &&
+                         isValidDocId(logId) &&
+                         uidNotModified() &&
+                         areImmutableFieldsUnchanged(['created_at']) &&
+                         isValidVideoLog(request.resource.data);
+      }
+
+      // 12. English user notes (`/users/{userId}/en_notes/{noteId}`)
+      match /en_notes/{noteId} {
         allow read, delete: if isOwner(userId);
         allow create: if isOwner(userId) &&
                          isValidDocId(noteId) &&

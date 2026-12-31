@@ -1,0 +1,111 @@
+{
+  "tip_tr": "A1–A2 kuralı: Günlük 25 dakikanın ~10 dakikasını gerçek insan sesli anlaşılabilir İngilizce videoya ayır. Altyazı açacaksan yalnızca İngilizce altyazı kullan; Türkçeye çevirmeden görsel ve bağlamdan anlam yakala.",
+  "playlists": [
+    {
+      "id": "ce-intro",
+      "title": "Comprehensible English — Beginner Intro Course (ALG)",
+      "channel": "@ComprehensibleEnglish",
+      "url": "https://www.youtube.com/playlist?list=PLqE81DRO-TpHB0YabMgRBBax7sWhK9hgm",
+      "note_tr": "Çevirisiz, çizim ve görsel destekli doğal İngilizce edinim dersleri."
+    },
+    {
+      "id": "ee-conv",
+      "title": "Easy English — Real Everyday Conversations",
+      "channel": "@EasyEnglishVideos",
+      "url": "https://www.youtube.com/playlist?list=PLUiFeF9KuaPZiJqP0dcYoCvZ3dgUYcts2",
+      "note_tr": "Sokakta ve günlük hayatta yavaş, net gerçek İngilizce diyaloglar (A1–A2)."
+    }
+  ],
+  "videos": [
+    {
+      "id": "V1-vyghIugI",
+      "order": 1,
+      "title": "DRINK — Learn English Verbs (Easy Beginner Lesson)",
+      "channel": "@ComprehensibleEnglish",
+      "duration": "7:35",
+      "duration_min": 8,
+      "url": "https://www.youtube.com/watch?v=V1-vyghIugI"
+    },
+    {
+      "id": "kMsy__T_4GY",
+      "order": 2,
+      "title": "PLAY — Learn English Verbs (Easy Beginner Lesson)",
+      "channel": "@ComprehensibleEnglish",
+      "duration": "8:05",
+      "duration_min": 8,
+      "url": "https://www.youtube.com/watch?v=kMsy__T_4GY"
+    },
+    {
+      "id": "n50v95kAJCQ",
+      "order": 3,
+      "title": "STAND — Learn English Verbs (Easy Beginner Lesson)",
+      "channel": "@ComprehensibleEnglish",
+      "duration": "4:01",
+      "duration_min": 4,
+      "url": "https://www.youtube.com/watch?v=n50v95kAJCQ"
+    },
+    {
+      "id": "jh3W6Y5jUhQ",
+      "order": 4,
+      "title": "WRITE — Learn English Verbs (Natural Approach)",
+      "channel": "@ComprehensibleEnglish",
+      "duration": "3:44",
+      "duration_min": 4,
+      "url": "https://www.youtube.com/watch?v=jh3W6Y5jUhQ"
+    },
+    {
+      "id": "Inkd4LmsQZ0",
+      "order": 5,
+      "title": "CLIMB — Learn English Verbs (Easy Beginner Lesson)",
+      "channel": "@ComprehensibleEnglish",
+      "duration": "6:36",
+      "duration_min": 7,
+      "url": "https://www.youtube.com/watch?v=Inkd4LmsQZ0"
+    },
+    {
+      "id": "PAIjNR0LpLw",
+      "order": 6,
+      "title": "PUSH — Learn English Verbs (Natural Approach)",
+      "channel": "@ComprehensibleEnglish",
+      "duration": "9:14",
+      "duration_min": 9,
+      "url": "https://www.youtube.com/watch?v=PAIjNR0LpLw"
+    },
+    {
+      "id": "jGn6bIbXlGY",
+      "order": 7,
+      "title": "How to Use 'WAS' and 'WERE' | Super Easy English 21",
+      "channel": "@EasyEnglishVideos",
+      "duration": "8:00",
+      "duration_min": 8,
+      "url": "https://www.youtube.com/watch?v=jGn6bIbXlGY"
+    },
+    {
+      "id": "LLLJwE6vr2k",
+      "order": 8,
+      "title": "Restaurant Conversation in Slow English | Super Easy English 24",
+      "channel": "@EasyEnglishVideos",
+      "duration": "10:38",
+      "duration_min": 11,
+      "url": "https://www.youtube.com/watch?v=LLLJwE6vr2k"
+    },
+    {
+      "id": "9iLcj6kfn_0",
+      "order": 9,
+      "title": "Learn 50 English Words and Their Opposites | Super Easy English 30",
+      "channel": "@EasyEnglishVideos",
+      "duration": "10:31",
+      "duration_min": 11,
+      "url": "https://www.youtube.com/watch?v=9iLcj6kfn_0"
+    },
+    {
+      "id": "fEacJtQbTko",
+      "order": 10,
+      "title": "Asking Friends in Brighton How They Met | Easy English 182",
+      "channel": "@EasyEnglishVideos",
+      "duration": "11:21",
+      "duration_min": 11,
+      "url": "https://www.youtube.com/watch?v=fEacJtQbTko"
+    }
+  ]
+}

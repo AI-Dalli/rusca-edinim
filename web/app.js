@@ -1,16 +1,77 @@
-import { store, stripStress } from "./store.js?v=20261226a";
+import { normalizeWord, store, stripStress } from "./store.js?v=20261231a";
 
-const WORD_RE = /([а-яА-ЯёЁ\u0301]+)/g;
+const WORD_RE_BY_LANG = {
+  ru: /([а-яА-ЯёЁ\u0301]+)/g,
+  en: /([a-zA-Z]+(?:['’][a-zA-Z]+)?)/g,
+};
+
+const LANG_UI = {
+  ru: {
+    pageTitle: "Rusça Edinim · Aida",
+    brandMark: "А",
+    brandTitleHtml: 'Rusça Edinim <span class="brand-dot">·</span> Aida',
+    brandSub: "Мину́та вперёд — Seviye 1 (A0)",
+    youtubeTab: "YouTube (Gerçek Ses · 20 dk)",
+    dailyTitle: "Bugünün 45 Dakikalık Akışı",
+    taskNewEpTitle: "Yeni Bölüm (~15 dk)",
+    taskReviewEpTitle: "Tekrar Bölümü (~10 dk)",
+    taskVideoTitle: "Gerçek Rusça Video (20 dk)",
+    taskVideoSub: "Comprehensible Russian (A0)",
+    modeBilingual: "1. Tur: Paralel (TR Açık)",
+    modeFlow: "2. Tur: Akış (TR Gizli)",
+    modeUnstressed: "İleri: Vurgusuz",
+    showUnstressed: true,
+    readerHintHtml:
+      'Anlamına ve sesine bakmak için herhangi bir kelimeye tıkla; <strong>Aida</strong> sesli okur ama otomatik eklemez. Tekrar sözlüğüne eklemek için kutunun sağ altındaki <strong>Sözlüğe Dahil Et</strong> butonuna bas.',
+    ytHeading: "Gerçek İnsan Sesi · Başlangıç Rusça (A0)",
+    ytSubHeading: "Doğrulanmış İlk 10 Video — Comprehensible Russian",
+    analyzeDesc:
+      "Dışarıdan bir Rusça hikâye, mesaj veya altyazı yapıştır. Tarayıcıdaki kök haritası (bölüm kelimeleri için tam, yeni metinlerde yaklaşık) mevcut kelime havuzuna göre kapsam oranını ölçer.",
+    analyzePlaceholder: "Örn: Привет! Как дела? Сегодня хорошая погода, мы идём в кафе...",
+    voiceName: "Aida",
+    speechLang: "ru-RU",
+    videoGoalMin: 20,
+    defaultMode: "bilingual",
+  },
+  en: {
+    pageTitle: "İngilizce Edinim · Clara",
+    brandMark: "E",
+    brandTitleHtml: 'İngilizce Edinim <span class="brand-dot">·</span> Clara',
+    brandSub: "The Hidden Note — Seviye A1–A2",
+    youtubeTab: "YouTube (Gerçek Ses · 10 dk)",
+    dailyTitle: "Bugünün 25 Dakikalık Akışı",
+    taskNewEpTitle: "Yeni Bölüm (~10 dk)",
+    taskReviewEpTitle: "Tekrar Bölümü (~5 dk)",
+    taskVideoTitle: "Gerçek İngilizce Video (10 dk)",
+    taskVideoSub: "Comprehensible English & Easy English (A1–A2)",
+    modeBilingual: "Paralel (TR Açık)",
+    modeFlow: "1. Tur: Akış (TR Gizli)",
+    modeUnstressed: "",
+    showUnstressed: false,
+    readerHintHtml:
+      'Anlamına ve sesine bakmak için herhangi bir kelimeye tıkla; <strong>Clara</strong> sesli okur ama otomatik eklemez. Tekrar sözlüğüne eklemek için kutunun sağ altındaki <strong>Sözlüğe Dahil Et</strong> butonuna bas.',
+    ytHeading: "Gerçek İnsan Sesi · İngilizce (A1–A2)",
+    ytSubHeading: "Doğrulanmış İlk 10 Video — Comprehensible & Easy English",
+    analyzeDesc:
+      "Dışarıdan bir İngilizce hikâye, mesaj veya altyazı yapıştır. Tarayıcıdaki kök haritası (bölüm kelimeleri için tam, yeni metinlerde yaklaşık) mevcut kelime havuzuna göre kapsam oranını ölçer.",
+    analyzePlaceholder: "Örn: Hello! I'm heading to the cafe across the street after my break...",
+    voiceName: "Clara",
+    speechLang: "en-US",
+    videoGoalMin: 10,
+    defaultMode: "flow",
+  },
+};
 
 const state = {
   appState: null,
   currentEpisodeId: "ep001",
   episodePayload: null,
-  readingMode: "bilingual", // bilingual | flow | unstressed
+  readingMode: "bilingual",
   difficulty: "just_right",
-  authMode: "login", // login | signup
-  clickedLemmasThisRun: new Set(),
+  authMode: "login",
+  addedLemmasThisRun: new Set(),
   revealedSentenceIds: new Set(),
+  activePopoverWord: null, // { surfaceWord, lemma, trMeaning }
 
   // Audio playback
   audioEl: null,
@@ -40,6 +101,10 @@ const els = {};
 
 function qs(id) {
   return document.getElementById(id);
+}
+
+function ui() {
+  return LANG_UI[store.lang] || LANG_UI.ru;
 }
 
 function formatMMSS(sec) {
@@ -87,6 +152,42 @@ function switchTab(tabName) {
   hidePopover();
 }
 
+function applyLanguageChrome() {
+  const copy = ui();
+  document.title = copy.pageTitle;
+  els.brandMark.textContent = copy.brandMark;
+  els.brandTitle.innerHTML = copy.brandTitleHtml;
+  els.brandSub.textContent = copy.brandSub;
+  els.tabBtnYoutube.textContent = copy.youtubeTab;
+  els.dailyCardTitle.textContent = copy.dailyTitle;
+  els.taskNewEpTitle.textContent = copy.taskNewEpTitle;
+  els.taskReviewEpTitle.textContent = copy.taskReviewEpTitle;
+  els.taskVideoTitle.textContent = copy.taskVideoTitle;
+  els.segModeBilingual.textContent = copy.modeBilingual;
+  els.segModeFlow.textContent = copy.modeFlow;
+  if (copy.showUnstressed) {
+    els.segModeUnstressed.textContent = copy.modeUnstressed;
+    els.segModeUnstressed.hidden = false;
+  } else {
+    els.segModeUnstressed.hidden = true;
+    if (state.readingMode === "unstressed") {
+      state.readingMode = "flow";
+    }
+  }
+  els.readerHint.innerHTML = copy.readerHintHtml;
+  els.ytHeading.textContent = copy.ytHeading;
+  els.ytSubHeading.textContent = copy.ytSubHeading;
+  els.analyzeDesc.textContent = copy.analyzeDesc;
+  els.analyzeInput.placeholder = copy.analyzePlaceholder;
+
+  document.querySelectorAll("#lang-switch .seg-btn[data-lang]").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.lang === store.lang);
+  });
+  document.querySelectorAll(".seg-btn[data-mode]").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.mode === state.readingMode);
+  });
+}
+
 function refreshAppState() {
   state.appState = store.getAppState();
   renderAllMeta();
@@ -125,7 +226,7 @@ function renderAuthUI() {
 function renderTopStats(summary) {
   if (!summary) return;
   const today = summary.today;
-  const goal = today.goal_min || 45;
+  const goal = today.goal_min || store.cfg.defaultGoalMin;
   const pct = Math.min(100, Math.round((today.total_min / goal) * 100));
   els.todayMinText.textContent = `${formatTrDecimal(today.total_min, 1)} / ${goal} dk`;
   els.todayProgressFill.style.width = `${pct}%`;
@@ -137,6 +238,7 @@ function renderTopStats(summary) {
 function renderDailyTasks() {
   const data = state.appState;
   if (!data) return;
+  const copy = ui();
   const eps = data.episodes || [];
   const firstUnfinished = eps.find((e) => e.runs === 0) || eps[0];
   const lastFinished = [...eps].reverse().find((e) => e.runs > 0) || eps[0];
@@ -147,13 +249,16 @@ function renderDailyTasks() {
     els.taskNewEp.classList.toggle("done", firstUnfinished.runs > 0);
   }
   if (lastFinished) {
-    els.taskReviewEpSub.textContent = `Bölüm ${lastFinished.number} (Türkçesiz 2. tur)`;
+    els.taskReviewEpSub.textContent = `Bölüm ${lastFinished.number} (Türkçesiz akış)`;
     els.taskReviewEp.dataset.targetEp = lastFinished.id;
     els.taskReviewEp.classList.toggle("done", lastFinished.runs >= 2);
   }
   const videoMin = data.summary.today.video_min || 0;
-  els.taskVideoSub.textContent = videoMin >= 20 ? `Bugün ${formatTrDecimal(videoMin, 0)} dk izlendi ✓` : "Comprehensible Russian (A0)";
-  els.taskVideo.classList.toggle("done", videoMin >= 20);
+  els.taskVideoSub.textContent =
+    videoMin >= copy.videoGoalMin
+      ? `Bugün ${formatTrDecimal(videoMin, 0)} dk izlendi ✓`
+      : copy.taskVideoSub;
+  els.taskVideo.classList.toggle("done", videoMin >= copy.videoGoalMin);
 }
 
 function renderEpisodePills() {
@@ -170,10 +275,17 @@ function renderEpisodePills() {
   });
 }
 
-function engineLabel(engine) {
-  if (engine === "edge-tts") return "Ses: Aida · Doğal";
-  if (engine === "macos-offline") return "Ses: Aida · Çevrimdışı";
-  return "Ses: Aida";
+function engineLabel(engine, voiceName) {
+  const name = voiceName || ui().voiceName;
+  if (engine === "edge-tts") return `Ses: ${name} · Doğal`;
+  if (engine === "macos-offline") return `Ses: ${name} · Çevrimdışı`;
+  return `Ses: ${name}`;
+}
+
+function updateCoverageBadge(cov) {
+  if (!cov) return;
+  els.episodeCoverageBadge.textContent =
+    `Bilinen: %${formatTrDecimal(cov.known_pct, 1)} · Tanıdık: %${formatTrDecimal(cov.familiar_pct, 1)} (${cov.total_tokens} kelime)`;
 }
 
 function renderEpisode() {
@@ -183,23 +295,27 @@ function renderEpisode() {
   const cov = payload.coverage;
   const audio = payload.audio;
   const wordStatuses = payload.word_statuses || {};
+  const lang = store.lang;
+  const wordRe = WORD_RE_BY_LANG[lang] || WORD_RE_BY_LANG.ru;
+  const voiceName = (audio && audio.voice_name) || ui().voiceName;
+  const rawTitle = ep.title || ep.title_ru || "";
 
   els.epSeriesTag.textContent = `${ep.series} · ${ep.series_tr} · ${ep.level}`;
-  els.epTitleRu.textContent = state.readingMode === "unstressed" ? stripStress(ep.title_ru) : ep.title_ru;
+  els.epTitleRu.textContent =
+    lang === "ru" && state.readingMode === "unstressed" ? stripStress(rawTitle) : rawTitle;
   els.epTitleTr.textContent = ep.title_tr;
   els.epSocialFocus.textContent = ep.social_focus ? `Sosyal odak: ${ep.social_focus}` : "";
-  els.voiceBadge.textContent = engineLabel(audio && audio.engine);
+  els.voiceBadge.textContent = engineLabel(audio && audio.engine, voiceName);
 
   if (audio && audio.full_url) {
     els.downloadFullAudio.href = audio.full_url;
-    els.downloadFullAudio.setAttribute("download", `${ep.id}_Aida.${audio.ext || "mp3"}`);
+    els.downloadFullAudio.setAttribute("download", `${ep.id}_${voiceName}.${audio.ext || "mp3"}`);
     els.downloadFullAudio.hidden = false;
   } else {
     els.downloadFullAudio.hidden = true;
   }
 
-  els.episodeCoverageBadge.textContent =
-    `Bilinen: %${formatTrDecimal(cov.known_pct, 1)} · Tanıdık: %${formatTrDecimal(cov.familiar_pct, 1)} (${cov.total_tokens} kelime)`;
+  updateCoverageBadge(cov);
 
   const list = els.sentencesList;
   list.innerHTML = "";
@@ -222,7 +338,7 @@ function renderEpisode() {
     const speakBtn = document.createElement("button");
     speakBtn.type = "button";
     speakBtn.className = "sent-icon-btn";
-    speakBtn.title = "Bu cümleyi dinle (Aida)";
+    speakBtn.title = `Bu cümleyi dinle (${voiceName})`;
     speakBtn.textContent = "🔊";
     speakBtn.addEventListener("click", () => playSingleSentence(idx));
     actions.appendChild(speakBtn);
@@ -250,26 +366,30 @@ function renderEpisode() {
 
     const ruLine = document.createElement("div");
     ruLine.className = "ru-line";
-    const displayRu = state.readingMode === "unstressed" ? sent.ru : sent.ru_stressed;
+    const plainText = sent.text || sent.ru || "";
+    const displayText =
+      lang === "ru" && state.readingMode !== "unstressed"
+        ? sent.ru_stressed || plainText
+        : plainText;
     const gloss = sent.gloss || {};
 
     let lastIdx = 0;
     let match;
-    WORD_RE.lastIndex = 0;
-    while ((match = WORD_RE.exec(displayRu)) !== null) {
+    wordRe.lastIndex = 0;
+    while ((match = wordRe.exec(displayText)) !== null) {
       if (match.index > lastIdx) {
-        ruLine.appendChild(document.createTextNode(displayRu.slice(lastIdx, match.index)));
+        ruLine.appendChild(document.createTextNode(displayText.slice(lastIdx, match.index)));
       }
       const surfaceWord = match[1];
-      const lookupKey = stripStress(surfaceWord).toLowerCase();
-      const info = gloss[lookupKey] || { lemma: lookupKey, tr: "" };
-      const lemma = String(info.lemma || lookupKey).toLowerCase();
+      const lookupKey = normalizeWord(surfaceWord, lang);
+      const info = gloss[lookupKey] || { lemma: store.getLemma(lookupKey, lang), tr: "" };
+      const lemma = normalizeWord(info.lemma || lookupKey, lang);
       const status = wordStatuses[lemma] || "new";
 
       const span = document.createElement("span");
       span.className = "ru-word";
       span.dataset.lemma = lemma;
-      if (status === "learning" || state.clickedLemmasThisRun.has(lemma)) {
+      if (status === "learning" || state.addedLemmasThisRun.has(lemma)) {
         span.classList.add("word-learning");
       } else if (status === "known") {
         span.classList.add("word-known");
@@ -280,10 +400,10 @@ function renderEpisode() {
         handleWordClick(span, surfaceWord, lemma, info.tr || "");
       });
       ruLine.appendChild(span);
-      lastIdx = WORD_RE.lastIndex;
+      lastIdx = wordRe.lastIndex;
     }
-    if (lastIdx < displayRu.length) {
-      ruLine.appendChild(document.createTextNode(displayRu.slice(lastIdx)));
+    if (lastIdx < displayText.length) {
+      ruLine.appendChild(document.createTextNode(displayText.slice(lastIdx)));
     }
     content.appendChild(ruLine);
 
@@ -584,7 +704,7 @@ function ensureWordSpriteLoaded(targetUrl = "") {
 }
 
 function playWordPronunciation(rawWord) {
-  const key = stripStress(rawWord).toLowerCase().trim();
+  const key = normalizeWord(rawWord, store.lang);
   if (!key) return;
 
   if (state.isPlayingSequence && (!els.audioEl.paused || state.pauseTimer)) {
@@ -643,12 +763,11 @@ function playWordPronunciation(rawWord) {
     return;
   }
 
-  // Browser speech synthesis fallback for unlisted words
   if ("speechSynthesis" in window) {
     try {
       const utter = new SpeechSynthesisUtterance(key);
-      utter.lang = "ru-RU";
-      utter.rate = 0.9;
+      utter.lang = ui().speechLang;
+      utter.rate = 0.92;
       window.speechSynthesis.speak(utter);
     } catch (_err) {
       // Silent fallback
@@ -658,6 +777,7 @@ function playWordPronunciation(rawWord) {
 
 function hidePopover() {
   els.wordPopover.hidden = true;
+  state.activePopoverWord = null;
 }
 
 function syncWordSpansAndCoverage(lemma, status) {
@@ -671,84 +791,114 @@ function syncWordSpansAndCoverage(lemma, status) {
   }
   if (state.episodePayload && state.episodePayload.episode) {
     const plain = (state.episodePayload.episode.sentences || [])
-      .map((s) => s.ru || "")
+      .map((s) => s.text || s.ru || "")
       .join("\n");
-    const cov = store.analyzeText(plain);
+    const cov = store.analyzeText(plain, store.lang);
     state.episodePayload.coverage = cov;
-    els.episodeCoverageBadge.textContent =
-      `Bilinen: %${formatTrDecimal(cov.known_pct, 1)} · Tanıdık: %${formatTrDecimal(cov.familiar_pct, 1)} (${cov.total_tokens} kelime)`;
+    updateCoverageBadge(cov);
   }
 }
 
-async function handleWordClick(spanEl, surfaceWord, lemma, trMeaning) {
+function updatePopoverDictControls(lemma, status, customFoot = null) {
+  const inDict = status === "learning" || state.addedLemmasThisRun.has(lemma);
+  if (inDict) {
+    els.popoverDictBtn.textContent = "Sözlükten Çıkar";
+    els.popoverDictBtn.classList.add("is-in-dict");
+    els.popoverFoot.textContent = customFoot !== null ? customFoot : "Tekrar sözlüğünde ✓";
+    els.popoverFoot.classList.add("in-dict");
+    els.popoverFoot.classList.remove("known-foot");
+  } else {
+    els.popoverDictBtn.textContent = "Sözlüğe Dahil Et";
+    els.popoverDictBtn.classList.remove("is-in-dict");
+    els.popoverFoot.textContent =
+      customFoot !== null ? customFoot : status === "known" ? "Oturmuş kelime" : "";
+    els.popoverFoot.classList.remove("in-dict");
+    els.popoverFoot.classList.toggle("known-foot", status === "known");
+  }
+}
+
+function handleWordClick(spanEl, surfaceWord, lemma, trMeaning) {
   const rect = spanEl.getBoundingClientRect();
   state.lastClickedWord = surfaceWord;
+  state.activePopoverWord = { surfaceWord, lemma, trMeaning };
+
   els.popoverWord.textContent = surfaceWord;
   els.popoverLemma.textContent = `kök: ${lemma}`;
   els.popoverTr.textContent = trMeaning || "(bağlam anlamı yok)";
-  els.wordPopover.hidden = false;
-
-  const popW = Math.min(280, window.innerWidth - 24);
-  let left = rect.left + rect.width / 2 - popW / 2;
-  left = Math.max(12, Math.min(left, window.innerWidth - popW - 12));
-  let top = rect.top - 108;
-  if (top < 12) top = rect.bottom + 8;
-  els.wordPopover.style.left = `${left}px`;
-  els.wordPopover.style.top = `${top}px`;
-
-  playWordPronunciation(surfaceWord);
 
   const currentStatus =
     (state.episodePayload &&
       state.episodePayload.word_statuses &&
       state.episodePayload.word_statuses[lemma]) ||
     "new";
-  const isCurrentlyLearning =
-    currentStatus === "learning" || state.clickedLemmasThisRun.has(lemma);
+  updatePopoverDictControls(lemma, currentStatus);
 
-  if (isCurrentlyLearning) {
-    state.clickedLemmasThisRun.delete(lemma);
-    els.popoverFoot.textContent = "Oturmuş işaretlendi · Tekrardan çıkarıldı ✓";
-    els.popoverFoot.classList.add("known-foot");
+  els.wordPopover.hidden = false;
+  const popW = els.wordPopover.offsetWidth || Math.min(300, window.innerWidth - 24);
+  const popH = els.wordPopover.offsetHeight || 120;
+  let left = rect.left + rect.width / 2 - popW / 2;
+  left = Math.max(12, Math.min(left, window.innerWidth - popW - 12));
+  let top = rect.top - popH - 10;
+  if (top < 12) top = rect.bottom + 10;
+  els.wordPopover.style.left = `${left}px`;
+  els.wordPopover.style.top = `${top}px`;
+
+  // Play pronunciation ONLY — never auto-add to dictionary on word click.
+  playWordPronunciation(surfaceWord);
+}
+
+async function handlePopoverDictToggle(ev) {
+  ev.stopPropagation();
+  const active = state.activePopoverWord;
+  if (!active) return;
+  const { lemma, trMeaning } = active;
+
+  const currentStatus =
+    (state.episodePayload &&
+      state.episodePayload.word_statuses &&
+      state.episodePayload.word_statuses[lemma]) ||
+    "new";
+  const inDict = currentStatus === "learning" || state.addedLemmasThisRun.has(lemma);
+
+  if (inDict) {
+    state.addedLemmasThisRun.delete(lemma);
     if (state.episodePayload && state.episodePayload.word_statuses) {
       state.episodePayload.word_statuses[lemma] = "known";
     }
     syncWordSpansAndCoverage(lemma, "known");
-
+    updatePopoverDictControls(lemma, "known", "Sözlükten çıkarıldı ✓");
     try {
       await store.setWordStatus(lemma, "known", trMeaning);
-      syncWordSpansAndCoverage(lemma, "known");
       refreshAppState();
     } catch (_err) {
-      // Keep UI calm
+      showToast("Güncelleme başarısız.");
     }
     return;
   }
 
-  state.clickedLemmasThisRun.add(lemma);
-  els.popoverFoot.textContent = "Tekrar havuzuna eklendi ✓ (çıkarmak için tekrar tıkla)";
-  els.popoverFoot.classList.remove("known-foot");
+  state.addedLemmasThisRun.add(lemma);
   if (state.episodePayload && state.episodePayload.word_statuses) {
     state.episodePayload.word_statuses[lemma] = "learning";
   }
   syncWordSpansAndCoverage(lemma, "learning");
-
+  updatePopoverDictControls(lemma, "learning", "Sözlüğe eklendi ✓");
   try {
-    await store.recordWordClick(lemma, trMeaning);
-    syncWordSpansAndCoverage(lemma, "learning");
+    await store.addWordToDictionary(lemma, trMeaning);
     refreshAppState();
   } catch (_err) {
-    // Keep UI calm
+    showToast("Sözlüğe eklenemedi.");
   }
 }
 
-async function flushReadingSeconds() {
-  if (state.unflushedSec < 15) return;
+async function flushReadingSeconds(minSec = 15, targetLang = store.lang) {
+  if (state.unflushedSec < minSec) return;
   const toSend = Math.min(600, Math.floor(state.unflushedSec));
   state.unflushedSec -= toSend;
   try {
-    await store.logReadingSeconds(toSend);
-    refreshAppState();
+    await store.logReadingSeconds(toSend, targetLang);
+    if (targetLang === store.lang) {
+      refreshAppState();
+    }
   } catch (_err) {
     state.unflushedSec += toSend;
   }
@@ -766,7 +916,7 @@ function startActiveTimer() {
       state.unflushedSec += delta;
       els.activeTimerBadge.textContent = `⏱ ${formatMMSS(state.sessionActiveSec)}`;
       if (state.unflushedSec >= 30) {
-        flushReadingSeconds();
+        flushReadingSeconds(15, store.lang);
       }
     }
   }, 1000);
@@ -785,10 +935,10 @@ async function completeEpisode() {
       durationSec: durationToLog,
       difficulty: state.difficulty,
       note,
-      clickedLemmas: Array.from(state.clickedLemmasThisRun),
+      addedLemmas: Array.from(state.addedLemmasThisRun),
     });
     state.unflushedSec = 0;
-    state.clickedLemmasThisRun.clear();
+    state.addedLemmasThisRun.clear();
     els.episodeNoteInput.value = "";
     refreshAppState();
     await loadEpisode(epId, false);
@@ -931,7 +1081,7 @@ function renderWordsAndNotes() {
       const speakBtn = document.createElement("button");
       speakBtn.type = "button";
       speakBtn.className = "sent-icon-btn";
-      speakBtn.title = "Kelimeyi dinle (Aida)";
+      speakBtn.title = `Kelimeyi dinle (${ui().voiceName})`;
       speakBtn.textContent = "🔊";
       speakBtn.addEventListener("click", () => playWordPronunciation(w.lemma));
 
@@ -942,6 +1092,9 @@ function renderWordsAndNotes() {
       btn.addEventListener("click", async () => {
         try {
           await store.setWordStatus(w.lemma, targetStatus);
+          if (targetStatus === "known") {
+            state.addedLemmasThisRun.delete(w.lemma);
+          }
           refreshAppState();
           if (state.episodePayload && state.episodePayload.word_statuses) {
             state.episodePayload.word_statuses[w.lemma] = targetStatus;
@@ -986,10 +1139,10 @@ function renderWordsAndNotes() {
 function analyzeText() {
   const text = els.analyzeInput.value.trim();
   if (!text) {
-    showToast("Önce Rusça bir metin yapıştır.");
+    showToast(store.lang === "en" ? "Önce İngilizce bir metin yapıştır." : "Önce Rusça bir metin yapıştır.");
     return;
   }
-  const r = store.analyzeText(text);
+  const r = store.analyzeText(text, store.lang);
   const cls =
     r.verdict_level === "ideal"
       ? "metric-ideal"
@@ -1026,12 +1179,12 @@ function analyzeText() {
 }
 
 function downloadProgressJson() {
-  const report = store.exportProgressReport();
+  const report = store.exportProgressReport(store.lang);
   const blob = new Blob([JSON.stringify(report, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `rusca-edinim-ilerleme-${report.generated_at.slice(0, 10)}.json`;
+  a.download = `${store.lang}-edinim-ilerleme-${report.generated_at.slice(0, 10)}.json`;
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -1040,7 +1193,7 @@ function downloadProgressJson() {
 }
 
 async function copyProgressJson() {
-  const report = store.exportProgressReport();
+  const report = store.exportProgressReport(store.lang);
   const text = JSON.stringify(report, null, 2);
   try {
     await navigator.clipboard.writeText(text);
@@ -1075,7 +1228,8 @@ async function handleImportJsonFile(ev) {
     refreshAppState();
     await loadEpisode(state.currentEpisodeId, false);
     const c = res.counts;
-    const summaryTxt = `${c.words} kelime, ${c.daily} gün, ${c.runs} bölüm, ${c.notes} not`;
+    const langTag = res.language === "en" ? "İngilizce" : "Rusça";
+    const summaryTxt = `${langTag}: ${c.words} kelime, ${c.daily} gün, ${c.runs} bölüm, ${c.notes} not`;
     if (res.uploadedToCloud) {
       const okMsg = `Buluta yüklendi ✓ (${summaryTxt})`;
       setImportStatus(okMsg, "var(--accent)");
@@ -1137,10 +1291,10 @@ async function loadEpisode(epId, stopPlayback = true) {
   }
   state.currentEpisodeId = epId;
   state.revealedSentenceIds.clear();
-  state.clickedLemmasThisRun.clear();
+  state.addedLemmasThisRun.clear();
   hidePopover();
   try {
-    const payload = await store.loadEpisode(epId);
+    const payload = await store.loadEpisode(epId, store.lang);
     state.episodePayload = payload;
     if (stopPlayback) {
       state.loadedFullUrl = "";
@@ -1152,6 +1306,43 @@ async function loadEpisode(epId, stopPlayback = true) {
     renderEpisode();
   } catch (_err) {
     showToast("Bölüm yüklenemedi.");
+  }
+}
+
+async function handleLanguageSwitch(nextLang) {
+  if (nextLang !== "ru" && nextLang !== "en") return;
+  if (nextLang === store.lang && state.episodePayload) return;
+
+  stopAudio();
+  hidePopover();
+  const prevLang = store.lang;
+  if (state.unflushedSec >= 1) {
+    await flushReadingSeconds(1, prevLang);
+  }
+  state.sessionActiveSec = 0;
+  state.unflushedSec = 0;
+  els.activeTimerBadge.textContent = "⏱ 00:00";
+  state.loadedWordSpriteUrl = "";
+  state.loadedFullUrl = "";
+  els.analyzeResult.hidden = true;
+  els.analyzeInput.value = "";
+
+  try {
+    await store.setLanguage(nextLang);
+    state.readingMode = ui().defaultMode;
+    applyLanguageChrome();
+    state.appState = store.getAppState();
+    ensureWordSpriteLoaded();
+    renderAllMeta();
+
+    const eps = state.appState.episodes || [];
+    const targetEp = eps.find((e) => e.runs === 0) || eps[0];
+    if (targetEp) {
+      await loadEpisode(targetEp.id);
+    }
+  } catch (err) {
+    console.error("Language switch error:", err);
+    showToast("Dil verileri yüklenemedi.");
   }
 }
 
@@ -1169,6 +1360,10 @@ function bindEvents() {
   els.authModalClose.addEventListener("click", closeAuthModal);
   els.authModalBackdrop.addEventListener("click", (ev) => {
     if (ev.target === els.authModalBackdrop) closeAuthModal();
+  });
+
+  document.querySelectorAll("#lang-switch .seg-btn[data-lang]").forEach((btn) => {
+    btn.addEventListener("click", () => handleLanguageSwitch(btn.dataset.lang));
   });
 
   document.querySelectorAll("[data-auth-mode]").forEach((btn) => {
@@ -1210,14 +1405,14 @@ function bindEvents() {
   });
 
   els.taskNewEp.addEventListener("click", () => {
-    setReadingMode("bilingual");
-    loadEpisode(els.taskNewEp.dataset.targetEp || "ep001");
+    setReadingMode(ui().defaultMode);
+    loadEpisode(els.taskNewEp.dataset.targetEp || (store.lang === "en" ? "en001" : "ep001"));
     switchTab("read");
   });
 
   els.taskReviewEp.addEventListener("click", () => {
     setReadingMode("flow");
-    loadEpisode(els.taskReviewEp.dataset.targetEp || "ep001");
+    loadEpisode(els.taskReviewEp.dataset.targetEp || (store.lang === "en" ? "en001" : "ep001"));
     switchTab("read");
   });
 
@@ -1299,7 +1494,7 @@ function bindEvents() {
   els.btnFillSample.addEventListener("click", () => {
     if (state.episodePayload) {
       els.analyzeInput.value = state.episodePayload.episode.sentences
-        .map((s) => s.ru)
+        .map((s) => s.text || s.ru || "")
         .join("\n");
       analyzeText();
     }
@@ -1312,6 +1507,8 @@ function bindEvents() {
     }
   });
 
+  els.popoverDictBtn.addEventListener("click", handlePopoverDictToggle);
+
   document.addEventListener("click", (ev) => {
     if (!els.wordPopover.hidden && !els.wordPopover.contains(ev.target)) {
       hidePopover();
@@ -1320,13 +1517,28 @@ function bindEvents() {
 
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") {
-      flushReadingSeconds();
+      flushReadingSeconds(15, store.lang);
     }
   });
 }
 
 async function init() {
   [
+    ["brandMark", "brand-mark"],
+    ["brandTitle", "brand-title"],
+    ["brandSub", "brand-sub"],
+    ["tabBtnYoutube", "tab-btn-youtube"],
+    ["dailyCardTitle", "daily-card-title"],
+    ["taskNewEpTitle", "task-new-ep-title"],
+    ["taskReviewEpTitle", "task-review-ep-title"],
+    ["taskVideoTitle", "task-video-title"],
+    ["segModeBilingual", "seg-mode-bilingual"],
+    ["segModeFlow", "seg-mode-flow"],
+    ["segModeUnstressed", "seg-mode-unstressed"],
+    ["readerHint", "reader-hint"],
+    ["ytHeading", "yt-heading"],
+    ["ytSubHeading", "yt-sub-heading"],
+    ["analyzeDesc", "analyze-desc"],
     ["todayMinText", "today-min-text"],
     ["todayProgressFill", "today-progress-fill"],
     ["lifetimeHoursText", "lifetime-hours-text"],
@@ -1382,6 +1594,7 @@ async function init() {
     ["popoverLemma", "popover-lemma"],
     ["popoverTr", "popover-tr"],
     ["popoverFoot", "popover-foot"],
+    ["popoverDictBtn", "popover-dict-btn"],
     ["authModalBackdrop", "auth-modal-backdrop"],
     ["authModalClose", "auth-modal-close"],
     ["authSignedOutView", "auth-signed-out-view"],
@@ -1406,11 +1619,13 @@ async function init() {
 
   state.audioEl = els.audioEl;
   state.wordAudioEl = els.wordAudioEl;
+  state.readingMode = ui().defaultMode;
   initTheme();
+  applyLanguageChrome();
   bindEvents();
 
   try {
-    await store.loadStaticAssets();
+    await store.loadStaticAssets(store.lang);
     state.appState = store.getAppState();
     ensureWordSpriteLoaded();
     renderAllMeta();

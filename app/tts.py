@@ -13,7 +13,24 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-from app.nlp import normalize_word, strip_stress, tokenize_russian
+from app.nlp import normalize_for_lang, normalize_word, strip_stress, tokenize_for_lang
+
+LANG_PROFILES: Dict[str, Dict[str, str]] = {
+    "ru": {
+        "edge_voice": "ru-RU-SvetlanaNeural",
+        "edge_rate": "-10%",
+        "voice_name": "Aida",
+        "offline_voice": "Milena",
+        "offline_rate": "145",
+    },
+    "en": {
+        "edge_voice": "en-US-JennyNeural",
+        "edge_rate": "-5%",
+        "voice_name": "Clara",
+        "offline_voice": "Samantha",
+        "offline_rate": "165",
+    },
+}
 
 EDGE_VOICE = "ru-RU-SvetlanaNeural"
 EDGE_RATE = "-10%"
@@ -22,8 +39,12 @@ OFFLINE_VOICE = "Milena"
 OFFLINE_RATE = "145"
 
 _ALIGN_RE = re.compile(r"[^а-я0-9]+")
+_ALIGN_EN_RE = re.compile(r"[^a-z0-9]+")
 _VALID_WORD_RE = re.compile(r"^[а-яё]{1,40}$")
-_TTS_STRIP_CHARS_RE = re.compile(r"[«»\"“”„‟‹›'‘’\\/\[\]\(\)]+")
+_VALID_EN_WORD_RE = re.compile(r"^[a-z]{1,40}(?:'[a-z]{1,15})?$")
+_TTS_STRIP_CHARS_RE = re.compile(r"[«»\"“”„‟‹›\\/\[\]\(\)]+")
+_TTS_EN_SMART_APOS_RE = re.compile(r"(?<=[a-zA-Z])[’‘](?=[a-zA-Z])")
+_TTS_OUTER_APOS_RE = re.compile(r"(?:(?<![a-zA-Z])['‘’]+|['‘’]+(?![a-zA-Z]))")
 _TTS_COMMA_DASH_RE = re.compile(r",\s*[—–\-]+\s*")
 _TTS_END_DASH_RE = re.compile(r"([!?.…])\s*[—–\-]+\s*")
 _TTS_MID_DASH_RE = re.compile(r"\s+[—–]\s+")
@@ -33,13 +54,30 @@ _WORD_LOCKS_GUARD = threading.Lock()
 _WORD_LOCKS: Dict[str, threading.Lock] = {}
 
 
-def _norm_align(text: str) -> str:
-    return _ALIGN_RE.sub("", strip_stress(text).lower().replace("ё", "е"))
+def _profile(lang: str = "ru") -> Dict[str, str]:
+    return LANG_PROFILES.get(lang, LANG_PROFILES["ru"])
 
 
-def sanitize_for_tts(text: str) -> str:
+def _sentence_text(sent: Dict[str, object]) -> str:
+    return str(sent.get("text") or sent.get("ru") or sent.get("ru_stressed") or "")
+
+
+def _norm_align(text: str, lang: str = "ru") -> str:
+    cleaned = strip_stress(text).lower()
+    if lang == "en":
+        return _ALIGN_EN_RE.sub("", cleaned)
+    return _ALIGN_RE.sub("", cleaned.replace("ё", "е"))
+
+
+def sanitize_for_tts(text: str, lang: str = "ru") -> str:
     s = strip_stress(text)
+    if lang == "en":
+        s = _TTS_EN_SMART_APOS_RE.sub("'", s)
     s = _TTS_STRIP_CHARS_RE.sub("", s)
+    if lang == "en":
+        s = _TTS_OUTER_APOS_RE.sub("", s)
+    else:
+        s = re.sub(r"['‘’]+", "", s)
     s = _TTS_LEAD_DASH_RE.sub("", s)
     s = _TTS_COMMA_DASH_RE.sub(", ", s)
     s = _TTS_END_DASH_RE.sub(r"\1 ", s)
@@ -49,14 +87,15 @@ def sanitize_for_tts(text: str) -> str:
 
 
 async def _edge_stream_episode(
-    full_text: str, out_mp3: Path
+    full_text: str, out_mp3: Path, lang: str = "ru"
 ) -> Tuple[int, List[Dict[str, object]]]:
     import edge_tts  # type: ignore
 
+    prof = _profile(lang)
     comm = edge_tts.Communicate(
         full_text,
-        voice=EDGE_VOICE,
-        rate=EDGE_RATE,
+        voice=prof["edge_voice"],
+        rate=prof["edge_rate"],
         boundary="SentenceBoundary",
     )
     audio_bytes = 0
@@ -77,6 +116,7 @@ async def _edge_stream_episode(
 def _align_sentence_bounds(
     sentences: List[Dict[str, object]],
     bounds: List[Dict[str, object]],
+    lang: str = "ru",
 ) -> Optional[List[Dict[str, float]]]:
     if not sentences or not bounds:
         return None
@@ -85,8 +125,8 @@ def _align_sentence_bounds(
     raw_segments: List[Dict[str, float]] = []
 
     for sent in sentences:
-        sent_text = str(sent.get("ru") or sent.get("ru_stressed") or "")
-        target_norm = _norm_align(sent_text)
+        sent_text = _sentence_text(sent)
+        target_norm = _norm_align(sent_text, lang)
         if not target_norm:
             return None
 
@@ -100,7 +140,7 @@ def _align_sentence_bounds(
 
         while cursor < len(bounds) and len(acc) < len(target_norm):
             b = bounds[cursor]
-            b_norm = _norm_align(str(b.get("text", "")))
+            b_norm = _norm_align(str(b.get("text", "")), lang)
             acc += b_norm
             last_bound = b
             cursor += 1
@@ -143,9 +183,10 @@ def synthesize_edge_episode(
     sentences: List[Dict[str, object]],
     out_mp3: Path,
     retries: int = 15,
+    lang: str = "ru",
 ) -> Optional[List[Dict[str, float]]]:
     full_text = "\n".join(
-        sanitize_for_tts(str(s.get("ru") or s.get("ru_stressed") or ""))
+        sanitize_for_tts(_sentence_text(s), lang)
         for s in sentences
     )
     if not full_text.strip():
@@ -154,10 +195,12 @@ def synthesize_edge_episode(
     out_mp3.parent.mkdir(parents=True, exist_ok=True)
     for attempt in range(retries + 1):
         try:
-            audio_bytes, bounds = asyncio.run(_edge_stream_episode(full_text, out_mp3))
+            audio_bytes, bounds = asyncio.run(
+                _edge_stream_episode(full_text, out_mp3, lang=lang)
+            )
             if audio_bytes <= 1024 or not out_mp3.exists():
                 raise RuntimeError(f"Audio too small: {audio_bytes} bytes")
-            segments = _align_sentence_bounds(sentences, bounds)
+            segments = _align_sentence_bounds(sentences, bounds, lang=lang)
             if segments is None:
                 print(
                     f"    [hizalama hatası] bounds={len(bounds)} sentences={len(sentences)}",
@@ -186,10 +229,13 @@ def synthesize_edge_episode(
     return None
 
 
-def synthesize_offline(text: str, out_m4a: Path, min_bytes: int = 1024) -> bool:
-    clean_text = sanitize_for_tts(text)
+def synthesize_offline(
+    text: str, out_m4a: Path, min_bytes: int = 1024, lang: str = "ru"
+) -> bool:
+    clean_text = sanitize_for_tts(text, lang)
     if not clean_text:
         return False
+    prof = _profile(lang)
     out_m4a.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(suffix=".aiff", delete=False) as tmp:
         tmp_aiff = Path(tmp.name)
@@ -197,9 +243,9 @@ def synthesize_offline(text: str, out_m4a: Path, min_bytes: int = 1024) -> bool:
         say_cmd = [
             "say",
             "-v",
-            OFFLINE_VOICE,
+            prof["offline_voice"],
             "-r",
-            OFFLINE_RATE,
+            prof["offline_rate"],
             "-o",
             str(tmp_aiff),
             "--",
@@ -237,8 +283,10 @@ def synthesize_offline(text: str, out_m4a: Path, min_bytes: int = 1024) -> bool:
 
 
 def build_episode_audio(
-    episode_path: Path, audio_root: Path, force: bool = False
+    episode_path: Path, audio_root: Path, force: bool = False, lang: str = "ru"
 ) -> Dict[str, object]:
+    prof = _profile(lang)
+    voice_name = prof["voice_name"]
     data = json.loads(episode_path.read_text(encoding="utf-8"))
     episode_id = str(data["id"])
     sentences = data.get("sentences", [])
@@ -273,7 +321,7 @@ def build_episode_audio(
             pass
 
     full_mp3 = ep_dir / "full.mp3"
-    segments = synthesize_edge_episode(sentences, full_mp3, retries=15)
+    segments = synthesize_edge_episode(sentences, full_mp3, retries=15, lang=lang)
     if segments is not None:
         # Clean up stale per-sentence mp3 and offline m4a files
         for stale in list(ep_dir.glob("s*.mp3")) + list(ep_dir.glob("*.m4a")):
@@ -283,7 +331,7 @@ def build_episode_audio(
                 pass
         manifest: Dict[str, object] = {
             "episode_id": episode_id,
-            "voice_name": VOICE_DISPLAY_NAME,
+            "voice_name": voice_name,
             "engine": "edge-tts",
             "mode": "segments",
             "ext": "mp3",
@@ -297,7 +345,7 @@ def build_episode_audio(
 
     # Fallback: offline macOS voice (per-sentence + full .m4a)
     print(
-        f"    [{episode_id}] edge-tts kullanılamadı; çevrimdışı Aida yedeğine geçiliyor...",
+        f"    [{episode_id}] edge-tts kullanılamadı; çevrimdışı {voice_name} yedeğine geçiliyor...",
         flush=True,
     )
     for stale in ep_dir.glob("*.mp3"):
@@ -308,23 +356,23 @@ def build_episode_audio(
 
     sentence_files: List[str] = []
     for idx, sent in enumerate(sentences, start=1):
-        text = sanitize_for_tts(str(sent.get("ru") or sent.get("ru_stressed") or ""))
+        text = sanitize_for_tts(_sentence_text(sent), lang)
         out_m4a = ep_dir / f"s{idx:02d}.m4a"
-        if not synthesize_offline(text, out_m4a):
+        if not synthesize_offline(text, out_m4a, lang=lang):
             raise RuntimeError(f"Offline TTS failed on {episode_id} sentence {idx}")
         sentence_files.append(out_m4a.name)
 
     full_text = " ... \n".join(
-        sanitize_for_tts(str(s.get("ru") or s.get("ru_stressed") or ""))
+        sanitize_for_tts(_sentence_text(s), lang)
         for s in sentences
     )
     full_m4a = ep_dir / "full.m4a"
-    if not synthesize_offline(full_text, full_m4a):
+    if not synthesize_offline(full_text, full_m4a, lang=lang):
         raise RuntimeError(f"Offline TTS failed for full audio of {episode_id}")
 
     manifest = {
         "episode_id": episode_id,
-        "voice_name": VOICE_DISPLAY_NAME,
+        "voice_name": voice_name,
         "engine": "macos-offline",
         "mode": "files",
         "ext": "m4a",
@@ -380,7 +428,8 @@ def ensure_word_audio_file(word: str, words_cache_dir: Path) -> Optional[Path]:
                     pass
 
 
-def _collect_episode_words(episodes_dir: Path) -> List[str]:
+def _collect_episode_words(episodes_dir: Path, lang: str = "ru") -> List[str]:
+    valid_re = _VALID_EN_WORD_RE if lang == "en" else _VALID_WORD_RE
     vocab = set()
     for ep_path in sorted(episodes_dir.glob("*.json")):
         try:
@@ -388,28 +437,28 @@ def _collect_episode_words(episodes_dir: Path) -> List[str]:
         except Exception:
             continue
         for sent in data.get("sentences", []):
-            for tok in tokenize_russian(str(sent.get("ru", ""))):
-                if _VALID_WORD_RE.match(tok):
+            for tok in tokenize_for_lang(_sentence_text(sent), lang):
+                if valid_re.match(tok):
                     vocab.add(tok)
             gloss = sent.get("gloss", {})
             if isinstance(gloss, dict):
                 for info in gloss.values():
                     if isinstance(info, dict):
-                        lemma = normalize_word(str(info.get("lemma", "")))
-                        if _VALID_WORD_RE.match(lemma):
+                        lemma = normalize_for_lang(str(info.get("lemma", "")), lang)
+                        if valid_re.match(lemma):
                             vocab.add(lemma)
     return sorted(vocab)
 
 
 def _align_word_bounds(
-    words: List[str], bounds: List[Dict[str, object]]
+    words: List[str], bounds: List[Dict[str, object]], lang: str = "ru"
 ) -> Optional[Dict[str, Dict[str, float]]]:
     if not words or len(bounds) != len(words):
         return None
     raw_cues: List[Tuple[str, float, float]] = []
     for word, b in zip(words, bounds):
-        b_norm = _norm_align(str(b.get("text", "")))
-        w_norm = _norm_align(word)
+        b_norm = _norm_align(str(b.get("text", "")), lang)
+        w_norm = _norm_align(word, lang)
         if not b_norm or b_norm != w_norm:
             return None
         start_s = max(0.0, int(b["offset"]) / 1e7)  # type: ignore[arg-type]
@@ -452,9 +501,11 @@ def _next_sprite_index(words_dir: Path, existing_cues: Dict[str, Dict[str, objec
 
 
 def build_words_audio(
-    episodes_dir: Path, audio_root: Path, force: bool = False
+    episodes_dir: Path, audio_root: Path, force: bool = False, lang: str = "ru"
 ) -> Dict[str, object]:
-    words = _collect_episode_words(episodes_dir)
+    prof = _profile(lang)
+    voice_name = prof["voice_name"]
+    words = _collect_episode_words(episodes_dir, lang=lang)
     words_dir = audio_root / "words"
     words_dir.mkdir(parents=True, exist_ok=True)
     manifest_path = words_dir / "manifest.json"
@@ -492,7 +543,7 @@ def build_words_audio(
         manifest: Dict[str, object] = {
             "mode": "sprite",
             "engine": "edge-tts",
-            "voice_name": VOICE_DISPLAY_NAME,
+            "voice_name": voice_name,
             "sprite_file": "sprite.mp3",
             "word_count": len(existing_cues),
             "cues": dict(sorted(existing_cues.items())),
@@ -534,11 +585,11 @@ def build_words_audio(
         for attempt in range(12):
             try:
                 audio_bytes, bounds = asyncio.run(
-                    _edge_stream_episode(full_text, tmp_mp3)
+                    _edge_stream_episode(full_text, tmp_mp3, lang=lang)
                 )
                 if audio_bytes <= 1024 or not tmp_mp3.exists():
                     raise RuntimeError(f"Sprite chunk too small: {audio_bytes} bytes")
-                aligned = _align_word_bounds(chunk, bounds)
+                aligned = _align_word_bounds(chunk, bounds, lang=lang)
                 if aligned is None:
                     last_err = f"alignment mismatch: bounds={len(bounds)} words={len(chunk)}"
                     print(f"    [kelime hizalama hatası] {last_err}", flush=True)
@@ -582,7 +633,7 @@ def build_words_audio(
         manifest = {
             "mode": "sprite",
             "engine": "edge-tts",
-            "voice_name": VOICE_DISPLAY_NAME,
+            "voice_name": voice_name,
             "sprite_file": "sprite.mp3",
             "word_count": len(merged_cues),
             "cues": dict(sorted(merged_cues.items())),
@@ -599,7 +650,7 @@ def build_words_audio(
     return {
         "mode": "sprite",
         "engine": "edge-tts",
-        "voice_name": VOICE_DISPLAY_NAME,
+        "voice_name": voice_name,
         "sprite_file": "sprite.mp3",
         "word_count": len(merged_cues),
         "cues": dict(sorted(merged_cues.items())),

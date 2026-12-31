@@ -13,7 +13,13 @@ from app.tts import build_words_audio
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Bölümlerdeki tüm benzersiz Rusça kelimeler için Aida seslerini üret."
+        description="Bölümlerdeki tüm benzersiz kelimeler için telaffuz seslerini üret."
+    )
+    parser.add_argument(
+        "--lang",
+        choices=["ru", "en"],
+        default="ru",
+        help="Hedef dil (ru veya en).",
     )
     parser.add_argument(
         "--force",
@@ -22,11 +28,15 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    episodes_dir = ROOT_DIR / "content" / "episodes"
-    audio_dir = ROOT_DIR / "audio"
+    if args.lang == "en":
+        episodes_dir = ROOT_DIR / "content" / "en" / "episodes"
+        audio_dir = ROOT_DIR / "audio" / "en"
+    else:
+        episodes_dir = ROOT_DIR / "content" / "episodes"
+        audio_dir = ROOT_DIR / "audio"
 
-    print("Kelime telaffuz sesleri üretiliyor...", flush=True)
-    manifest = build_words_audio(episodes_dir, audio_dir, force=args.force)
+    print(f"[{args.lang}] Kelime telaffuz sesleri üretiliyor...", flush=True)
+    manifest = build_words_audio(episodes_dir, audio_dir, force=args.force, lang=args.lang)
     mode = str(manifest.get("mode", ""))
     count = manifest.get("word_count", 0)
     print(

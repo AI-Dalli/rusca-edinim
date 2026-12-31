@@ -6,19 +6,24 @@
   <meta name="theme-color" content="#2f5d50" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Rusça Edinim" />
-  <title>Rusça Edinim · Aida</title>
+  <title>Dil Edinim · Rusça &amp; İngilizce</title>
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="stylesheet" href="./web/styles.css?v=20261226a" />
+  <link rel="stylesheet" href="./web/styles.css?v=20261231a" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true">А</span>
+        <span class="brand-mark" id="brand-mark" aria-hidden="true">А</span>
         <div>
-          <h1 class="brand-title">Rusça Edinim <span class="brand-dot">·</span> Aida</h1>
-          <p class="brand-sub">Мину́та вперёд — Seviye 1 (A0)</p>
+          <h1 class="brand-title" id="brand-title">Rusça Edinim <span class="brand-dot">·</span> Aida</h1>
+          <p class="brand-sub" id="brand-sub">Мину́та вперёд — Seviye 1 (A0)</p>
         </div>
+      </div>
+
+      <div class="segmented lang-switch" id="lang-switch" role="group" aria-label="Dil seçimi">
+        <button class="seg-btn active" data-lang="ru" type="button">🇷🇺 Rusça</button>
+        <button class="seg-btn" data-lang="en" type="button">🇬🇧 İngilizce</button>
       </div>
 
       <div class="stats-strip">
@@ -57,7 +62,7 @@
   <nav class="tabs-bar" aria-label="Ana sekmeler">
     <div class="tabs-inner">
       <button class="tab-btn active" data-tab="read" type="button">Bugün &amp; Okuma</button>
-      <button class="tab-btn" data-tab="youtube" type="button">YouTube (Gerçek Ses · 20 dk)</button>
+      <button class="tab-btn" id="tab-btn-youtube" data-tab="youtube" type="button">YouTube (Gerçek Ses · 20 dk)</button>
       <button class="tab-btn" data-tab="tools" type="button">Metin Ölç &amp; Kelime Havuzu</button>
     </div>
   </nav>
@@ -67,28 +72,28 @@
     <section id="tab-read" class="tab-panel active">
       <div class="daily-card">
         <div class="daily-card-head">
-          <h2>Bugünün 45 Dakikalık Akışı</h2>
+          <h2 id="daily-card-title">Bugünün 45 Dakikalık Akışı</h2>
           <span class="muted small" id="daily-breakdown-text">Okuma: 0 dk · Video: 0 dk</span>
         </div>
         <div class="daily-grid">
           <button class="task-pill" id="task-new-ep" type="button">
             <span class="task-num">1</span>
             <span class="task-body">
-              <strong>Yeni Bölüm (~15 dk)</strong>
+              <strong id="task-new-ep-title">Yeni Bölüm (~15 dk)</strong>
               <span id="task-new-ep-sub">Bölüm 1 · Tuhaf Mesaj</span>
             </span>
           </button>
           <button class="task-pill" id="task-review-ep" type="button">
             <span class="task-num">2</span>
             <span class="task-body">
-              <strong>Tekrar Bölümü (~10 dk)</strong>
+              <strong id="task-review-ep-title">Tekrar Bölümü (~10 dk)</strong>
               <span id="task-review-ep-sub">Türkçesiz 2. tur akış</span>
             </span>
           </button>
           <button class="task-pill" id="task-video" type="button">
             <span class="task-num">3</span>
             <span class="task-body">
-              <strong>Gerçek Rusça Video (20 dk)</strong>
+              <strong id="task-video-title">Gerçek Rusça Video (20 dk)</strong>
               <span id="task-video-sub">Comprehensible Russian (A0)</span>
             </span>
           </button>
@@ -119,9 +124,9 @@
 
         <div class="mode-bar">
           <div class="segmented" role="group" aria-label="Okuma modu">
-            <button class="seg-btn active" data-mode="bilingual" type="button">1. Tur: Paralel (TR Açık)</button>
-            <button class="seg-btn" data-mode="flow" type="button">2. Tur: Akış (TR Gizli)</button>
-            <button class="seg-btn" data-mode="unstressed" type="button">İleri: Vurgusuz</button>
+            <button class="seg-btn active" id="seg-mode-bilingual" data-mode="bilingual" type="button">1. Tur: Paralel (TR Açık)</button>
+            <button class="seg-btn" id="seg-mode-flow" data-mode="flow" type="button">2. Tur: Akış (TR Gizli)</button>
+            <button class="seg-btn" id="seg-mode-unstressed" data-mode="unstressed" type="button">İleri: Vurgusuz</button>
           </div>
         </div>
 
@@ -152,8 +157,8 @@
           </div>
         </div>
 
-        <p class="reader-hint">
-          Bilmediğin bir Rusça kelimeye tıkla: anlamı açılır, <strong>Aida</strong> sesli okur ve kökü tekrar havuzuna eklenir. Altı çizili bir kelimeye tekrar tıklarsan <strong>oturmuş</strong> işaretlenir ve tekrar havuzundan çıkar.
+        <p class="reader-hint" id="reader-hint">
+          Anlamına ve sesine bakmak için herhangi bir kelimeye tıkla; <strong>Aida</strong> sesli okur ama otomatik eklemez. Tekrar sözlüğüne eklemek için kutunun sağ altındaki <strong>Sözlüğe Dahil Et</strong> butonuna bas.
         </p>
 
         <div class="sentences-list" id="sentences-list"></div>
@@ -179,14 +184,14 @@
     <!-- TAB 2: YOUTUBE -->
     <section id="tab-youtube" class="tab-panel">
       <div class="panel-card">
-        <h2>Gerçek İnsan Sesi · Başlangıç Rusça (A0)</h2>
+        <h2 id="yt-heading">Gerçek İnsan Sesi · Başlangıç Rusça (A0)</h2>
         <p class="tip-box" id="yt-tip-box"></p>
         <div class="playlist-grid" id="yt-playlists"></div>
       </div>
 
       <div class="panel-card">
         <div class="panel-head-row">
-          <h3>Doğrulanmış İlk 10 Video — Comprehensible Russian</h3>
+          <h3 id="yt-sub-heading">Doğrulanmış İlk 10 Video — Comprehensible Russian</h3>
           <span class="muted small">İdeal: her video 2× (1 gün arayla)</span>
         </div>
         <div class="video-list" id="yt-videos-list"></div>
@@ -204,7 +209,7 @@
             <button class="outline-btn" id="btn-copy-json" type="button">Kopyala</button>
           </div>
         </div>
-        <p class="muted small">
+        <p class="muted small" id="analyze-desc">
           Dışarıdan bir Rusça hikâye, mesaj veya altyazı yapıştır. Tarayıcıdaki kök haritası (bölüm kelimeleri için tam, yeni metinlerde yaklaşık) mevcut kelime havuzuna göre kapsam oranını ölçer.
         </p>
         <textarea id="analyze-input" rows="5" placeholder="Örn: Привет! Как дела? Сегодня хорошая погода, мы идём в кафе..."></textarea>
@@ -250,7 +255,10 @@
     </div>
     <div class="popover-lemma" id="popover-lemma"></div>
     <div class="popover-tr" id="popover-tr"></div>
-    <div class="popover-foot" id="popover-foot">Tekrar havuzuna eklendi ✓</div>
+    <div class="popover-bottom">
+      <span class="popover-foot" id="popover-foot"></span>
+      <button class="popover-dict-btn" id="popover-dict-btn" type="button">Sözlüğe Dahil Et</button>
+    </div>
   </div>
 
   <!-- Firebase Auth Modal -->
@@ -304,6 +312,6 @@
   <input id="import-json-file" type="file" accept=".json,application/json" class="sr-only-file" />
   <audio id="audio-el" preload="auto"></audio>
   <audio id="word-audio-el" preload="auto"></audio>
-  <script type="module" src="./web/app.js?v=20261226a"></script>
+  <script type="module" src="./web/app.js?v=20261231a"></script>
 </body>
 </html>

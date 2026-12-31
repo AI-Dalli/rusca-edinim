@@ -1,0 +1,617 @@
+{
+  "id": "en002",
+  "lang": "en",
+  "number": 2,
+  "series": "The Hidden Note",
+  "series_tr": "Gizli Not",
+  "title": "Table Four by the Window",
+  "title_ru": "Table Four by the Window",
+  "title_tr": "Pencere Kenarındaki Dört Numaralı Masa",
+  "level": "Seviye A1–A2",
+  "social_focus": "Kafede sohbet, yemek siparişi verme, olasılık ve tahmin ifadeleri (mean, sure)",
+  "sentences": [
+    {
+      "id": 1,
+      "text": "At one o'clock, I take my lunch break and walk next door to Maya's cafe.",
+      "ru": "At one o'clock, I take my lunch break and walk next door to Maya's cafe.",
+      "ru_stressed": "At one o'clock, I take my lunch break and walk next door to Maya's cafe.",
+      "tr": "Saat birde öğle molamı alıyorum ve yan dükkandaki Maya'nın kafesine yürüyorum.",
+      "gloss": {
+        "at": {"lemma": "at", "tr": "-de"},
+        "one": {"lemma": "one", "tr": "bir"},
+        "o'clock": {"lemma": "oclock", "tr": "saat ... (tam saat)"},
+        "i": {"lemma": "i", "tr": "ben"},
+        "take": {"lemma": "take", "tr": "alıyorum"},
+        "my": {"lemma": "i", "tr": "benim"},
+        "lunch": {"lemma": "lunch", "tr": "öğle yemeği"},
+        "break": {"lemma": "break", "tr": "mola"},
+        "and": {"lemma": "and", "tr": "ve"},
+        "walk": {"lemma": "walk", "tr": "yürüyorum"},
+        "next": {"lemma": "next", "tr": "yan (next door)"},
+        "door": {"lemma": "door", "tr": "dükkan"},
+        "to": {"lemma": "to", "tr": "-e"},
+        "maya's": {"lemma": "maya", "tr": "Maya'nın"},
+        "cafe": {"lemma": "cafe", "tr": "kafe"}
+      }
+    },
+    {
+      "id": 2,
+      "text": "\"Hey Daniel! How's your morning going?\" Maya asks with a smile.",
+      "ru": "\"Hey Daniel! How's your morning going?\" Maya asks with a smile.",
+      "ru_stressed": "\"Hey Daniel! How's your morning going?\" Maya asks with a smile.",
+      "tr": "\"Hey Daniel! Sabahın nasıl geçiyor?\" diye gülümseyerek soruyor Maya.",
+      "gloss": {
+        "hey": {"lemma": "hey", "tr": "hey / selam"},
+        "daniel": {"lemma": "daniel", "tr": "Daniel"},
+        "how's": {"lemma": "how", "tr": "nasıl (how is)"},
+        "your": {"lemma": "you", "tr": "senin"},
+        "morning": {"lemma": "morning", "tr": "sabah"},
+        "going": {"lemma": "go", "tr": "gidiyor"},
+        "maya": {"lemma": "maya", "tr": "Maya"},
+        "asks": {"lemma": "ask", "tr": "soruyor"},
+        "with": {"lemma": "with", "tr": "ile"},
+        "a": {"lemma": "a", "tr": "bir"},
+        "smile": {"lemma": "smile", "tr": "gülümseme"}
+      }
+    },
+    {
+      "id": 3,
+      "text": "\"Would you like a sandwich and some tea during your break?\" she asks.",
+      "ru": "\"Would you like a sandwich and some tea during your break?\" she asks.",
+      "ru_stressed": "\"Would you like a sandwich and some tea during your break?\" she asks.",
+      "tr": "\"Molan sırasında sandviç ve biraz çay ister misin?\" diye soruyor.",
+      "gloss": {
+        "would": {"lemma": "would", "tr": "kibar teklif (would you like = ister misin)"},
+        "you": {"lemma": "you", "tr": "sen"},
+        "like": {"lemma": "like", "tr": "istemek / beğenmek"},
+        "a": {"lemma": "a", "tr": "bir"},
+        "sandwich": {"lemma": "sandwich", "tr": "sandviç"},
+        "and": {"lemma": "and", "tr": "ve"},
+        "some": {"lemma": "some", "tr": "biraz"},
+        "tea": {"lemma": "tea", "tr": "çay"},
+        "during": {"lemma": "during", "tr": "sırasında"},
+        "your": {"lemma": "you", "tr": "senin"},
+        "break": {"lemma": "break", "tr": "mola"},
+        "she": {"lemma": "she", "tr": "o (kadın)"},
+        "asks": {"lemma": "ask", "tr": "soruyor"}
+      }
+    },
+    {
+      "id": 4,
+      "text": "\"Yes, please! Wait, I have something crazy to show you on my break,\" I say.",
+      "ru": "\"Yes, please! Wait, I have something crazy to show you on my break,\" I say.",
+      "ru_stressed": "\"Yes, please! Wait, I have something crazy to show you on my break,\" I say.",
+      "tr": "\"Evet, lütfen! Dur, molamda sana göstereceğim çılgın bir şey var,\" diyorum.",
+      "gloss": {
+        "yes": {"lemma": "yes", "tr": "evet"},
+        "please": {"lemma": "please", "tr": "lütfen"},
+        "wait": {"lemma": "wait", "tr": "dur / bekle"},
+        "i": {"lemma": "i", "tr": "ben"},
+        "have": {"lemma": "have", "tr": "sahibim / var"},
+        "something": {"lemma": "something", "tr": "bir şey"},
+        "crazy": {"lemma": "crazy", "tr": "çılgın / acayip"},
+        "to": {"lemma": "to", "tr": "-mek için"},
+        "show": {"lemma": "show", "tr": "göstermek"},
+        "you": {"lemma": "you", "tr": "sana"},
+        "on": {"lemma": "on", "tr": "-de"},
+        "my": {"lemma": "i", "tr": "benim"},
+        "break": {"lemma": "break", "tr": "mola"},
+        "say": {"lemma": "say", "tr": "söylüyorum"}
+      }
+    },
+    {
+      "id": 5,
+      "text": "I sit in the quiet corner and pull the folded yellow note from my pocket.",
+      "ru": "I sit in the quiet corner and pull the folded yellow note from my pocket.",
+      "ru_stressed": "I sit in the quiet corner and pull the folded yellow note from my pocket.",
+      "tr": "Sessiz köşeye oturuyorum ve katlanmış sarı notu cebimden çıkarıyorum.",
+      "gloss": {
+        "i": {"lemma": "i", "tr": "ben"},
+        "sit": {"lemma": "sit", "tr": "oturuyorum"},
+        "in": {"lemma": "in", "tr": "-de"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "quiet": {"lemma": "quiet", "tr": "sessiz"},
+        "corner": {"lemma": "corner", "tr": "köşe"},
+        "and": {"lemma": "and", "tr": "ve"},
+        "pull": {"lemma": "pull", "tr": "çıkarıyorum"},
+        "folded": {"lemma": "folded", "tr": "katlanmış"},
+        "yellow": {"lemma": "yellow", "tr": "sarı"},
+        "note": {"lemma": "note", "tr": "not"},
+        "from": {"lemma": "from", "tr": "-den"},
+        "my": {"lemma": "i", "tr": "benim"},
+        "pocket": {"lemma": "pocket", "tr": "cep"}
+      }
+    },
+    {
+      "id": 6,
+      "text": "I tell her about the man in the grey coat and his old pocket book.",
+      "ru": "I tell her about the man in the grey coat and his old pocket book.",
+      "ru_stressed": "I tell her about the man in the grey coat and his old pocket book.",
+      "tr": "Ona gri paltolu adamı ve eski cep kitabını anlatıyorum.",
+      "gloss": {
+        "i": {"lemma": "i", "tr": "ben"},
+        "tell": {"lemma": "tell", "tr": "anlatıyorum"},
+        "her": {"lemma": "she", "tr": "ona"},
+        "about": {"lemma": "about", "tr": "hakkında"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "man": {"lemma": "man", "tr": "adam"},
+        "in": {"lemma": "in", "tr": "içinde / giyen"},
+        "grey": {"lemma": "grey", "tr": "gri"},
+        "coat": {"lemma": "coat", "tr": "palto"},
+        "and": {"lemma": "and", "tr": "ve"},
+        "his": {"lemma": "he", "tr": "onun"},
+        "old": {"lemma": "old", "tr": "eski"},
+        "pocket": {"lemma": "pocket", "tr": "cep"},
+        "book": {"lemma": "book", "tr": "kitap"}
+      }
+    },
+    {
+      "id": 7,
+      "text": "Maya turns the note over and reads the second line.",
+      "ru": "Maya turns the note over and reads the second line.",
+      "ru_stressed": "Maya turns the note over and reads the second line.",
+      "tr": "Maya notu ters çeviriyor ve ikinci satırı okuyor.",
+      "gloss": {
+        "maya": {"lemma": "maya", "tr": "Maya"},
+        "turns": {"lemma": "turn", "tr": "çeviriyor (turn over)"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "note": {"lemma": "note", "tr": "not"},
+        "over": {"lemma": "over", "tr": "ters"},
+        "and": {"lemma": "and", "tr": "ve"},
+        "reads": {"lemma": "read", "tr": "okuyor"},
+        "second": {"lemma": "second", "tr": "ikinci"},
+        "line": {"lemma": "line", "tr": "satır"}
+      }
+    },
+    {
+      "id": 8,
+      "text": "\"At one fifteen, someone at Table Four will ask about a green umbrella.\"",
+      "ru": "\"At one fifteen, someone at Table Four will ask about a green umbrella.\"",
+      "ru_stressed": "\"At one fifteen, someone at Table Four will ask about a green umbrella.\"",
+      "tr": "\"Saat bir on beşte, Dört Numaralı Masada biri yeşil bir şemsiye soracak.\"",
+      "gloss": {
+        "at": {"lemma": "at", "tr": "-de"},
+        "one": {"lemma": "one", "tr": "bir"},
+        "fifteen": {"lemma": "fifteen", "tr": "on beş"},
+        "someone": {"lemma": "someone", "tr": "biri"},
+        "table": {"lemma": "table", "tr": "masa"},
+        "four": {"lemma": "four", "tr": "dört"},
+        "will": {"lemma": "will", "tr": "-ecek"},
+        "ask": {"lemma": "ask", "tr": "sormak"},
+        "about": {"lemma": "about", "tr": "hakkında"},
+        "a": {"lemma": "a", "tr": "bir"},
+        "green": {"lemma": "green", "tr": "yeşil"},
+        "umbrella": {"lemma": "umbrella", "tr": "şemsiye"}
+      }
+    },
+    {
+      "id": 9,
+      "text": "\"What does that mean? Is this a joke?\" Maya asks.",
+      "ru": "\"What does that mean? Is this a joke?\" Maya asks.",
+      "ru_stressed": "\"What does that mean? Is this a joke?\" Maya asks.",
+      "tr": "\"Bu ne anlama geliyor? Şaka mı bu?\" diye soruyor Maya.",
+      "gloss": {
+        "what": {"lemma": "what", "tr": "ne"},
+        "does": {"lemma": "do", "tr": "yardımcı fiil"},
+        "that": {"lemma": "that", "tr": "o / bu"},
+        "mean": {"lemma": "mean", "tr": "anlamına gelmek"},
+        "is": {"lemma": "be", "tr": "-dir mi"},
+        "this": {"lemma": "this", "tr": "bu"},
+        "a": {"lemma": "a", "tr": "bir"},
+        "joke": {"lemma": "joke", "tr": "şaka"},
+        "maya": {"lemma": "maya", "tr": "Maya"},
+        "asks": {"lemma": "ask", "tr": "soruyor"}
+      }
+    },
+    {
+      "id": 10,
+      "text": "\"I'm not sure what it means,\" I say. \"Maybe we should watch Table Four.\"",
+      "ru": "\"I'm not sure what it means,\" I say. \"Maybe we should watch Table Four.\"",
+      "ru_stressed": "\"I'm not sure what it means,\" I say. \"Maybe we should watch Table Four.\"",
+      "tr": "\"Ne anlama geldiğinden emin değilim,\" diyorum. \"Belki Dört Numaralı Masayı izlemeliyiz.\"",
+      "gloss": {
+        "i'm": {"lemma": "i", "tr": "ben ...-im"},
+        "not": {"lemma": "not", "tr": "değil"},
+        "sure": {"lemma": "sure", "tr": "emin"},
+        "what": {"lemma": "what", "tr": "ne"},
+        "it": {"lemma": "it", "tr": "o"},
+        "means": {"lemma": "mean", "tr": "anlamına geliyor"},
+        "i": {"lemma": "i", "tr": "ben"},
+        "say": {"lemma": "say", "tr": "söylüyorum"},
+        "maybe": {"lemma": "maybe", "tr": "belki"},
+        "we": {"lemma": "we", "tr": "biz"},
+        "should": {"lemma": "should", "tr": "-meliyiz"},
+        "watch": {"lemma": "watch", "tr": "izlemek"},
+        "table": {"lemma": "table", "tr": "masa"},
+        "four": {"lemma": "four", "tr": "dört"}
+      }
+    },
+    {
+      "id": 11,
+      "text": "Table Four is in the corner by the front window.",
+      "ru": "Table Four is in the corner by the front window.",
+      "ru_stressed": "Table Four is in the corner by the front window.",
+      "tr": "Dört Numaralı Masa ön pencerenin yanındaki köşede.",
+      "gloss": {
+        "table": {"lemma": "table", "tr": "masa"},
+        "four": {"lemma": "four", "tr": "dört"},
+        "is": {"lemma": "be", "tr": "-dir"},
+        "in": {"lemma": "in", "tr": "-de"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "corner": {"lemma": "corner", "tr": "köşe"},
+        "by": {"lemma": "by", "tr": "yanında"},
+        "front": {"lemma": "front", "tr": "ön"},
+        "window": {"lemma": "window", "tr": "pencere"}
+      }
+    },
+    {
+      "id": 12,
+      "text": "Right now, Table Four is completely empty.",
+      "ru": "Right now, Table Four is completely empty.",
+      "ru_stressed": "Right now, Table Four is completely empty.",
+      "tr": "Şu anda Dört Numaralı Masa tamamen boş.",
+      "gloss": {
+        "right": {"lemma": "right", "tr": "right now = şu anda"},
+        "now": {"lemma": "now", "tr": "şimdi"},
+        "table": {"lemma": "table", "tr": "masa"},
+        "four": {"lemma": "four", "tr": "dört"},
+        "is": {"lemma": "be", "tr": "-dir"},
+        "completely": {"lemma": "completely", "tr": "tamamen"},
+        "empty": {"lemma": "empty", "tr": "boş"}
+      }
+    },
+    {
+      "id": 13,
+      "text": "The whole corner feels very empty and still.",
+      "ru": "The whole corner feels very empty and still.",
+      "ru_stressed": "The whole corner feels very empty and still.",
+      "tr": "Tüm köşe çok boş ve durgun hissettiriyor.",
+      "gloss": {
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "whole": {"lemma": "whole", "tr": "tüm / bütün"},
+        "corner": {"lemma": "corner", "tr": "köşe"},
+        "feels": {"lemma": "feel", "tr": "hissettiriyor"},
+        "very": {"lemma": "very", "tr": "çok"},
+        "empty": {"lemma": "empty", "tr": "boş"},
+        "and": {"lemma": "and", "tr": "ve"},
+        "still": {"lemma": "still", "tr": "durgun / hareketsiz"}
+      }
+    },
+    {
+      "id": 14,
+      "text": "\"Are you sure the clock is right?\" I ask Maya.",
+      "ru": "\"Are you sure the clock is right?\" I ask Maya.",
+      "ru_stressed": "\"Are you sure the clock is right?\" I ask Maya.",
+      "tr": "\"Saatin doğru olduğundan emin misin?\" diye soruyorum Maya'ya.",
+      "gloss": {
+        "are": {"lemma": "be", "tr": "mısın"},
+        "you": {"lemma": "you", "tr": "sen"},
+        "sure": {"lemma": "sure", "tr": "emin"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "clock": {"lemma": "clock", "tr": "saat"},
+        "is": {"lemma": "be", "tr": "-dir"},
+        "right": {"lemma": "right", "tr": "doğru"},
+        "i": {"lemma": "i", "tr": "ben"},
+        "ask": {"lemma": "ask", "tr": "soruyorum"},
+        "maya": {"lemma": "maya", "tr": "Maya"}
+      }
+    },
+    {
+      "id": 15,
+      "text": "\"Yes, I'm sure! It's one fourteen right now,\" she says.",
+      "ru": "\"Yes, I'm sure! It's one fourteen right now,\" she says.",
+      "ru_stressed": "\"Yes, I'm sure! It's one fourteen right now,\" she says.",
+      "tr": "\"Evet, eminim! Şu an saat bir on dört,\" diyor.",
+      "gloss": {
+        "yes": {"lemma": "yes", "tr": "evet"},
+        "i'm": {"lemma": "i", "tr": "ben ...-im"},
+        "sure": {"lemma": "sure", "tr": "emin"},
+        "it's": {"lemma": "it", "tr": "saat / o ...-dir"},
+        "one": {"lemma": "one", "tr": "bir"},
+        "fourteen": {"lemma": "fourteen", "tr": "on dört"},
+        "right": {"lemma": "right", "tr": "tam"},
+        "now": {"lemma": "now", "tr": "şimdi"},
+        "she": {"lemma": "she", "tr": "o"},
+        "says": {"lemma": "say", "tr": "söylüyor"}
+      }
+    },
+    {
+      "id": 16,
+      "text": "Suddenly, the door opens and a young woman hurries inside.",
+      "ru": "Suddenly, the door opens and a young woman hurries inside.",
+      "ru_stressed": "Suddenly, the door opens and a young woman hurries inside.",
+      "tr": "Birden kapı açılıyor ve genç bir kadın aceleyle içeri giriyor.",
+      "gloss": {
+        "suddenly": {"lemma": "suddenly", "tr": "birden / aniden"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "door": {"lemma": "door", "tr": "kapı"},
+        "opens": {"lemma": "open", "tr": "açılıyor"},
+        "and": {"lemma": "and", "tr": "ve"},
+        "a": {"lemma": "a", "tr": "bir"},
+        "young": {"lemma": "young", "tr": "genç"},
+        "woman": {"lemma": "woman", "tr": "kadın"},
+        "hurries": {"lemma": "hurry", "tr": "aceleyle giriyor"},
+        "inside": {"lemma": "inside", "tr": "içeri"}
+      }
+    },
+    {
+      "id": 17,
+      "text": "She walks past the empty tables and sits down in the corner at Table Four.",
+      "ru": "She walks past the empty tables and sits down in the corner at Table Four.",
+      "ru_stressed": "She walks past the empty tables and sits down in the corner at Table Four.",
+      "tr": "Boş masaların yanından geçip köşedeki Dört Numaralı Masaya oturuyor.",
+      "gloss": {
+        "she": {"lemma": "she", "tr": "o"},
+        "walks": {"lemma": "walk", "tr": "yürüyor"},
+        "past": {"lemma": "past", "tr": "yanından geçerek"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "empty": {"lemma": "empty", "tr": "boş"},
+        "tables": {"lemma": "table", "tr": "masalar"},
+        "and": {"lemma": "and", "tr": "ve"},
+        "sits": {"lemma": "sit", "tr": "oturuyor"},
+        "down": {"lemma": "down", "tr": "aşağı (sit down = oturmak)"},
+        "in": {"lemma": "in", "tr": "-de"},
+        "corner": {"lemma": "corner", "tr": "köşe"},
+        "at": {"lemma": "at", "tr": "-de"},
+        "table": {"lemma": "table", "tr": "masa"},
+        "four": {"lemma": "four", "tr": "dört"}
+      }
+    },
+    {
+      "id": 18,
+      "text": "She looks at the clock and waves to Maya.",
+      "ru": "She looks at the clock and waves to Maya.",
+      "ru_stressed": "She looks at the clock and waves to Maya.",
+      "tr": "Saate bakıyor ve Maya'ya el sallıyor.",
+      "gloss": {
+        "she": {"lemma": "she", "tr": "o"},
+        "looks": {"lemma": "look", "tr": "bakıyor"},
+        "at": {"lemma": "at", "tr": "-e"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "clock": {"lemma": "clock", "tr": "saat"},
+        "and": {"lemma": "and", "tr": "ve"},
+        "waves": {"lemma": "wave", "tr": "el sallıyor"},
+        "to": {"lemma": "to", "tr": "-e"},
+        "maya": {"lemma": "maya", "tr": "Maya"}
+      }
+    },
+    {
+      "id": 19,
+      "text": "\"Excuse me! Did someone leave a green umbrella here?\" she asks.",
+      "ru": "\"Excuse me! Did someone leave a green umbrella here?\" she asks.",
+      "ru_stressed": "\"Excuse me! Did someone leave a green umbrella here?\" she asks.",
+      "tr": "\"Affedersiniz! Biri burada yeşil bir şemsiye bıraktı mı?\" diye soruyor.",
+      "gloss": {
+        "excuse": {"lemma": "excuse", "tr": "affedersiniz"},
+        "me": {"lemma": "i", "tr": "beni"},
+        "did": {"lemma": "do", "tr": "geçmiş zaman soru fiili"},
+        "someone": {"lemma": "someone", "tr": "biri"},
+        "leave": {"lemma": "leave", "tr": "bırakmak"},
+        "a": {"lemma": "a", "tr": "bir"},
+        "green": {"lemma": "green", "tr": "yeşil"},
+        "umbrella": {"lemma": "umbrella", "tr": "şemsiye"},
+        "here": {"lemma": "here", "tr": "burada"},
+        "she": {"lemma": "she", "tr": "o"},
+        "asks": {"lemma": "ask", "tr": "soruyor"}
+      }
+    },
+    {
+      "id": 20,
+      "text": "Maya freezes and looks at me with wide eyes.",
+      "ru": "Maya freezes and looks at me with wide eyes.",
+      "ru_stressed": "Maya freezes and looks at me with wide eyes.",
+      "tr": "Maya donup kalıyor ve iri açılmış gözlerle bana bakıyor.",
+      "gloss": {
+        "maya": {"lemma": "maya", "tr": "Maya"},
+        "freezes": {"lemma": "freeze", "tr": "donup kalıyor"},
+        "and": {"lemma": "and", "tr": "ve"},
+        "looks": {"lemma": "look", "tr": "bakıyor"},
+        "at": {"lemma": "at", "tr": "-e"},
+        "me": {"lemma": "i", "tr": "bana"},
+        "with": {"lemma": "with", "tr": "ile"},
+        "wide": {"lemma": "wide", "tr": "geniş / iri"},
+        "eyes": {"lemma": "eye", "tr": "gözler"}
+      }
+    },
+    {
+      "id": 21,
+      "text": "\"Let me check the umbrella stand by the door,\" I say quickly.",
+      "ru": "\"Let me check the umbrella stand by the door,\" I say quickly.",
+      "ru_stressed": "\"Let me check the umbrella stand by the door,\" I say quickly.",
+      "tr": "\"Kapının yanındaki şemsiyeliğe bakayım,\" diyorum hızlıca.",
+      "gloss": {
+        "let": {"lemma": "let", "tr": "let me = izin ver / -eyim"},
+        "me": {"lemma": "i", "tr": "bana"},
+        "check": {"lemma": "check", "tr": "kontrol etmek / bakmak"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "umbrella": {"lemma": "umbrella", "tr": "şemsiye"},
+        "stand": {"lemma": "stand", "tr": "sehpası / standı (umbrella stand = şemsiyelik)"},
+        "by": {"lemma": "by", "tr": "yanında"},
+        "door": {"lemma": "door", "tr": "kapı"},
+        "i": {"lemma": "i", "tr": "ben"},
+        "say": {"lemma": "say", "tr": "söylüyorum"},
+        "quickly": {"lemma": "quickly", "tr": "hızlıca"}
+      }
+    },
+    {
+      "id": 22,
+      "text": "I walk over to the wooden stand near the front door.",
+      "ru": "I walk over to the wooden stand near the front door.",
+      "ru_stressed": "I walk over to the wooden stand near the front door.",
+      "tr": "Ön kapının yanındaki ahşap standa doğru yürüyorum.",
+      "gloss": {
+        "i": {"lemma": "i", "tr": "ben"},
+        "walk": {"lemma": "walk", "tr": "yürüyorum"},
+        "over": {"lemma": "over", "tr": "doğru"},
+        "to": {"lemma": "to", "tr": "-e"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "wooden": {"lemma": "wooden", "tr": "ahşap"},
+        "stand": {"lemma": "stand", "tr": "stand / şemsiyelik"},
+        "near": {"lemma": "near", "tr": "yakınında"},
+        "front": {"lemma": "front", "tr": "ön"},
+        "door": {"lemma": "door", "tr": "kapı"}
+      }
+    },
+    {
+      "id": 23,
+      "text": "The stand is mostly empty, except for one dark green umbrella.",
+      "ru": "The stand is mostly empty, except for one dark green umbrella.",
+      "ru_stressed": "The stand is mostly empty, except for one dark green umbrella.",
+      "tr": "Stand neredeyse boş, sadece koyu yeşil bir şemsiye var.",
+      "gloss": {
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "stand": {"lemma": "stand", "tr": "stand / şemsiyelik"},
+        "is": {"lemma": "be", "tr": "-dir"},
+        "mostly": {"lemma": "mostly", "tr": "neredeyse / çoğunlukla"},
+        "empty": {"lemma": "empty", "tr": "boş"},
+        "except": {"lemma": "except", "tr": "hariç (except for)"},
+        "for": {"lemma": "for", "tr": "dışında"},
+        "one": {"lemma": "one", "tr": "bir"},
+        "dark": {"lemma": "dark", "tr": "koyu"},
+        "green": {"lemma": "green", "tr": "yeşil"},
+        "umbrella": {"lemma": "umbrella", "tr": "şemsiye"}
+      }
+    },
+    {
+      "id": 24,
+      "text": "I lift the umbrella from the stand and feel something heavy inside.",
+      "ru": "I lift the umbrella from the stand and feel something heavy inside.",
+      "ru_stressed": "I lift the umbrella from the stand and feel something heavy inside.",
+      "tr": "Şemsiyeyi standdan kaldırıyorum ve içinde ağır bir şey hissediyorum.",
+      "gloss": {
+        "i": {"lemma": "i", "tr": "ben"},
+        "lift": {"lemma": "lift", "tr": "kaldırıyorum"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "umbrella": {"lemma": "umbrella", "tr": "şemsiye"},
+        "from": {"lemma": "from", "tr": "-den"},
+        "stand": {"lemma": "stand", "tr": "stand / şemsiyelik"},
+        "and": {"lemma": "and", "tr": "ve"},
+        "feel": {"lemma": "feel", "tr": "hissediyorum"},
+        "something": {"lemma": "something", "tr": "bir şey"},
+        "heavy": {"lemma": "heavy", "tr": "ağır"},
+        "inside": {"lemma": "inside", "tr": "içinde"}
+      }
+    },
+    {
+      "id": 25,
+      "text": "A small brass key is tied to the handle! I check the woman's table.",
+      "ru": "A small brass key is tied to the handle! I check the woman's table.",
+      "ru_stressed": "A small brass key is tied to the handle! I check the woman's table.",
+      "tr": "Sapına küçük pirinç bir anahtar bağlı! Kadının masasına bakıyorum.",
+      "gloss": {
+        "a": {"lemma": "a", "tr": "bir"},
+        "small": {"lemma": "small", "tr": "küçük"},
+        "brass": {"lemma": "brass", "tr": "pirinç (metal)"},
+        "key": {"lemma": "key", "tr": "anahtar"},
+        "is": {"lemma": "be", "tr": "-dir"},
+        "tied": {"lemma": "tie", "tr": "bağlı"},
+        "to": {"lemma": "to", "tr": "-e"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "handle": {"lemma": "handle", "tr": "sap"},
+        "i": {"lemma": "i", "tr": "ben"},
+        "check": {"lemma": "check", "tr": "bakıyorum"},
+        "woman's": {"lemma": "woman", "tr": "kadının"},
+        "table": {"lemma": "table", "tr": "masa"}
+      }
+    },
+    {
+      "id": 26,
+      "text": "Table Four is empty again! The woman didn't even leave her name.",
+      "ru": "Table Four is empty again! The woman didn't even leave her name.",
+      "ru_stressed": "Table Four is empty again! The woman didn't even leave her name.",
+      "tr": "Dört Numaralı Masa yine boş! Kadın adını bile bırakmadı.",
+      "gloss": {
+        "table": {"lemma": "table", "tr": "masa"},
+        "four": {"lemma": "four", "tr": "dört"},
+        "is": {"lemma": "be", "tr": "-dir"},
+        "empty": {"lemma": "empty", "tr": "boş"},
+        "again": {"lemma": "again", "tr": "yine / tekrar"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "woman": {"lemma": "woman", "tr": "kadın"},
+        "didn't": {"lemma": "do", "tr": "yapmadı (did not)"},
+        "even": {"lemma": "even", "tr": "bile"},
+        "leave": {"lemma": "leave", "tr": "bırakmak"},
+        "her": {"lemma": "she", "tr": "onun"},
+        "name": {"lemma": "name", "tr": "ad"}
+      }
+    },
+    {
+      "id": 27,
+      "text": "She did not leave a message, and she left before we noticed.",
+      "ru": "She did not leave a message, and she left before we noticed.",
+      "ru_stressed": "She did not leave a message, and she left before we noticed.",
+      "tr": "Bir mesaj bırakmadı ve biz fark etmeden gitti.",
+      "gloss": {
+        "she": {"lemma": "she", "tr": "o"},
+        "did": {"lemma": "do", "tr": "yardımcı fiil"},
+        "not": {"lemma": "not", "tr": "değil"},
+        "leave": {"lemma": "leave", "tr": "bırakmak"},
+        "a": {"lemma": "a", "tr": "bir"},
+        "message": {"lemma": "message", "tr": "mesaj"},
+        "and": {"lemma": "and", "tr": "ve"},
+        "left": {"lemma": "leave", "tr": "ayrıldı / gitti"},
+        "before": {"lemma": "before", "tr": "önce"},
+        "we": {"lemma": "we", "tr": "biz"},
+        "noticed": {"lemma": "notice", "tr": "fark ettik"}
+      }
+    },
+    {
+      "id": 28,
+      "text": "On the key, I see a small number fourteen.",
+      "ru": "On the key, I see a small number fourteen.",
+      "ru_stressed": "On the key, I see a small number fourteen.",
+      "tr": "Anahtarın üzerinde küçük bir on dört rakamı görüyorum.",
+      "gloss": {
+        "on": {"lemma": "on", "tr": "üzerinde"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "key": {"lemma": "key", "tr": "anahtar"},
+        "i": {"lemma": "i", "tr": "ben"},
+        "see": {"lemma": "see", "tr": "görüyorum"},
+        "a": {"lemma": "a", "tr": "bir"},
+        "small": {"lemma": "small", "tr": "küçük"},
+        "number": {"lemma": "number", "tr": "numara / rakam"},
+        "fourteen": {"lemma": "fourteen", "tr": "on dört"}
+      }
+    },
+    {
+      "id": 29,
+      "text": "\"What does fourteen mean?\" Maya asks in a whisper.",
+      "ru": "\"What does fourteen mean?\" Maya asks in a whisper.",
+      "ru_stressed": "\"What does fourteen mean?\" Maya asks in a whisper.",
+      "tr": "\"On dört ne anlama geliyor?\" diye fısıldayarak soruyor Maya.",
+      "gloss": {
+        "what": {"lemma": "what", "tr": "ne"},
+        "does": {"lemma": "do", "tr": "yardımcı fiil"},
+        "fourteen": {"lemma": "fourteen", "tr": "on dört"},
+        "mean": {"lemma": "mean", "tr": "anlamına gelmek"},
+        "maya": {"lemma": "maya", "tr": "Maya"},
+        "asks": {"lemma": "ask", "tr": "soruyor"},
+        "in": {"lemma": "in", "tr": "ile / içinde"},
+        "a": {"lemma": "a", "tr": "bir"},
+        "whisper": {"lemma": "whisper", "tr": "fısıltı"}
+      }
+    },
+    {
+      "id": 30,
+      "text": "\"I'm sure it opens a locker at the library across the street,\" I say.",
+      "ru": "\"I'm sure it opens a locker at the library across the street,\" I say.",
+      "ru_stressed": "\"I'm sure it opens a locker at the library across the street,\" I say.",
+      "tr": "\"Eminim caddenin karşısındaki kütüphanede bir dolap açıyor,\" diyorum.",
+      "gloss": {
+        "i'm": {"lemma": "i", "tr": "ben ...-im"},
+        "sure": {"lemma": "sure", "tr": "emin"},
+        "it": {"lemma": "it", "tr": "o"},
+        "opens": {"lemma": "open", "tr": "açıyor"},
+        "a": {"lemma": "a", "tr": "bir"},
+        "locker": {"lemma": "locker", "tr": "dolap"},
+        "at": {"lemma": "at", "tr": "-de"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "library": {"lemma": "library", "tr": "kütüphane"},
+        "across": {"lemma": "across", "tr": "karşısında"},
+        "street": {"lemma": "street", "tr": "cadde / sokak"},
+        "i": {"lemma": "i", "tr": "ben"},
+        "say": {"lemma": "say", "tr": "söylüyorum"}
+      }
+    }
+  ]
+}

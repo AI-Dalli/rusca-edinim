@@ -20,16 +20,117 @@ import {
   writeBatch,
 } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-import { firebaseConfig, firebaseEnabled } from "./firebase-config.js?v=20261226a";
+import { firebaseConfig, firebaseEnabled } from "./firebase-config.js?v=20261231a";
 
-const ASSET_VERSION = "20261226a";
-const GUEST_STORAGE_KEY = "rusca_edinim_guest_v1";
-const CLOUD_CACHE_PREFIX = "rusca_edinim_cloud_cache_";
-const DAILY_GOAL_MIN = 45;
+const ASSET_VERSION = "20261231a";
+const ACTIVE_LANG_KEY = "edinim_active_lang";
 const STRESS_RE = /\u0301/g;
 const CYRILLIC_WORD_RE = /[а-яА-ЯёЁ\u0301]+/g;
+const CYRILLIC_CHAR_RE = /[а-яА-ЯёЁ]/;
+const ENGLISH_WORD_RE = /[a-zA-Z]+(?:['’][a-zA-Z]+)?/g;
 const VALID_STATUSES = new Set(["new", "learning", "known"]);
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+const LANG_SETTINGS = {
+  ru: {
+    lang: "ru",
+    defaultGoalMin: 45,
+    videoGoalMin: 20,
+    catalogUrl: "./content/catalog.json",
+    audioBase: "./audio",
+    guestKey: "rusca_edinim_guest_v1",
+    cloudCachePrefix: "rusca_edinim_cloud_cache_",
+    collections: {
+      profile: "profile",
+      words: "words",
+      daily: "daily",
+      runs: "episode_runs",
+      videos: "video_logs",
+      notes: "notes",
+    },
+    voiceName: "Aida",
+    defaultMode: "bilingual",
+  },
+  en: {
+    lang: "en",
+    defaultGoalMin: 25,
+    videoGoalMin: 10,
+    catalogUrl: "./content/en/catalog.json",
+    audioBase: "./audio/en",
+    guestKey: "rusca_edinim_en_guest_v1",
+    cloudCachePrefix: "rusca_edinim_en_cloud_cache_",
+    collections: {
+      profile: "en_profile",
+      words: "en_words",
+      daily: "en_daily",
+      runs: "en_episode_runs",
+      videos: "en_video_logs",
+      notes: "en_notes",
+    },
+    voiceName: "Clara",
+    defaultMode: "flow",
+  },
+};
+
+const EN_IRREGULAR_LEMMAS = {
+  am: "be", is: "be", are: "be", was: "be", were: "be", been: "be", being: "be",
+  have: "have", has: "have", had: "have", having: "have",
+  do: "do", does: "do", did: "do", done: "do",
+  go: "go", goes: "go", went: "go", gone: "go",
+  say: "say", says: "say", said: "say",
+  get: "get", gets: "get", got: "get",
+  make: "make", makes: "make", made: "make",
+  know: "know", knows: "know", knew: "know", known: "know",
+  think: "think", thinks: "think", thought: "think",
+  take: "take", takes: "take", took: "take", taken: "take",
+  see: "see", sees: "see", saw: "see", seen: "see",
+  come: "come", comes: "come", came: "come",
+  find: "find", finds: "find", found: "find",
+  give: "give", gives: "give", gave: "give", given: "give",
+  tell: "tell", tells: "tell", told: "tell",
+  feel: "feel", feels: "feel", felt: "feel",
+  leave: "leave", leaves: "leave", left: "leave",
+  put: "put", puts: "put",
+  mean: "mean", means: "mean", meant: "mean",
+  keep: "keep", keeps: "keep", kept: "keep",
+  let: "let", lets: "let",
+  begin: "begin", begins: "begin", began: "begin", begun: "begin",
+  stand: "stand", stands: "stand", stood: "stand",
+  hear: "hear", hears: "hear", heard: "hear",
+  run: "run", runs: "run", ran: "run",
+  bring: "bring", brings: "bring", brought: "bring",
+  write: "write", writes: "write", wrote: "write", written: "write",
+  sit: "sit", sits: "sit", sat: "sit",
+  speak: "speak", speaks: "speak", spoke: "speak", spoken: "speak",
+  read: "read", reads: "read",
+  pay: "pay", pays: "pay", paid: "pay",
+  meet: "meet", meets: "meet", met: "meet",
+  buy: "buy", buys: "buy", bought: "buy",
+  send: "send", sends: "send", sent: "send",
+  fall: "fall", falls: "fall", fell: "fall", fallen: "fall",
+  hide: "hide", hides: "hide", hid: "hide", hidden: "hide",
+  hold: "hold", holds: "hold", held: "hold",
+  ring: "ring", rings: "ring", rang: "ring", rung: "ring",
+  understand: "understand", understands: "understand", understood: "understand",
+  men: "man", women: "woman", people: "person", children: "child",
+  me: "i", my: "i", mine: "i", myself: "i",
+  him: "he", his: "he", himself: "he",
+  her: "she", hers: "she", herself: "she",
+  us: "we", our: "we", ours: "we", ourselves: "we",
+  them: "they", their: "they", theirs: "they", themselves: "they",
+  your: "you", yours: "you", yourself: "you",
+  its: "it", itself: "it",
+  "won't": "will", "can't": "can", "don't": "do", "doesn't": "do", "didn't": "do",
+  "isn't": "be", "aren't": "be", "wasn't": "be", "weren't": "be",
+  "i'm": "i", "you're": "you", "we're": "we", "they're": "they",
+  "it's": "it", "that's": "that", "there's": "there", "here's": "here",
+  "what's": "what", "who's": "who", "how's": "how",
+  "i've": "i", "you've": "you", "we've": "we", "they've": "they",
+  "i'll": "i", "you'll": "you", "he'll": "he", "she'll": "she", "we'll": "we", "they'll": "they",
+  "i'd": "i", "you'd": "you", "he'd": "he", "she'd": "she", "we'd": "we",
+  "haven't": "have", "hasn't": "have", "hadn't": "have",
+  "wouldn't": "would", "couldn't": "could", "shouldn't": "should", "let's": "let",
+};
 
 let fbApp = null;
 let fbAuth = null;
@@ -65,8 +166,50 @@ export function stripStress(text) {
   return String(text || "").replace(STRESS_RE, "");
 }
 
-export function normalizeWord(word) {
-  return stripStress(word).toLowerCase().trim();
+export function normalizeWord(word, lang = "ru") {
+  const base = stripStress(word).toLowerCase().trim();
+  if (lang === "en") {
+    return base.replaceAll("’", "'").replaceAll("‘", "'").replace(/^'+|'+$/g, "");
+  }
+  return base;
+}
+
+function lemmatizeEnglishJs(word) {
+  let w = normalizeWord(word, "en");
+  if (!w) return "";
+  if (EN_IRREGULAR_LEMMAS[w]) return EN_IRREGULAR_LEMMAS[w];
+  for (const suffix of ["'s", "n't", "'re", "'ve", "'ll", "'d", "'m"]) {
+    if (w.endsWith(suffix) && w.length > suffix.length) {
+      w = w.slice(0, -suffix.length);
+      break;
+    }
+  }
+  if (EN_IRREGULAR_LEMMAS[w]) return EN_IRREGULAR_LEMMAS[w];
+  w = w.replace(/[^a-z]/g, "");
+  if (!w) return "";
+  if (EN_IRREGULAR_LEMMAS[w]) return EN_IRREGULAR_LEMMAS[w];
+  if (w.endsWith("ies") && w.length > 4) return w.slice(0, -3) + "y";
+  if (w.endsWith("ing") && w.length > 5) {
+    const base = w.slice(0, -3);
+    if (base.length >= 2 && base[base.length - 1] === base[base.length - 2]) {
+      return base.slice(0, -1);
+    }
+    return base;
+  }
+  if (w.endsWith("ed") && w.length > 4) {
+    const base = w.slice(0, -2);
+    if (base.length >= 2 && base[base.length - 1] === base[base.length - 2]) {
+      return base.slice(0, -1);
+    }
+    return base;
+  }
+  if (w.endsWith("es") && w.length > 4 && "sxzho".includes(w[w.length - 3])) {
+    return w.slice(0, -2);
+  }
+  if (w.endsWith("s") && w.length > 3 && !w.endsWith("ss") && !w.endsWith("us") && !w.endsWith("is")) {
+    return w.slice(0, -1);
+  }
+  return w;
 }
 
 export function tokenizeRussian(text) {
@@ -75,10 +218,26 @@ export function tokenizeRussian(text) {
   CYRILLIC_WORD_RE.lastIndex = 0;
   let match;
   while ((match = CYRILLIC_WORD_RE.exec(src)) !== null) {
-    const cleaned = normalizeWord(match[0]);
+    const cleaned = normalizeWord(match[0], "ru");
     if (cleaned) out.push(cleaned);
   }
   return out;
+}
+
+export function tokenizeEnglish(text) {
+  const out = [];
+  const src = String(text || "");
+  ENGLISH_WORD_RE.lastIndex = 0;
+  let match;
+  while ((match = ENGLISH_WORD_RE.exec(src)) !== null) {
+    const cleaned = normalizeWord(match[0], "en");
+    if (cleaned) out.push(cleaned);
+  }
+  return out;
+}
+
+export function tokenizeText(text, lang = "ru") {
+  return lang === "en" ? tokenizeEnglish(text) : tokenizeRussian(text);
 }
 
 function nowIso() {
@@ -102,18 +261,38 @@ function clipStr(val, maxLen) {
   return String(val || "").trim().slice(0, maxLen);
 }
 
-function emptyProgress() {
+function emptyProgress(lang = "ru") {
+  const cfg = LANG_SETTINGS[lang] || LANG_SETTINGS.ru;
   return {
     profile: {
-      goalMin: DAILY_GOAL_MIN,
+      goalMin: cfg.defaultGoalMin,
       schemaVersion: 1,
       updatedAt: nowIso(),
     },
-    words: {}, // lemma -> { lemma, status, encounters, clicks, sample_tr, last_seen }
-    daily: {}, // YYYY-MM-DD -> { day, reading_sec, video_sec, updatedAt }
-    episode_runs: [], // [{ id?, episode_id, pass_mode, duration_sec, difficulty, note, created_at }]
-    video_logs: [], // [{ id?, video_id, title, duration_min, created_at }]
-    notes: [], // [{ id?, episode_id, note, created_at }]
+    words: {},
+    daily: {},
+    episode_runs: [],
+    video_logs: [],
+    notes: [],
+  };
+}
+
+function emptyAssets(lang = "ru") {
+  const cfg = LANG_SETTINGS[lang] || LANG_SETTINGS.ru;
+  return {
+    loaded: false,
+    catalog: null,
+    youtubeQueue: { tip_tr: "", playlists: [], videos: [] },
+    lemmaMap: {},
+    wordAudio: {
+      mode: "browser-tts",
+      engine: "browser-tts",
+      voice_name: cfg.voiceName,
+      sprite_url: "",
+      cues: {},
+    },
+    episodeCache: new Map(),
+    episodePlainTextCache: new Map(),
   };
 }
 
@@ -128,14 +307,14 @@ function hasAnyProgress(prog) {
   );
 }
 
-function loadJsonStorage(key) {
+function loadJsonStorage(key, lang = "ru") {
   try {
     const raw = localStorage.getItem(key);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== "object") return null;
     return {
-      profile: parsed.profile || emptyProgress().profile,
+      profile: parsed.profile || emptyProgress(lang).profile,
       words: parsed.words && typeof parsed.words === "object" ? parsed.words : {},
       daily: parsed.daily && typeof parsed.daily === "object" ? parsed.daily : {},
       episode_runs: Array.isArray(parsed.episode_runs) ? parsed.episode_runs : [],
@@ -158,6 +337,18 @@ function saveJsonStorage(key, prog) {
 function safeDocId(raw) {
   const s = clipStr(raw, 60).replaceAll("/", "_");
   return s || "item";
+}
+
+function hasCyrillicWordKeys(payload) {
+  if (!payload || typeof payload !== "object") return false;
+  const wordKeys = payload.words && typeof payload.words === "object" ? Object.keys(payload.words) : [];
+  if (wordKeys.some((k) => CYRILLIC_CHAR_RE.test(k))) return true;
+  if (Array.isArray(payload.learning_words_top)) {
+    if (payload.learning_words_top.some((w) => w && CYRILLIC_CHAR_RE.test(String(w.lemma || "")))) return true;
+  }
+  const runs = Array.isArray(payload.episode_runs) ? payload.episode_runs : [];
+  if (runs.some((r) => r && String(r.episode_id || "").startsWith("ep"))) return true;
+  return false;
 }
 
 function translateAuthError(err) {
@@ -188,45 +379,80 @@ function translateAuthError(err) {
 
 class AppStore {
   constructor() {
-    this.catalog = null;
-    this.youtubeQueue = { tip_tr: "", playlists: [], videos: [] };
-    this.lemmaMap = {};
-    this.wordAudio = {
-      mode: "browser-tts",
-      engine: "browser-tts",
-      voice_name: "Aida",
-      sprite_url: "",
-      cues: {},
+    const savedLang = localStorage.getItem(ACTIVE_LANG_KEY);
+    this.lang = savedLang === "en" ? "en" : "ru";
+    this.assetsByLang = {
+      ru: emptyAssets("ru"),
+      en: emptyAssets("en"),
     };
-    this.episodeCache = new Map(); // id -> { episode, audio }
-    this.episodePlainTextCache = new Map(); // id -> plain text
+    this.progressByLang = {
+      ru: loadJsonStorage(LANG_SETTINGS.ru.guestKey, "ru") || emptyProgress("ru"),
+      en: loadJsonStorage(LANG_SETTINGS.en.guestKey, "en") || emptyProgress("en"),
+    };
 
     this.currentUser = null;
-    this.progress = loadJsonStorage(GUEST_STORAGE_KEY) || emptyProgress();
     this.authListeners = new Set();
-    this.cloudStatus = "guest"; // guest | syncing | synced | error
+    this.cloudStatus = "guest";
     this.lastSyncError = "";
   }
 
-  async loadStaticAssets() {
-    const catRes = await fetch(withAssetVersion("./content/catalog.json"), { cache: "no-store" });
-    if (!catRes.ok) throw new Error("catalog.json yüklenemedi");
-    this.catalog = await catRes.json();
+  get cfg() {
+    return LANG_SETTINGS[this.lang] || LANG_SETTINGS.ru;
+  }
+
+  get assets() {
+    return this.assetsByLang[this.lang];
+  }
+
+  get progress() {
+    return this.progressByLang[this.lang];
+  }
+
+  set progress(val) {
+    this.progressByLang[this.lang] = val;
+  }
+
+  getLangConfig(lang = this.lang) {
+    return LANG_SETTINGS[lang] || LANG_SETTINGS.ru;
+  }
+
+  async setLanguage(lang) {
+    const next = lang === "en" ? "en" : "ru";
+    this.lang = next;
+    try {
+      localStorage.setItem(ACTIVE_LANG_KEY, next);
+    } catch (_err) {
+      // Ignore storage write error
+    }
+    if (!this.assetsByLang[next].loaded) {
+      await this.loadStaticAssets(next);
+    }
+    return this.getAppState();
+  }
+
+  async loadStaticAssets(lang = this.lang) {
+    const targetLang = lang === "en" ? "en" : "ru";
+    const cfg = LANG_SETTINGS[targetLang];
+    const bucket = this.assetsByLang[targetLang];
+
+    const catRes = await fetch(withAssetVersion(cfg.catalogUrl), { cache: "no-store" });
+    if (!catRes.ok) throw new Error(`${cfg.catalogUrl} yüklenemedi`);
+    bucket.catalog = await catRes.json();
 
     const [ytData, lemmaData, wordManifest] = await Promise.all([
-      fetch(withAssetVersion(this.catalog.youtube_url || "./content/youtube_queue.json"), { cache: "no-store" })
+      fetch(withAssetVersion(bucket.catalog.youtube_url), { cache: "no-store" })
         .then((r) => (r.ok ? r.json() : { tip_tr: "", playlists: [], videos: [] }))
         .catch(() => ({ tip_tr: "", playlists: [], videos: [] })),
-      fetch(withAssetVersion(this.catalog.lemma_map_url || "./content/lemma_map.json"), { cache: "no-store" })
+      fetch(withAssetVersion(bucket.catalog.lemma_map_url), { cache: "no-store" })
         .then((r) => (r.ok ? r.json() : {}))
         .catch(() => ({})),
-      fetch(withAssetVersion(this.catalog.word_audio_manifest_url || "./audio/words/manifest.json"), { cache: "no-store" })
+      fetch(withAssetVersion(bucket.catalog.word_audio_manifest_url), { cache: "no-store" })
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null),
     ]);
 
-    this.youtubeQueue = ytData;
-    this.lemmaMap = lemmaData || {};
+    bucket.youtubeQueue = ytData;
+    bucket.lemmaMap = lemmaData || {};
     if (wordManifest && wordManifest.mode === "sprite" && wordManifest.sprite_file) {
       const resolvedCues = {};
       Object.entries(wordManifest.cues || {}).forEach(([k, c]) => {
@@ -235,40 +461,42 @@ class AppStore {
           resolvedCues[k] = {
             start: Number(c.start || 0),
             end: Number(c.end || 0),
-            url: withAssetVersion(`./audio/words/${file}`),
+            url: withAssetVersion(`${cfg.audioBase}/words/${file}`),
           };
         }
       });
-      this.wordAudio = {
+      bucket.wordAudio = {
         mode: "sprite",
         engine: String(wordManifest.engine || "edge-tts"),
-        voice_name: String(wordManifest.voice_name || "Aida"),
-        sprite_url: withAssetVersion(`./audio/words/${wordManifest.sprite_file}`),
+        voice_name: String(wordManifest.voice_name || cfg.voiceName),
+        sprite_url: withAssetVersion(`${cfg.audioBase}/words/${wordManifest.sprite_file}`),
         cues: resolvedCues,
       };
     }
 
-    // Preload episode texts in background so coverage percentages on pills are exact immediately
-    const eps = (this.catalog && this.catalog.episodes) || [];
+    const eps = (bucket.catalog && bucket.catalog.episodes) || [];
     await Promise.all(
-      eps.map((ep) =>
-        this.loadEpisode(ep.id).catch(() => null)
-      )
+      eps.map((ep) => this.loadEpisode(ep.id, targetLang).catch(() => null))
     );
+    bucket.loaded = true;
   }
 
-  async loadEpisode(epId) {
-    if (this.episodeCache.has(epId)) {
-      const cached = this.episodeCache.get(epId);
+  async loadEpisode(epId, lang = this.lang) {
+    const targetLang = lang === "en" ? "en" : "ru";
+    const cfg = LANG_SETTINGS[targetLang];
+    const bucket = this.assetsByLang[targetLang];
+
+    if (bucket.episodeCache.has(epId)) {
+      const cached = bucket.episodeCache.get(epId);
       return {
         episode: cached.episode,
         audio: cached.audio,
-        coverage: this.analyzeText(this.episodePlainTextCache.get(epId) || ""),
-        word_statuses: this.getWordStatusMap(),
+        coverage: this.analyzeText(bucket.episodePlainTextCache.get(epId) || "", targetLang),
+        word_statuses: this.getWordStatusMap(targetLang),
       };
     }
 
-    const meta = ((this.catalog && this.catalog.episodes) || []).find((e) => e.id === epId);
+    const meta = ((bucket.catalog && bucket.catalog.episodes) || []).find((e) => e.id === epId);
     if (!meta) throw new Error("Bölüm bulunamadı");
 
     const epData = await fetch(withAssetVersion(meta.episode_url), { cache: "no-store" }).then((r) => {
@@ -285,13 +513,13 @@ class AppStore {
           const fullFile = manifest.full_file || "";
           const sents = Array.isArray(manifest.sentences) ? manifest.sentences : [];
           audioInfo = {
-            voice_name: manifest.voice_name || "Aida",
+            voice_name: manifest.voice_name || cfg.voiceName,
             engine: manifest.engine || "unknown",
             mode: manifest.mode || "files",
             ext: manifest.ext || "mp3",
-            full_url: fullFile ? withAssetVersion(`./audio/${epId}/${fullFile}`) : "",
+            full_url: fullFile ? withAssetVersion(`${cfg.audioBase}/${epId}/${fullFile}`) : "",
             segments: Array.isArray(manifest.segments) ? manifest.segments : [],
-            sentence_urls: sents.map((name) => withAssetVersion(`./audio/${epId}/${name}`)),
+            sentence_urls: sents.map((name) => withAssetVersion(`${cfg.audioBase}/${epId}/${name}`)),
           };
         }
       } catch (_err) {
@@ -299,34 +527,36 @@ class AppStore {
       }
     }
 
-    const plainText = (epData.sentences || []).map((s) => s.ru || "").join("\n");
-    this.episodePlainTextCache.set(epId, plainText);
-    this.episodeCache.set(epId, { episode: epData, audio: audioInfo });
+    const plainText = (epData.sentences || []).map((s) => s.text || s.ru || "").join("\n");
+    bucket.episodePlainTextCache.set(epId, plainText);
+    bucket.episodeCache.set(epId, { episode: epData, audio: audioInfo });
 
     return {
       episode: epData,
       audio: audioInfo,
-      coverage: this.analyzeText(plainText),
-      word_statuses: this.getWordStatusMap(),
+      coverage: this.analyzeText(plainText, targetLang),
+      word_statuses: this.getWordStatusMap(targetLang),
     };
   }
 
-  getWordStatusMap() {
+  getWordStatusMap(lang = this.lang) {
     const out = {};
-    const words = this.progress.words || {};
+    const words = (this.progressByLang[lang] && this.progressByLang[lang].words) || {};
     Object.keys(words).forEach((k) => {
       out[k] = words[k].status || "new";
     });
     return out;
   }
 
-  getLemma(word) {
-    const clean = normalizeWord(word);
-    return this.lemmaMap[clean] || clean;
+  getLemma(word, lang = this.lang) {
+    const clean = normalizeWord(word, lang);
+    const map = (this.assetsByLang[lang] && this.assetsByLang[lang].lemmaMap) || {};
+    if (map[clean]) return map[clean];
+    return lang === "en" ? lemmatizeEnglishJs(clean) : clean;
   }
 
-  analyzeText(text) {
-    const tokens = tokenizeRussian(text);
+  analyzeText(text, lang = this.lang) {
+    const tokens = tokenizeText(text, lang);
     const totalTokens = tokens.length;
     if (totalTokens === 0) {
       return {
@@ -337,13 +567,16 @@ class AppStore {
         new_tokens: 0,
         known_pct: 0.0,
         familiar_pct: 0.0,
-        verdict_tr: "Rusça metin bulunamadı. Kiril harfleriyle bir parça yapıştır.",
+        verdict_tr:
+          lang === "en"
+            ? "İngilizce metin bulunamadı. Latin harfleriyle bir parça yapıştır."
+            : "Rusça metin bulunamadı. Kiril harfleriyle bir parça yapıştır.",
         verdict_level: "empty",
         top_unknown_lemmas: [],
       };
     }
 
-    const statusMap = this.getWordStatusMap();
+    const statusMap = this.getWordStatusMap(lang);
     const uniqueLemmas = new Set();
     const unknownCounts = new Map();
     let knownTokens = 0;
@@ -351,7 +584,7 @@ class AppStore {
     let newTokens = 0;
 
     for (const tok of tokens) {
-      const lemma = this.getLemma(tok);
+      const lemma = this.getLemma(tok, lang);
       uniqueLemmas.add(lemma);
       const status = statusMap[lemma] || "new";
       if (status === "known") {
@@ -376,7 +609,7 @@ class AppStore {
       verdictTr = "Sınır bölge (%95–96,9). Anlaşılabilir ama biraz zorlayabilir; sesli takip veya kısa bağlam desteği iyi olur.";
       verdictLevel = "borderline";
     } else {
-      verdictTr = "Tek dilli okuma için ağır (<%95). Şimdilik çevirili + sesli Seviye 1 modunda tüket veya daha sade içerik seç.";
+      verdictTr = "Tek dilli okuma için ağır (<%95). Şimdilik sesli destekle oku ve gerçekten zorlandığın kelimeleri sözlüğe ekle.";
       verdictLevel = "heavy";
     }
 
@@ -399,10 +632,16 @@ class AppStore {
     };
   }
 
-  getWordsGrouped() {
+  getWordsGrouped(lang = this.lang) {
+    const prog = this.progressByLang[lang] || emptyProgress(lang);
     const grouped = { learning: [], known: [], new: [] };
-    const all = Object.values(this.progress.words || {});
-    all.sort((a, b) => (b.clicks || 0) - (a.clicks || 0) || (b.encounters || 0) - (a.encounters || 0) || String(a.lemma).localeCompare(String(b.lemma)));
+    const all = Object.values(prog.words || {});
+    all.sort(
+      (a, b) =>
+        (b.clicks || 0) - (a.clicks || 0) ||
+        (b.encounters || 0) - (a.encounters || 0) ||
+        String(a.lemma).localeCompare(String(b.lemma))
+    );
     for (const w of all) {
       const status = VALID_STATUSES.has(w.status) ? w.status : "new";
       grouped[status].push({
@@ -417,26 +656,25 @@ class AppStore {
     return grouped;
   }
 
-  getSummary() {
+  getSummary(lang = this.lang) {
+    const cfg = LANG_SETTINGS[lang] || LANG_SETTINGS.ru;
+    const prog = this.progressByLang[lang] || emptyProgress(lang);
     const day = todayStr();
-    const todayRec = (this.progress.daily && this.progress.daily[day]) || {
-      reading_sec: 0,
-      video_sec: 0,
-    };
+    const todayRec = (prog.daily && prog.daily[day]) || { reading_sec: 0, video_sec: 0 };
     const readingSecToday = Number(todayRec.reading_sec || 0);
     const videoSecToday = Number(todayRec.video_sec || 0);
 
     let totalSec = 0;
     let activeDays = 0;
-    Object.values(this.progress.daily || {}).forEach((rec) => {
+    Object.values(prog.daily || {}).forEach((rec) => {
       const s = Number(rec.reading_sec || 0) + Number(rec.video_sec || 0);
       totalSec += s;
       if (s > 0) activeDays += 1;
     });
 
-    const grouped = this.getWordsGrouped();
+    const grouped = this.getWordsGrouped(lang);
     const epRuns = {};
-    const sortedRuns = [...(this.progress.episode_runs || [])].sort((a, b) =>
+    const sortedRuns = [...(prog.episode_runs || [])].sort((a, b) =>
       String(a.created_at || "").localeCompare(String(b.created_at || ""))
     );
     for (const r of sortedRuns) {
@@ -452,7 +690,7 @@ class AppStore {
     }
 
     const videoWatches = {};
-    for (const v of this.progress.video_logs || []) {
+    for (const v of prog.video_logs || []) {
       const vid = String(v.video_id || "");
       if (!vid) continue;
       if (!videoWatches[vid]) {
@@ -464,11 +702,15 @@ class AppStore {
       }
     }
 
-    const recentNotes = [...(this.progress.notes || [])]
+    const recentNotes = [...(prog.notes || [])]
       .sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")))
       .slice(0, 15);
 
-    const goalMin = clampInt((this.progress.profile && this.progress.profile.goalMin) || DAILY_GOAL_MIN, 1, 600);
+    const goalMin = clampInt(
+      (prog.profile && prog.profile.goalMin) || cfg.defaultGoalMin,
+      1,
+      600
+    );
 
     return {
       today: {
@@ -497,13 +739,17 @@ class AppStore {
   }
 
   getAppState() {
-    const summary = this.getSummary();
+    const lang = this.lang;
+    const bucket = this.assetsByLang[lang];
+    const summary = this.getSummary(lang);
     const epRuns = summary.episode_runs || {};
     const vidWatches = summary.video_watches || {};
 
-    const episodesMeta = ((this.catalog && this.catalog.episodes) || []).map((ep) => {
-      const plain = this.episodePlainTextCache.get(ep.id) || "";
-      const cov = plain ? this.analyzeText(plain) : { known_pct: 0, familiar_pct: 0, total_tokens: ep.word_count || 0 };
+    const episodesMeta = ((bucket.catalog && bucket.catalog.episodes) || []).map((ep) => {
+      const plain = bucket.episodePlainTextCache.get(ep.id) || "";
+      const cov = plain
+        ? this.analyzeText(plain, lang)
+        : { known_pct: 0, familiar_pct: 0, total_tokens: ep.word_count || 0 };
       const runInfo = epRuns[ep.id] || { runs: 0, last_difficulty: "", last_pass_mode: "" };
       return {
         ...ep,
@@ -516,21 +762,22 @@ class AppStore {
       };
     });
 
-    const enrichedVideos = ((this.youtubeQueue && this.youtubeQueue.videos) || []).map((vid) => {
+    const enrichedVideos = ((bucket.youtubeQueue && bucket.youtubeQueue.videos) || []).map((vid) => {
       const wi = vidWatches[vid.id] || { watches: 0, last_at: "" };
       return { ...vid, watches: wi.watches, last_at: wi.last_at };
     });
 
     return {
+      lang,
       summary,
       episodes: episodesMeta,
       youtube: {
-        tip_tr: (this.youtubeQueue && this.youtubeQueue.tip_tr) || "",
-        playlists: (this.youtubeQueue && this.youtubeQueue.playlists) || [],
+        tip_tr: (bucket.youtubeQueue && bucket.youtubeQueue.tip_tr) || "",
+        playlists: (bucket.youtubeQueue && bucket.youtubeQueue.playlists) || [],
         videos: enrichedVideos,
       },
-      words_grouped: this.getWordsGrouped(),
-      word_audio: this.wordAudio,
+      words_grouped: this.getWordsGrouped(lang),
+      word_audio: bucket.wordAudio,
       auth: {
         enabled: Boolean(fbAuth && fbDb),
         user: this.currentUser
@@ -542,11 +789,13 @@ class AppStore {
     };
   }
 
-  _persistLocal() {
+  _persistLocal(lang = this.lang) {
+    const cfg = LANG_SETTINGS[lang] || LANG_SETTINGS.ru;
+    const prog = this.progressByLang[lang];
     if (this.currentUser) {
-      saveJsonStorage(CLOUD_CACHE_PREFIX + this.currentUser.uid, this.progress);
+      saveJsonStorage(cfg.cloudCachePrefix + this.currentUser.uid, prog);
     } else {
-      saveJsonStorage(GUEST_STORAGE_KEY, this.progress);
+      saveJsonStorage(cfg.guestKey, prog);
     }
   }
 
@@ -573,29 +822,37 @@ class AppStore {
     };
   }
 
-  async _syncProfileDoc() {
+  async _syncProfileDoc(lang = this.lang) {
     if (!this.currentUser || !fbDb) return;
+    const cfg = LANG_SETTINGS[lang] || LANG_SETTINGS.ru;
+    const prog = this.progressByLang[lang];
     const uid = this.currentUser.uid;
     const profileDoc = {
-      goalMin: clampInt((this.progress.profile && this.progress.profile.goalMin) || DAILY_GOAL_MIN, 1, 600),
+      goalMin: clampInt(
+        (prog.profile && prog.profile.goalMin) || cfg.defaultGoalMin,
+        1,
+        600
+      ),
       schemaVersion: 1,
       updatedAt: nowIso(),
     };
-    this.progress.profile = profileDoc;
-    await setDoc(doc(fbDb, "users", uid, "profile", "main"), profileDoc, { merge: true });
+    prog.profile = profileDoc;
+    await setDoc(doc(fbDb, "users", uid, cfg.collections.profile, "main"), profileDoc, { merge: true });
   }
 
-  async _loadCloudProgress(uid) {
+  async _loadCloudProgress(uid, lang = this.lang) {
+    const cfg = LANG_SETTINGS[lang] || LANG_SETTINGS.ru;
+    const c = cfg.collections;
     const [profileSnap, wordsSnap, dailySnap, runsSnap, vidsSnap, notesSnap] = await Promise.all([
-      getDoc(doc(fbDb, "users", uid, "profile", "main")),
-      getDocs(collection(fbDb, "users", uid, "words")),
-      getDocs(collection(fbDb, "users", uid, "daily")),
-      getDocs(collection(fbDb, "users", uid, "episode_runs")),
-      getDocs(collection(fbDb, "users", uid, "video_logs")),
-      getDocs(collection(fbDb, "users", uid, "notes")),
+      getDoc(doc(fbDb, "users", uid, c.profile, "main")),
+      getDocs(collection(fbDb, "users", uid, c.words)),
+      getDocs(collection(fbDb, "users", uid, c.daily)),
+      getDocs(collection(fbDb, "users", uid, c.runs)),
+      getDocs(collection(fbDb, "users", uid, c.videos)),
+      getDocs(collection(fbDb, "users", uid, c.notes)),
     ]);
 
-    const prog = emptyProgress();
+    const prog = emptyProgress(lang);
     if (profileSnap.exists()) {
       prog.profile = { ...prog.profile, ...profileSnap.data() };
     }
@@ -619,25 +876,30 @@ class AppStore {
     return prog;
   }
 
-  async _uploadFullProgress(uid, prog) {
+  async _uploadFullProgress(uid, prog, lang = this.lang) {
+    const cfg = LANG_SETTINGS[lang] || LANG_SETTINGS.ru;
+    const c = cfg.collections;
     const batchOps = [];
     const profileDoc = {
-      goalMin: clampInt((prog.profile && prog.profile.goalMin) || DAILY_GOAL_MIN, 1, 600),
+      goalMin: clampInt(
+        (prog.profile && prog.profile.goalMin) || cfg.defaultGoalMin,
+        1,
+        600
+      ),
       schemaVersion: 1,
       updatedAt: nowIso(),
     };
-    batchOps.push([doc(fbDb, "users", uid, "profile", "main"), profileDoc]);
+    batchOps.push([doc(fbDb, "users", uid, c.profile, "main"), profileDoc]);
 
     Object.entries(prog.words || {}).forEach(([k, w]) => {
       const clean = this._sanitizedWordDoc({ ...w, lemma: k });
-      batchOps.push([doc(fbDb, "users", uid, "words", clean.lemma), clean]);
+      batchOps.push([doc(fbDb, "users", uid, c.words, clean.lemma), clean]);
     });
     Object.entries(prog.daily || {}).forEach(([dayKey, rec]) => {
       const clean = this._sanitizedDailyDoc(dayKey, rec);
-      batchOps.push([doc(fbDb, "users", uid, "daily", clean.day), clean]);
+      batchOps.push([doc(fbDb, "users", uid, c.daily, clean.day), clean]);
     });
 
-    // Firestore batch limit is 500 writes
     for (let i = 0; i < batchOps.length; i += 400) {
       const batch = writeBatch(fbDb);
       for (const [ref, data] of batchOps.slice(i, i + 400)) {
@@ -647,9 +909,9 @@ class AppStore {
     }
 
     for (const r of prog.episode_runs || []) {
-      await addDoc(collection(fbDb, "users", uid, "episode_runs"), {
-        episode_id: clipStr(r.episode_id, 40) || "ep001",
-        pass_mode: clipStr(r.pass_mode, 30) || "bilingual",
+      await addDoc(collection(fbDb, "users", uid, c.runs), {
+        episode_id: clipStr(r.episode_id, 40) || (lang === "en" ? "en001" : "ep001"),
+        pass_mode: clipStr(r.pass_mode, 30) || cfg.defaultMode,
         duration_sec: clampInt(r.duration_sec, 0, 14400),
         difficulty: clipStr(r.difficulty, 30),
         note: clipStr(r.note, 2000),
@@ -657,7 +919,7 @@ class AppStore {
       });
     }
     for (const v of prog.video_logs || []) {
-      await addDoc(collection(fbDb, "users", uid, "video_logs"), {
+      await addDoc(collection(fbDb, "users", uid, c.videos), {
         video_id: clipStr(v.video_id, 40) || "video",
         title: clipStr(v.title, 300) || "Video",
         duration_min: clampInt(v.duration_min, 1, 300),
@@ -667,12 +929,30 @@ class AppStore {
     for (const n of prog.notes || []) {
       const cleanNote = clipStr(n.note, 2000);
       if (!cleanNote) continue;
-      await addDoc(collection(fbDb, "users", uid, "notes"), {
+      await addDoc(collection(fbDb, "users", uid, c.notes), {
         episode_id: clipStr(n.episode_id, 40),
         note: cleanNote,
         created_at: clipStr(n.created_at || nowIso(), 64),
       });
     }
+  }
+
+  async _syncLangOnLogin(uid, lang) {
+    const cfg = LANG_SETTINGS[lang];
+    const cloudProg = await this._loadCloudProgress(uid, lang);
+    const guestProg = loadJsonStorage(cfg.guestKey, lang);
+    let migrated = false;
+    if (!hasAnyProgress(cloudProg) && hasAnyProgress(guestProg)) {
+      await this._uploadFullProgress(uid, guestProg, lang);
+      this.progressByLang[lang] = guestProg;
+      localStorage.removeItem(cfg.guestKey);
+      migrated = true;
+    } else {
+      this.progressByLang[lang] = cloudProg;
+    }
+    await this._syncProfileDoc(lang);
+    this._persistLocal(lang);
+    return migrated;
   }
 
   onAuthChange(cb) {
@@ -689,24 +969,19 @@ class AppStore {
       if (user && fbDb) {
         this.currentUser = user;
         this.cloudStatus = "syncing";
-        const cached = loadJsonStorage(CLOUD_CACHE_PREFIX + user.uid);
-        if (cached) this.progress = cached;
+        for (const lang of ["ru", "en"]) {
+          const cached = loadJsonStorage(LANG_SETTINGS[lang].cloudCachePrefix + user.uid, lang);
+          if (cached) this.progressByLang[lang] = cached;
+        }
         this.authListeners.forEach((fn) => fn({ user, migrated: false, syncing: true }));
 
         try {
-          const cloudProg = await this._loadCloudProgress(user.uid);
-          const guestProg = loadJsonStorage(GUEST_STORAGE_KEY);
-          if (!hasAnyProgress(cloudProg) && hasAnyProgress(guestProg)) {
-            await this._uploadFullProgress(user.uid, guestProg);
-            this.progress = guestProg;
-            localStorage.removeItem(GUEST_STORAGE_KEY);
-            migrated = true;
-          } else {
-            this.progress = cloudProg;
-          }
-          await this._syncProfileDoc();
+          const [ruMig, enMig] = await Promise.all([
+            this._syncLangOnLogin(user.uid, "ru"),
+            this._syncLangOnLogin(user.uid, "en"),
+          ]);
+          migrated = ruMig || enMig;
           this.cloudStatus = "synced";
-          this._persistLocal();
         } catch (err) {
           this.cloudStatus = "error";
           this.lastSyncError = (err && err.message) || "Bulut senkron hatası";
@@ -714,7 +989,8 @@ class AppStore {
       } else {
         this.currentUser = null;
         this.cloudStatus = "guest";
-        this.progress = loadJsonStorage(GUEST_STORAGE_KEY) || emptyProgress();
+        this.progressByLang.ru = loadJsonStorage(LANG_SETTINGS.ru.guestKey, "ru") || emptyProgress("ru");
+        this.progressByLang.en = loadJsonStorage(LANG_SETTINGS.en.guestKey, "en") || emptyProgress("en");
       }
       this.authListeners.forEach((fn) => fn({ user: this.currentUser, migrated, syncing: false }));
     });
@@ -748,17 +1024,20 @@ class AppStore {
     await signOut(fbAuth);
   }
 
-  async recordWordClick(lemmaRaw, sampleTrRaw) {
-    const lemma = safeDocId(normalizeWord(lemmaRaw));
+  async addWordToDictionary(lemmaRaw, sampleTrRaw) {
+    const lang = this.lang;
+    const cfg = LANG_SETTINGS[lang];
+    const prog = this.progressByLang[lang];
+    const lemma = safeDocId(normalizeWord(lemmaRaw, lang));
     if (!lemma) return null;
     const sampleTr = clipStr(sampleTrRaw, 300);
     const now = nowIso();
-    const prev = this.progress.words[lemma];
+    const prev = prog.words[lemma];
     const next = prev
       ? {
           lemma,
           status: "learning",
-          encounters: clampInt(prev.encounters, 0, 100000),
+          encounters: Math.max(1, clampInt(prev.encounters, 0, 100000)),
           clicks: clampInt((prev.clicks || 0) + 1, 0, 100000),
           sample_tr: sampleTr || clipStr(prev.sample_tr, 300),
           last_seen: now,
@@ -772,13 +1051,13 @@ class AppStore {
           last_seen: now,
         };
 
-    this.progress.words[lemma] = next;
-    this._persistLocal();
+    prog.words[lemma] = next;
+    this._persistLocal(lang);
 
     if (this.currentUser && fbDb) {
       try {
         await setDoc(
-          doc(fbDb, "users", this.currentUser.uid, "words", lemma),
+          doc(fbDb, "users", this.currentUser.uid, cfg.collections.words, lemma),
           this._sanitizedWordDoc(next),
           { merge: true }
         );
@@ -789,11 +1068,18 @@ class AppStore {
     return next;
   }
 
+  async recordWordClick(lemmaRaw, sampleTrRaw) {
+    return this.addWordToDictionary(lemmaRaw, sampleTrRaw);
+  }
+
   async setWordStatus(lemmaRaw, statusRaw, sampleTrRaw = "") {
-    const lemma = safeDocId(normalizeWord(lemmaRaw));
+    const lang = this.lang;
+    const cfg = LANG_SETTINGS[lang];
+    const prog = this.progressByLang[lang];
+    const lemma = safeDocId(normalizeWord(lemmaRaw, lang));
     const status = String(statusRaw || "").toLowerCase();
     if (!lemma || !VALID_STATUSES.has(status)) throw new Error("Geçersiz kelime durumu");
-    const prev = this.progress.words[lemma] || {
+    const prev = prog.words[lemma] || {
       lemma,
       encounters: 0,
       clicks: 0,
@@ -807,12 +1093,12 @@ class AppStore {
       sample_tr: clipStr(prev.sample_tr, 300) || clipStr(sampleTrRaw, 300),
       last_seen: nowIso(),
     };
-    this.progress.words[lemma] = next;
-    this._persistLocal();
+    prog.words[lemma] = next;
+    this._persistLocal(lang);
 
     if (this.currentUser && fbDb) {
       await setDoc(
-        doc(fbDb, "users", this.currentUser.uid, "words", lemma),
+        doc(fbDb, "users", this.currentUser.uid, cfg.collections.words, lemma),
         this._sanitizedWordDoc(next),
         { merge: true }
       );
@@ -820,31 +1106,38 @@ class AppStore {
     return next;
   }
 
-  async logReadingSeconds(seconds) {
+  async logReadingSeconds(seconds, lang = this.lang) {
+    const targetLang = lang === "en" ? "en" : "ru";
+    const cfg = LANG_SETTINGS[targetLang];
+    const prog = this.progressByLang[targetLang];
     const addSec = clampInt(seconds, 1, 600);
     const day = todayStr();
-    const prev = this.progress.daily[day] || { day, reading_sec: 0, video_sec: 0 };
+    const prev = prog.daily[day] || { day, reading_sec: 0, video_sec: 0 };
     const next = this._sanitizedDailyDoc(day, {
       day,
       reading_sec: Number(prev.reading_sec || 0) + addSec,
       video_sec: Number(prev.video_sec || 0),
       updatedAt: nowIso(),
     });
-    this.progress.daily[day] = next;
-    this._persistLocal();
+    prog.daily[day] = next;
+    this._persistLocal(targetLang);
 
     if (this.currentUser && fbDb) {
       try {
-        await setDoc(doc(fbDb, "users", this.currentUser.uid, "daily", day), next, { merge: true });
+        await setDoc(doc(fbDb, "users", this.currentUser.uid, cfg.collections.daily, day), next, { merge: true });
       } catch (_err) {
         // Retry happens on next flush
       }
     }
-    return this.getSummary();
+    return this.getSummary(targetLang);
   }
 
-  async completeEpisode({ episodeId, passMode, durationSec, difficulty, note, clickedLemmas }) {
-    const cached = this.episodeCache.get(episodeId);
+  async completeEpisode({ episodeId, passMode, durationSec, difficulty, note, addedLemmas, clickedLemmas }) {
+    const lang = this.lang;
+    const cfg = LANG_SETTINGS[lang];
+    const prog = this.progressByLang[lang];
+    const bucket = this.assetsByLang[lang];
+    const cached = bucket.episodeCache.get(episodeId);
     if (!cached) throw new Error("Bölüm bulunamadı");
 
     const now = nowIso();
@@ -852,8 +1145,9 @@ class AppStore {
     const safeDur = clampInt(durationSec, 0, 14400);
     const cleanNote = clipStr(note, 2000);
     const cleanDiff = clipStr(difficulty, 30);
-    const cleanMode = clipStr(passMode || "bilingual", 30);
-    const clickedSet = new Set((clickedLemmas || []).map((w) => safeDocId(normalizeWord(w))));
+    const cleanMode = clipStr(passMode || cfg.defaultMode, 30);
+    const listToAdd = Array.isArray(addedLemmas) ? addedLemmas : Array.isArray(clickedLemmas) ? clickedLemmas : [];
+    const addedSet = new Set(listToAdd.map((w) => safeDocId(normalizeWord(w, lang))));
 
     const runRec = {
       episode_id: clipStr(episodeId, 40),
@@ -863,18 +1157,18 @@ class AppStore {
       note: cleanNote,
       created_at: now,
     };
-    this.progress.episode_runs.push(runRec);
+    prog.episode_runs.push(runRec);
 
     let dailyDoc = null;
     if (safeDur > 0) {
-      const prevDaily = this.progress.daily[day] || { day, reading_sec: 0, video_sec: 0 };
+      const prevDaily = prog.daily[day] || { day, reading_sec: 0, video_sec: 0 };
       dailyDoc = this._sanitizedDailyDoc(day, {
         day,
         reading_sec: Number(prevDaily.reading_sec || 0) + safeDur,
         video_sec: Number(prevDaily.video_sec || 0),
         updatedAt: now,
       });
-      this.progress.daily[day] = dailyDoc;
+      prog.daily[day] = dailyDoc;
     }
 
     let noteDoc = null;
@@ -884,17 +1178,19 @@ class AppStore {
         note: cleanNote,
         created_at: now,
       };
-      this.progress.notes.push(noteDoc);
+      prog.notes.push(noteDoc);
     }
 
-    // Collect unique lemmas from episode sentences
+    // Collect unique lemmas from episode sentences.
+    // Explicit dictionary rule: words the user did NOT add are marked known (not flooded into learning).
     const seenUnique = new Map();
     for (const sent of cached.episode.sentences || []) {
       const gloss = sent.gloss || {};
-      for (const tok of tokenizeRussian(sent.ru || "")) {
+      const sentText = sent.text || sent.ru || "";
+      for (const tok of tokenizeText(sentText, lang)) {
         const info = gloss[tok];
         const lemma = safeDocId(
-          normalizeWord((info && info.lemma) || this.getLemma(tok))
+          normalizeWord((info && info.lemma) || this.getLemma(tok, lang), lang)
         );
         const sampleTr = clipStr((info && info.tr) || "", 300);
         if (!lemma) continue;
@@ -906,28 +1202,41 @@ class AppStore {
 
     const updatedWords = [];
     for (const [lemma, sampleTr] of seenUnique.entries()) {
-      const prev = this.progress.words[lemma];
+      const prev = prog.words[lemma];
       let next;
       if (!prev) {
-        next = {
-          lemma,
-          status: "learning",
-          encounters: 1,
-          clicks: clickedSet.has(lemma) ? 1 : 0,
-          sample_tr: sampleTr,
-          last_seen: now,
-        };
+        if (addedSet.has(lemma)) {
+          next = {
+            lemma,
+            status: "learning",
+            encounters: 1,
+            clicks: 1,
+            sample_tr: sampleTr,
+            last_seen: now,
+          };
+        } else {
+          next = {
+            lemma,
+            status: "known",
+            encounters: 1,
+            clicks: 0,
+            sample_tr: sampleTr,
+            last_seen: now,
+          };
+        }
       } else {
         const encounters = clampInt((prev.encounters || 0) + 1, 0, 100000);
         const clicks = clampInt(prev.clicks || 0, 0, 100000);
-        const prevStatus = VALID_STATUSES.has(prev.status) ? prev.status : "learning";
-        let newStatus = "learning";
-        if (clickedSet.has(lemma)) {
+        const prevStatus = VALID_STATUSES.has(prev.status) ? prev.status : "known";
+        let newStatus = prevStatus;
+        if (addedSet.has(lemma)) {
           newStatus = "learning";
         } else if (prevStatus === "known") {
           newStatus = "known";
-        } else if (encounters >= 3 && (clicks === 0 || encounters >= clicks + 3)) {
+        } else if (encounters >= (clicks || 1) + 3) {
           newStatus = "known";
+        } else {
+          newStatus = "learning";
         }
         next = {
           lemma,
@@ -938,25 +1247,26 @@ class AppStore {
           last_seen: now,
         };
       }
-      this.progress.words[lemma] = next;
+      prog.words[lemma] = next;
       updatedWords.push(this._sanitizedWordDoc(next));
     }
 
-    this._persistLocal();
+    this._persistLocal(lang);
 
     if (this.currentUser && fbDb) {
       const uid = this.currentUser.uid;
-      const writes = [addDoc(collection(fbDb, "users", uid, "episode_runs"), runRec)];
+      const c = cfg.collections;
+      const writes = [addDoc(collection(fbDb, "users", uid, c.runs), runRec)];
       if (dailyDoc) {
-        writes.push(setDoc(doc(fbDb, "users", uid, "daily", day), dailyDoc, { merge: true }));
+        writes.push(setDoc(doc(fbDb, "users", uid, c.daily, day), dailyDoc, { merge: true }));
       }
       if (noteDoc) {
-        writes.push(addDoc(collection(fbDb, "users", uid, "notes"), noteDoc));
+        writes.push(addDoc(collection(fbDb, "users", uid, c.notes), noteDoc));
       }
       for (let i = 0; i < updatedWords.length; i += 400) {
         const batch = writeBatch(fbDb);
         for (const w of updatedWords.slice(i, i + 400)) {
-          batch.set(doc(fbDb, "users", uid, "words", w.lemma), w, { merge: true });
+          batch.set(doc(fbDb, "users", uid, c.words, w.lemma), w, { merge: true });
         }
         writes.push(batch.commit());
       }
@@ -967,6 +1277,9 @@ class AppStore {
   }
 
   async logVideoWatch(videoId, title, durationMin) {
+    const lang = this.lang;
+    const cfg = LANG_SETTINGS[lang];
+    const prog = this.progressByLang[lang];
     const now = nowIso();
     const day = todayStr();
     const safeMin = clampInt(durationMin, 1, 300);
@@ -976,23 +1289,23 @@ class AppStore {
       duration_min: safeMin,
       created_at: now,
     };
-    this.progress.video_logs.push(logRec);
+    prog.video_logs.push(logRec);
 
-    const prevDaily = this.progress.daily[day] || { day, reading_sec: 0, video_sec: 0 };
+    const prevDaily = prog.daily[day] || { day, reading_sec: 0, video_sec: 0 };
     const dailyDoc = this._sanitizedDailyDoc(day, {
       day,
       reading_sec: Number(prevDaily.reading_sec || 0),
       video_sec: Number(prevDaily.video_sec || 0) + safeMin * 60,
       updatedAt: now,
     });
-    this.progress.daily[day] = dailyDoc;
-    this._persistLocal();
+    prog.daily[day] = dailyDoc;
+    this._persistLocal(lang);
 
     if (this.currentUser && fbDb) {
       const uid = this.currentUser.uid;
       await Promise.all([
-        addDoc(collection(fbDb, "users", uid, "video_logs"), logRec),
-        setDoc(doc(fbDb, "users", uid, "daily", day), dailyDoc, { merge: true }),
+        addDoc(collection(fbDb, "users", uid, cfg.collections.videos), logRec),
+        setDoc(doc(fbDb, "users", uid, cfg.collections.daily, day), dailyDoc, { merge: true }),
       ]);
     }
     return this.getAppState();
@@ -1003,27 +1316,35 @@ class AppStore {
       throw new Error("Geçersiz JSON dosyası.");
     }
 
+    const targetLang =
+      payload.language === "en"
+        ? "en"
+        : payload.language === "ru"
+        ? "ru"
+        : hasCyrillicWordKeys(payload)
+        ? "ru"
+        : this.lang;
+    const cfg = LANG_SETTINGS[targetLang];
+    const prog = this.progressByLang[targetLang];
     const now = nowIso();
     const isFullBackup =
       payload.format === "rusca-edinim-backup-v1" ||
       (payload.words && typeof payload.words === "object") ||
       (payload.daily && typeof payload.daily === "object");
 
-    // 1. Merge profile
     const nextProfile = {
       goalMin: clampInt(
         (payload.profile && payload.profile.goalMin) ||
-          (this.progress.profile && this.progress.profile.goalMin) ||
-          DAILY_GOAL_MIN,
+          (prog.profile && prog.profile.goalMin) ||
+          cfg.defaultGoalMin,
         1,
         600
       ),
       schemaVersion: 1,
       updatedAt: now,
     };
-    this.progress.profile = nextProfile;
+    prog.profile = nextProfile;
 
-    // 2. Merge words (idempotent max counters, 'known' sticky)
     const incomingWords = [];
     if (payload.words && typeof payload.words === "object" && !Array.isArray(payload.words)) {
       Object.entries(payload.words).forEach(([k, w]) => {
@@ -1039,14 +1360,14 @@ class AppStore {
 
     const changedWords = [];
     for (const rawW of incomingWords) {
-      const lemma = safeDocId(normalizeWord(rawW.lemma));
+      const lemma = safeDocId(normalizeWord(rawW.lemma, targetLang));
       if (!lemma) continue;
       const inStatus = VALID_STATUSES.has(rawW.status) ? rawW.status : "learning";
       const inEnc = clampInt(rawW.encounters, 0, 100000);
       const inClicks = clampInt(rawW.clicks, 0, 100000);
       const inTr = clipStr(rawW.sample_tr, 300);
       const inSeen = clipStr(rawW.last_seen || now, 64);
-      const prev = this.progress.words[lemma];
+      const prev = prog.words[lemma];
       let merged;
       if (!prev) {
         merged = {
@@ -1075,18 +1396,17 @@ class AppStore {
           last_seen: inSeen >= prevSeen ? inSeen : prevSeen,
         };
       }
-      this.progress.words[lemma] = merged;
+      prog.words[lemma] = merged;
       changedWords.push(this._sanitizedWordDoc(merged));
     }
 
-    // 3. Merge daily activity (idempotent max per day)
     const changedDays = [];
     if (payload.daily && typeof payload.daily === "object" && !Array.isArray(payload.daily)) {
       Object.entries(payload.daily).forEach(([dayKey, rec]) => {
         if (!rec || typeof rec !== "object") return;
         const cleanDay = clipStr(rec.day || dayKey, 10);
         if (!DAY_RE.test(cleanDay)) return;
-        const prev = this.progress.daily[cleanDay];
+        const prev = prog.daily[cleanDay];
         const merged = this._sanitizedDailyDoc(cleanDay, {
           day: cleanDay,
           reading_sec: Math.max(
@@ -1099,14 +1419,13 @@ class AppStore {
           ),
           updatedAt: now,
         });
-        this.progress.daily[cleanDay] = merged;
+        prog.daily[cleanDay] = merged;
         changedDays.push(merged);
       });
     }
 
-    // 4. Merge episode_runs (deduplicated)
     const existingRunKeys = new Set(
-      (this.progress.episode_runs || []).map(
+      (prog.episode_runs || []).map(
         (r) => `${clipStr(r.episode_id, 40)}|${clipStr(r.created_at, 64)}`
       )
     );
@@ -1126,19 +1445,18 @@ class AppStore {
       existingRunKeys.add(key);
       const cleanRun = {
         episode_id: epId,
-        pass_mode: clipStr(r.pass_mode || "bilingual", 30),
+        pass_mode: clipStr(r.pass_mode || cfg.defaultMode, 30),
         duration_sec: clampInt(r.duration_sec, 0, 14400),
         difficulty: clipStr(r.difficulty, 30),
         note: clipStr(r.note, 2000),
         created_at: createdAt,
       };
-      this.progress.episode_runs.push(cleanRun);
+      prog.episode_runs.push(cleanRun);
       newRuns.push(cleanRun);
     }
 
-    // 5. Merge video_logs (deduplicated)
     const existingVidKeys = new Set(
-      (this.progress.video_logs || []).map(
+      (prog.video_logs || []).map(
         (v) => `${clipStr(v.video_id, 40)}|${clipStr(v.created_at, 64)}`
       )
     );
@@ -1158,13 +1476,12 @@ class AppStore {
         duration_min: clampInt(v.duration_min, 1, 300),
         created_at: createdAt,
       };
-      this.progress.video_logs.push(cleanVid);
+      prog.video_logs.push(cleanVid);
       newVids.push(cleanVid);
     }
 
-    // 6. Merge notes (deduplicated)
     const existingNoteKeys = new Set(
-      (this.progress.notes || []).map(
+      (prog.notes || []).map(
         (n) => `${clipStr(n.episode_id, 40)}|${clipStr(n.created_at, 64)}|${clipStr(n.note, 2000)}`
       )
     );
@@ -1188,7 +1505,7 @@ class AppStore {
         note: noteText,
         created_at: createdAt,
       };
-      this.progress.notes.push(cleanNote);
+      prog.notes.push(cleanNote);
       newNotes.push(cleanNote);
     }
 
@@ -1196,17 +1513,18 @@ class AppStore {
       throw new Error("Bu JSON dosyasında içe aktarılacak veri bulunamadı.");
     }
 
-    this._persistLocal();
+    this._persistLocal(targetLang);
 
     let uploadedToCloud = false;
     if (this.currentUser && fbDb) {
       const uid = this.currentUser.uid;
-      const batchOps = [[doc(fbDb, "users", uid, "profile", "main"), nextProfile]];
+      const c = cfg.collections;
+      const batchOps = [[doc(fbDb, "users", uid, c.profile, "main"), nextProfile]];
       for (const w of changedWords) {
-        batchOps.push([doc(fbDb, "users", uid, "words", w.lemma), w]);
+        batchOps.push([doc(fbDb, "users", uid, c.words, w.lemma), w]);
       }
       for (const d of changedDays) {
-        batchOps.push([doc(fbDb, "users", uid, "daily", d.day), d]);
+        batchOps.push([doc(fbDb, "users", uid, c.daily, d.day), d]);
       }
       for (let i = 0; i < batchOps.length; i += 400) {
         const batch = writeBatch(fbDb);
@@ -1216,19 +1534,20 @@ class AppStore {
         await batch.commit();
       }
       const addWrites = [
-        ...newRuns.map((r) => addDoc(collection(fbDb, "users", uid, "episode_runs"), r)),
-        ...newVids.map((v) => addDoc(collection(fbDb, "users", uid, "video_logs"), v)),
-        ...newNotes.map((n) => addDoc(collection(fbDb, "users", uid, "notes"), n)),
+        ...newRuns.map((r) => addDoc(collection(fbDb, "users", uid, c.runs), r)),
+        ...newVids.map((v) => addDoc(collection(fbDb, "users", uid, c.videos), v)),
+        ...newNotes.map((n) => addDoc(collection(fbDb, "users", uid, c.notes), n)),
       ];
       if (addWrites.length) {
         await Promise.all(addWrites);
       }
       this.cloudStatus = "synced";
-      this._persistLocal();
+      this._persistLocal(targetLang);
       uploadedToCloud = true;
     }
 
     return {
+      language: targetLang,
       uploadedToCloud,
       counts: {
         words: changedWords.length,
@@ -1240,22 +1559,25 @@ class AppStore {
     };
   }
 
-  exportProgressReport() {
-    const summary = this.getSummary();
-    const grouped = this.getWordsGrouped();
-    const runs = [...(this.progress.episode_runs || [])]
+  exportProgressReport(lang = this.lang) {
+    const targetLang = lang === "en" ? "en" : "ru";
+    const prog = this.progressByLang[targetLang];
+    const summary = this.getSummary(targetLang);
+    const grouped = this.getWordsGrouped(targetLang);
+    const runs = [...(prog.episode_runs || [])]
       .sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")))
       .slice(0, 30);
     return {
       format: "rusca-edinim-backup-v1",
+      language: targetLang,
       generated_at: nowIso(),
       storage_mode: this.currentUser ? "firebase-firestore" : "local-guest",
-      profile: this.progress.profile,
-      words: this.progress.words,
-      daily: this.progress.daily,
-      episode_runs: this.progress.episode_runs,
-      video_logs: this.progress.video_logs,
-      notes: this.progress.notes,
+      profile: prog.profile,
+      words: prog.words,
+      daily: prog.daily,
+      episode_runs: prog.episode_runs,
+      video_logs: prog.video_logs,
+      notes: prog.notes,
       summary,
       learning_words_top: grouped.learning.slice(0, 80),
       known_words_count: grouped.known.length,

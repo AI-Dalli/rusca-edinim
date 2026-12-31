@@ -1,0 +1,594 @@
+{
+  "id": "en001",
+  "lang": "en",
+  "number": 1,
+  "series": "The Hidden Note",
+  "series_tr": "Gizli Not",
+  "title": "The Man in the Grey Coat",
+  "title_ru": "The Man in the Grey Coat",
+  "title_tr": "Gri Paltolu Adam",
+  "level": "Seviye A1–A2",
+  "social_focus": "Sabah selamlaşma, kitapçıda kibar ricalar, basit yönlendirme ve tanışma",
+  "sentences": [
+    {
+      "id": 1,
+      "text": "It is a rainy Tuesday morning in October.",
+      "ru": "It is a rainy Tuesday morning in October.",
+      "ru_stressed": "It is a rainy Tuesday morning in October.",
+      "tr": "Ekim ayında yağmurlu bir salı sabahı.",
+      "gloss": {
+        "it": {"lemma": "it", "tr": "o (hava/zaman öznesi)"},
+        "is": {"lemma": "be", "tr": "-dir / -dır"},
+        "a": {"lemma": "a", "tr": "bir"},
+        "rainy": {"lemma": "rainy", "tr": "yağmurlu"},
+        "tuesday": {"lemma": "tuesday", "tr": "salı"},
+        "morning": {"lemma": "morning", "tr": "sabah"},
+        "in": {"lemma": "in", "tr": "-de / içinde"},
+        "october": {"lemma": "october", "tr": "ekim"}
+      }
+    },
+    {
+      "id": 2,
+      "text": "My name is Daniel, and I work in a small old bookshop.",
+      "ru": "My name is Daniel, and I work in a small old bookshop.",
+      "ru_stressed": "My name is Daniel, and I work in a small old bookshop.",
+      "tr": "Benim adım Daniel ve küçük, eski bir kitapçıda çalışıyorum.",
+      "gloss": {
+        "my": {"lemma": "i", "tr": "benim"},
+        "name": {"lemma": "name", "tr": "ad"},
+        "is": {"lemma": "be", "tr": "-dir"},
+        "daniel": {"lemma": "daniel", "tr": "Daniel"},
+        "and": {"lemma": "and", "tr": "ve"},
+        "i": {"lemma": "i", "tr": "ben"},
+        "work": {"lemma": "work", "tr": "çalışmak"},
+        "in": {"lemma": "in", "tr": "-de"},
+        "a": {"lemma": "a", "tr": "bir"},
+        "small": {"lemma": "small", "tr": "küçük"},
+        "old": {"lemma": "old", "tr": "eski"},
+        "bookshop": {"lemma": "bookshop", "tr": "kitapçı"}
+      }
+    },
+    {
+      "id": 3,
+      "text": "Next to my shop is a warm cafe. My friend Maya works there.",
+      "ru": "Next to my shop is a warm cafe. My friend Maya works there.",
+      "ru_stressed": "Next to my shop is a warm cafe. My friend Maya works there.",
+      "tr": "Dükkanımın yanında sıcak bir kafe var. Arkadaşım Maya orada çalışıyor.",
+      "gloss": {
+        "next": {"lemma": "next", "tr": "yanında (next to)"},
+        "to": {"lemma": "to", "tr": "-e"},
+        "my": {"lemma": "i", "tr": "benim"},
+        "shop": {"lemma": "shop", "tr": "dükkan"},
+        "is": {"lemma": "be", "tr": "var / -dir"},
+        "a": {"lemma": "a", "tr": "bir"},
+        "warm": {"lemma": "warm", "tr": "sıcak / samimi"},
+        "cafe": {"lemma": "cafe", "tr": "kafe"},
+        "friend": {"lemma": "friend", "tr": "arkadaş"},
+        "maya": {"lemma": "maya", "tr": "Maya"},
+        "works": {"lemma": "work", "tr": "çalışıyor"},
+        "there": {"lemma": "there", "tr": "orada"}
+      }
+    },
+    {
+      "id": 4,
+      "text": "\"Good morning, Daniel! How are you today?\" Maya asks at the door.",
+      "ru": "\"Good morning, Daniel! How are you today?\" Maya asks at the door.",
+      "ru_stressed": "\"Good morning, Daniel! How are you today?\" Maya asks at the door.",
+      "tr": "\"Günaydın Daniel! Bugün nasılsın?\" diye kapıda soruyor Maya.",
+      "gloss": {
+        "good": {"lemma": "good", "tr": "iyi"},
+        "morning": {"lemma": "morning", "tr": "sabah (good morning = günaydın)"},
+        "daniel": {"lemma": "daniel", "tr": "Daniel"},
+        "how": {"lemma": "how", "tr": "nasıl"},
+        "are": {"lemma": "be", "tr": "-sın"},
+        "you": {"lemma": "you", "tr": "sen"},
+        "today": {"lemma": "today", "tr": "bugün"},
+        "maya": {"lemma": "maya", "tr": "Maya"},
+        "asks": {"lemma": "ask", "tr": "soruyor"},
+        "at": {"lemma": "at", "tr": "-de"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "door": {"lemma": "door", "tr": "kapı"}
+      }
+    },
+    {
+      "id": 5,
+      "text": "\"I'm great, thanks! Just busy cleaning the counter,\" I say.",
+      "ru": "\"I'm great, thanks! Just busy cleaning the counter,\" I say.",
+      "ru_stressed": "\"I'm great, thanks! Just busy cleaning the counter,\" I say.",
+      "tr": "\"Harikayım, sağ ol! Sadece tezgâhı silmekle meşgulüm,\" diyorum.",
+      "gloss": {
+        "i'm": {"lemma": "i", "tr": "ben ...-im"},
+        "great": {"lemma": "great", "tr": "harika"},
+        "thanks": {"lemma": "thanks", "tr": "teşekkürler"},
+        "just": {"lemma": "just", "tr": "sadece"},
+        "busy": {"lemma": "busy", "tr": "meşgul"},
+        "cleaning": {"lemma": "clean", "tr": "temizlemek"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "counter": {"lemma": "counter", "tr": "tezgâh / kasa"},
+        "i": {"lemma": "i", "tr": "ben"},
+        "say": {"lemma": "say", "tr": "söylüyorum"}
+      }
+    },
+    {
+      "id": 6,
+      "text": "She gives me a hot cup of coffee and puts it on the counter.",
+      "ru": "She gives me a hot cup of coffee and puts it on the counter.",
+      "ru_stressed": "She gives me a hot cup of coffee and puts it on the counter.",
+      "tr": "Bana sıcak bir fincan kahve veriyor ve tezgâhın üstüne koyuyor.",
+      "gloss": {
+        "she": {"lemma": "she", "tr": "o (kadın)"},
+        "gives": {"lemma": "give", "tr": "veriyor"},
+        "me": {"lemma": "i", "tr": "bana"},
+        "a": {"lemma": "a", "tr": "bir"},
+        "hot": {"lemma": "hot", "tr": "sıcak"},
+        "cup": {"lemma": "cup", "tr": "fincan"},
+        "of": {"lemma": "of", "tr": "-in / -dan"},
+        "coffee": {"lemma": "coffee", "tr": "kahve"},
+        "and": {"lemma": "and", "tr": "ve"},
+        "puts": {"lemma": "put", "tr": "koyuyor"},
+        "it": {"lemma": "it", "tr": "onu"},
+        "on": {"lemma": "on", "tr": "üstüne"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "counter": {"lemma": "counter", "tr": "tezgâh"}
+      }
+    },
+    {
+      "id": 7,
+      "text": "\"See you at lunch!\" Maya says and walks back to her cafe.",
+      "ru": "\"See you at lunch!\" Maya says and walks back to her cafe.",
+      "ru_stressed": "\"See you at lunch!\" Maya says and walks back to her cafe.",
+      "tr": "\"Öğle yemeğinde görüşürüz!\" diyor Maya ve kafesine geri yürüyor.",
+      "gloss": {
+        "see": {"lemma": "see", "tr": "görmek (see you = görüşürüz)"},
+        "you": {"lemma": "you", "tr": "seni"},
+        "at": {"lemma": "at", "tr": "-de"},
+        "lunch": {"lemma": "lunch", "tr": "öğle yemeği"},
+        "maya": {"lemma": "maya", "tr": "Maya"},
+        "says": {"lemma": "say", "tr": "söylüyor"},
+        "and": {"lemma": "and", "tr": "ve"},
+        "walks": {"lemma": "walk", "tr": "yürüyor"},
+        "back": {"lemma": "back", "tr": "geri"},
+        "to": {"lemma": "to", "tr": "-e"},
+        "her": {"lemma": "she", "tr": "onun"},
+        "cafe": {"lemma": "cafe", "tr": "kafe"}
+      }
+    },
+    {
+      "id": 8,
+      "text": "Ten minutes later, the little bell above the door rings.",
+      "ru": "Ten minutes later, the little bell above the door rings.",
+      "ru_stressed": "Ten minutes later, the little bell above the door rings.",
+      "tr": "On dakika sonra kapının üstündeki küçük zil çalıyor.",
+      "gloss": {
+        "ten": {"lemma": "ten", "tr": "on"},
+        "minutes": {"lemma": "minute", "tr": "dakika"},
+        "later": {"lemma": "later", "tr": "sonra"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "little": {"lemma": "little", "tr": "küçük"},
+        "bell": {"lemma": "bell", "tr": "zil"},
+        "above": {"lemma": "above", "tr": "üstünde"},
+        "door": {"lemma": "door", "tr": "kapı"},
+        "rings": {"lemma": "ring", "tr": "çalıyor"}
+      }
+    },
+    {
+      "id": 9,
+      "text": "An older man walks in. He is wearing a long grey coat.",
+      "ru": "An older man walks in. He is wearing a long grey coat.",
+      "ru_stressed": "An older man walks in. He is wearing a long grey coat.",
+      "tr": "Yaşlıca bir adam içeri giriyor. Uzun gri bir palto giyiyor.",
+      "gloss": {
+        "an": {"lemma": "a", "tr": "bir"},
+        "older": {"lemma": "old", "tr": "daha yaşlı"},
+        "man": {"lemma": "man", "tr": "adam"},
+        "walks": {"lemma": "walk", "tr": "yürüyor (walks in = içeri giriyor)"},
+        "in": {"lemma": "in", "tr": "içeri"},
+        "he": {"lemma": "he", "tr": "o (erkek)"},
+        "is": {"lemma": "be", "tr": "-yor"},
+        "wearing": {"lemma": "wear", "tr": "giyiyor"},
+        "a": {"lemma": "a", "tr": "bir"},
+        "long": {"lemma": "long", "tr": "uzun"},
+        "grey": {"lemma": "grey", "tr": "gri"},
+        "coat": {"lemma": "coat", "tr": "palto / ceket"}
+      }
+    },
+    {
+      "id": 10,
+      "text": "His grey coat is wet from the rain outside.",
+      "ru": "His grey coat is wet from the rain outside.",
+      "ru_stressed": "His grey coat is wet from the rain outside.",
+      "tr": "Gri paltosu dışarıdaki yağmurdan ıslanmış.",
+      "gloss": {
+        "his": {"lemma": "he", "tr": "onun"},
+        "grey": {"lemma": "grey", "tr": "gri"},
+        "coat": {"lemma": "coat", "tr": "palto"},
+        "is": {"lemma": "be", "tr": "-dir"},
+        "wet": {"lemma": "wet", "tr": "ıslak"},
+        "from": {"lemma": "from", "tr": "-den"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "rain": {"lemma": "rain", "tr": "yağmur"},
+        "outside": {"lemma": "outside", "tr": "dışarı / dışarıdaki"}
+      }
+    },
+    {
+      "id": 11,
+      "text": "He looks around the quiet shop and walks straight to my counter.",
+      "ru": "He looks around the quiet shop and walks straight to my counter.",
+      "ru_stressed": "He looks around the quiet shop and walks straight to my counter.",
+      "tr": "Sessiz dükkanda etrafına bakıyor ve doğruca tezgâhıma yürüyor.",
+      "gloss": {
+        "he": {"lemma": "he", "tr": "o (erkek)"},
+        "looks": {"lemma": "look", "tr": "bakıyor"},
+        "around": {"lemma": "around", "tr": "etrafına"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "quiet": {"lemma": "quiet", "tr": "sessiz"},
+        "shop": {"lemma": "shop", "tr": "dükkan"},
+        "and": {"lemma": "and", "tr": "ve"},
+        "walks": {"lemma": "walk", "tr": "yürüyor"},
+        "straight": {"lemma": "straight", "tr": "doğruca / düz"},
+        "to": {"lemma": "to", "tr": "-e"},
+        "my": {"lemma": "i", "tr": "benim"},
+        "counter": {"lemma": "counter", "tr": "tezgâh"}
+      }
+    },
+    {
+      "id": 12,
+      "text": "He puts his hand inside his coat pocket.",
+      "ru": "He puts his hand inside his coat pocket.",
+      "ru_stressed": "He puts his hand inside his coat pocket.",
+      "tr": "Elini paltosunun cebinin içine sokuyor.",
+      "gloss": {
+        "he": {"lemma": "he", "tr": "o"},
+        "puts": {"lemma": "put", "tr": "koyuyor / sokuyor"},
+        "his": {"lemma": "he", "tr": "onun"},
+        "hand": {"lemma": "hand", "tr": "el"},
+        "inside": {"lemma": "inside", "tr": "içine"},
+        "coat": {"lemma": "coat", "tr": "palto"},
+        "pocket": {"lemma": "pocket", "tr": "cep"}
+      }
+    },
+    {
+      "id": 13,
+      "text": "Slowly, he pulls a small pocket book out of his pocket.",
+      "ru": "Slowly, he pulls a small pocket book out of his pocket.",
+      "ru_stressed": "Slowly, he pulls a small pocket book out of his pocket.",
+      "tr": "Yavaşça cebinden küçük bir cep kitabı çıkarıyor.",
+      "gloss": {
+        "slowly": {"lemma": "slowly", "tr": "yavaşça"},
+        "he": {"lemma": "he", "tr": "o"},
+        "pulls": {"lemma": "pull", "tr": "çekiyor / çıkarıyor"},
+        "a": {"lemma": "a", "tr": "bir"},
+        "small": {"lemma": "small", "tr": "küçük"},
+        "pocket": {"lemma": "pocket", "tr": "cep"},
+        "book": {"lemma": "book", "tr": "kitap"},
+        "out": {"lemma": "out", "tr": "dışarı (out of = -den dışarı)"},
+        "of": {"lemma": "of", "tr": "-den"},
+        "his": {"lemma": "he", "tr": "onun"}
+      }
+    },
+    {
+      "id": 14,
+      "text": "The book has a dark blue cover, and the cover feels very old.",
+      "ru": "The book has a dark blue cover, and the cover feels very old.",
+      "ru_stressed": "The book has a dark blue cover, and the cover feels very old.",
+      "tr": "Kitabın koyu mavi bir kapağı var ve kapak çok eski hissettiriyor.",
+      "gloss": {
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "book": {"lemma": "book", "tr": "kitap"},
+        "has": {"lemma": "have", "tr": "sahip / var"},
+        "a": {"lemma": "a", "tr": "bir"},
+        "dark": {"lemma": "dark", "tr": "koyu"},
+        "blue": {"lemma": "blue", "tr": "mavi"},
+        "cover": {"lemma": "cover", "tr": "kapak"},
+        "and": {"lemma": "and", "tr": "ve"},
+        "feels": {"lemma": "feel", "tr": "hissettiriyor"},
+        "very": {"lemma": "very", "tr": "çok"},
+        "old": {"lemma": "old", "tr": "eski"}
+      }
+    },
+    {
+      "id": 15,
+      "text": "He places the pocket book carefully on the counter.",
+      "ru": "He places the pocket book carefully on the counter.",
+      "ru_stressed": "He places the pocket book carefully on the counter.",
+      "tr": "Cep kitabını dikkatlice tezgâhın üzerine bırakıyor.",
+      "gloss": {
+        "he": {"lemma": "he", "tr": "o"},
+        "places": {"lemma": "place", "tr": "yerleştiriyor / bırakıyor"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "pocket": {"lemma": "pocket", "tr": "cep"},
+        "book": {"lemma": "book", "tr": "kitap"},
+        "carefully": {"lemma": "carefully", "tr": "dikkatlice"},
+        "on": {"lemma": "on", "tr": "üzerine"},
+        "counter": {"lemma": "counter", "tr": "tezgâh"}
+      }
+    },
+    {
+      "id": 16,
+      "text": "\"Excuse me,\" he says softly. \"Can you keep this book safe for me?\"",
+      "ru": "\"Excuse me,\" he says softly. \"Can you keep this book safe for me?\"",
+      "ru_stressed": "\"Excuse me,\" he says softly. \"Can you keep this book safe for me?\"",
+      "tr": "\"Affedersiniz,\" diyor yumuşak bir sesle. \"Bu kitabı benim için güvende tutabilir misiniz?\"",
+      "gloss": {
+        "excuse": {"lemma": "excuse", "tr": "affetmek (excuse me = affedersiniz)"},
+        "me": {"lemma": "i", "tr": "beni / benim"},
+        "he": {"lemma": "he", "tr": "o"},
+        "says": {"lemma": "say", "tr": "diyor"},
+        "softly": {"lemma": "softly", "tr": "yumuşakça / alçak sesle"},
+        "can": {"lemma": "can", "tr": "-ebilir misiniz"},
+        "you": {"lemma": "you", "tr": "siz / sen"},
+        "keep": {"lemma": "keep", "tr": "tutmak / saklamak"},
+        "this": {"lemma": "this", "tr": "bu"},
+        "book": {"lemma": "book", "tr": "kitap"},
+        "safe": {"lemma": "safe", "tr": "güvenli / güvende"},
+        "for": {"lemma": "for", "tr": "için"}
+      }
+    },
+    {
+      "id": 17,
+      "text": "\"Please keep it safe here until Friday,\" he adds.",
+      "ru": "\"Please keep it safe here until Friday,\" he adds.",
+      "ru_stressed": "\"Please keep it safe here until Friday,\" he adds.",
+      "tr": "\"Lütfen cumaya kadar burada güvende tutun,\" diye ekliyor.",
+      "gloss": {
+        "please": {"lemma": "please", "tr": "lütfen"},
+        "keep": {"lemma": "keep", "tr": "tutmak / saklamak"},
+        "it": {"lemma": "it", "tr": "onu"},
+        "safe": {"lemma": "safe", "tr": "güvende"},
+        "here": {"lemma": "here", "tr": "burada"},
+        "until": {"lemma": "until", "tr": "-e kadar"},
+        "friday": {"lemma": "friday", "tr": "cuma"},
+        "he": {"lemma": "he", "tr": "o"},
+        "adds": {"lemma": "add", "tr": "ekliyor"}
+      }
+    },
+    {
+      "id": 18,
+      "text": "\"Of course, no problem. I will keep it safe behind the counter,\" I answer.",
+      "ru": "\"Of course, no problem. I will keep it safe behind the counter,\" I answer.",
+      "ru_stressed": "\"Of course, no problem. I will keep it safe behind the counter,\" I answer.",
+      "tr": "\"Elbette, sorun değil. Onu tezgâhın arkasında güvende tutarım,\" diye cevap veriyorum.",
+      "gloss": {
+        "of": {"lemma": "of", "tr": "of course = elbette"},
+        "course": {"lemma": "course", "tr": "elbette (of course)"},
+        "no": {"lemma": "no", "tr": "hayır / yok"},
+        "problem": {"lemma": "problem", "tr": "sorun"},
+        "i": {"lemma": "i", "tr": "ben"},
+        "will": {"lemma": "will", "tr": "-ecek / -arım"},
+        "keep": {"lemma": "keep", "tr": "tutacağım / saklayacağım"},
+        "it": {"lemma": "it", "tr": "onu"},
+        "safe": {"lemma": "safe", "tr": "güvende"},
+        "behind": {"lemma": "behind", "tr": "arkasında"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "counter": {"lemma": "counter", "tr": "tezgâh"},
+        "answer": {"lemma": "answer", "tr": "cevap veriyorum"}
+      }
+    },
+    {
+      "id": 19,
+      "text": "\"May I ask your name?\" I ask politely.",
+      "ru": "\"May I ask your name?\" I ask politely.",
+      "ru_stressed": "\"May I ask your name?\" I ask politely.",
+      "tr": "\"Adınızı sorabilir miyim?\" diye nazikçe soruyorum.",
+      "gloss": {
+        "may": {"lemma": "may", "tr": "-ebilir miyim"},
+        "i": {"lemma": "i", "tr": "ben"},
+        "ask": {"lemma": "ask", "tr": "sormak"},
+        "your": {"lemma": "you", "tr": "sizin"},
+        "name": {"lemma": "name", "tr": "ad"},
+        "politely": {"lemma": "politely", "tr": "nazikçe"}
+      }
+    },
+    {
+      "id": 20,
+      "text": "He smiles a little, but he does not answer.",
+      "ru": "He smiles a little, but he does not answer.",
+      "ru_stressed": "He smiles a little, but he does not answer.",
+      "tr": "Hafifçe gülümsüyor ama cevap vermiyor.",
+      "gloss": {
+        "he": {"lemma": "he", "tr": "o"},
+        "smiles": {"lemma": "smile", "tr": "gülümsüyor"},
+        "a": {"lemma": "a", "tr": "bir (a little = biraz)"},
+        "little": {"lemma": "little", "tr": "biraz / azıcık"},
+        "but": {"lemma": "but", "tr": "ama"},
+        "does": {"lemma": "do", "tr": "yardımcı fiil"},
+        "not": {"lemma": "not", "tr": "değil / olumsuzluk"},
+        "answer": {"lemma": "answer", "tr": "cevap vermek"}
+      }
+    },
+    {
+      "id": 21,
+      "text": "He turns around in his grey coat and walks out into the rain.",
+      "ru": "He turns around in his grey coat and walks out into the rain.",
+      "ru_stressed": "He turns around in his grey coat and walks out into the rain.",
+      "tr": "Gri paltosunun içinde arkasına dönüyor ve yağmurun içine doğru çıkıp gidiyor.",
+      "gloss": {
+        "he": {"lemma": "he", "tr": "o"},
+        "turns": {"lemma": "turn", "tr": "dönüyor"},
+        "around": {"lemma": "around", "tr": "geriye / etrafına"},
+        "in": {"lemma": "in", "tr": "içinde"},
+        "his": {"lemma": "he", "tr": "onun"},
+        "grey": {"lemma": "grey", "tr": "gri"},
+        "coat": {"lemma": "coat", "tr": "palto"},
+        "and": {"lemma": "and", "tr": "ve"},
+        "walks": {"lemma": "walk", "tr": "yürüyor"},
+        "out": {"lemma": "out", "tr": "dışarı"},
+        "into": {"lemma": "into", "tr": "içine"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "rain": {"lemma": "rain", "tr": "yağmur"}
+      }
+    },
+    {
+      "id": 22,
+      "text": "I wait a moment, then I look down at the book.",
+      "ru": "I wait a moment, then I look down at the book.",
+      "ru_stressed": "I wait a moment, then I look down at the book.",
+      "tr": "Bir an bekliyorum, sonra aşağı kitaba bakıyorum.",
+      "gloss": {
+        "i": {"lemma": "i", "tr": "ben"},
+        "wait": {"lemma": "wait", "tr": "beklemek"},
+        "a": {"lemma": "a", "tr": "bir"},
+        "moment": {"lemma": "moment", "tr": "an"},
+        "then": {"lemma": "then", "tr": "sonra"},
+        "look": {"lemma": "look", "tr": "bakmak"},
+        "down": {"lemma": "down", "tr": "aşağı"},
+        "at": {"lemma": "at", "tr": "-e"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "book": {"lemma": "book", "tr": "kitap"}
+      }
+    },
+    {
+      "id": 23,
+      "text": "The blue cover is slightly open, so I lift the back cover.",
+      "ru": "The blue cover is slightly open, so I lift the back cover.",
+      "ru_stressed": "The blue cover is slightly open, so I lift the back cover.",
+      "tr": "Mavi kapak hafifçe açık, ben de arka kapağı kaldırıyorum.",
+      "gloss": {
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "blue": {"lemma": "blue", "tr": "mavi"},
+        "cover": {"lemma": "cover", "tr": "kapak"},
+        "is": {"lemma": "be", "tr": "-dir"},
+        "slightly": {"lemma": "slightly", "tr": "hafifçe"},
+        "open": {"lemma": "open", "tr": "açık"},
+        "so": {"lemma": "so", "tr": "bu yüzden"},
+        "i": {"lemma": "i", "tr": "ben"},
+        "lift": {"lemma": "lift", "tr": "kaldırıyorum"},
+        "back": {"lemma": "back", "tr": "arka"}
+      }
+    },
+    {
+      "id": 24,
+      "text": "Inside the cover, there is a small folded yellow note.",
+      "ru": "Inside the cover, there is a small folded yellow note.",
+      "ru_stressed": "Inside the cover, there is a small folded yellow note.",
+      "tr": "Kapağın içinde küçük, katlanmış sarı bir not var.",
+      "gloss": {
+        "inside": {"lemma": "inside", "tr": "içinde"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "cover": {"lemma": "cover", "tr": "kapak"},
+        "there": {"lemma": "there", "tr": "there is = var"},
+        "is": {"lemma": "be", "tr": "var"},
+        "a": {"lemma": "a", "tr": "bir"},
+        "small": {"lemma": "small", "tr": "küçük"},
+        "folded": {"lemma": "folded", "tr": "katlanmış"},
+        "yellow": {"lemma": "yellow", "tr": "sarı"},
+        "note": {"lemma": "note", "tr": "not"}
+      }
+    },
+    {
+      "id": 25,
+      "text": "I carefully open the folded note on the counter.",
+      "ru": "I carefully open the folded note on the counter.",
+      "ru_stressed": "I carefully open the folded note on the counter.",
+      "tr": "Katlanmış notu tezgâhın üzerinde dikkatlice açıyorum.",
+      "gloss": {
+        "i": {"lemma": "i", "tr": "ben"},
+        "carefully": {"lemma": "carefully", "tr": "dikkatlice"},
+        "open": {"lemma": "open", "tr": "açıyorum"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "folded": {"lemma": "folded", "tr": "katlanmış"},
+        "note": {"lemma": "note", "tr": "not"},
+        "on": {"lemma": "on", "tr": "üzerinde"},
+        "counter": {"lemma": "counter", "tr": "tezgâh"}
+      }
+    },
+    {
+      "id": 26,
+      "text": "The note has today's date in neat black ink.",
+      "ru": "The note has today's date in neat black ink.",
+      "ru_stressed": "The note has today's date in neat black ink.",
+      "tr": "Notta düzgün siyah mürekkeple bugünün tarihi yazıyor.",
+      "gloss": {
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "note": {"lemma": "note", "tr": "not"},
+        "has": {"lemma": "have", "tr": "sahip / var"},
+        "today's": {"lemma": "today", "tr": "bugünün"},
+        "date": {"lemma": "date", "tr": "tarih"},
+        "in": {"lemma": "in", "tr": "ile / içinde"},
+        "neat": {"lemma": "neat", "tr": "düzgün / özenli"},
+        "black": {"lemma": "black", "tr": "siyah"},
+        "ink": {"lemma": "ink", "tr": "mürekkep"}
+      }
+    },
+    {
+      "id": 27,
+      "text": "Below the date is the address of Maya's cafe next door!",
+      "ru": "Below the date is the address of Maya's cafe next door!",
+      "ru_stressed": "Below the date is the address of Maya's cafe next door!",
+      "tr": "Tarihin altında ise yan dükkandaki Maya'nın kafesinin adresi var!",
+      "gloss": {
+        "below": {"lemma": "below", "tr": "altında"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "date": {"lemma": "date", "tr": "tarih"},
+        "is": {"lemma": "be", "tr": "var"},
+        "address": {"lemma": "address", "tr": "adres"},
+        "of": {"lemma": "of", "tr": "-in"},
+        "maya's": {"lemma": "maya", "tr": "Maya'nın"},
+        "cafe": {"lemma": "cafe", "tr": "kafe"},
+        "next": {"lemma": "next", "tr": "yan (next door = yan dükkan)"},
+        "door": {"lemma": "door", "tr": "kapı / dükkan"}
+      }
+    },
+    {
+      "id": 28,
+      "text": "Why did the man leave a folded note about Maya's cafe?",
+      "ru": "Why did the man leave a folded note about Maya's cafe?",
+      "ru_stressed": "Why did the man leave a folded note about Maya's cafe?",
+      "tr": "Adam neden Maya'nın kafesiyle ilgili katlanmış bir not bıraktı?",
+      "gloss": {
+        "why": {"lemma": "why", "tr": "neden"},
+        "did": {"lemma": "do", "tr": "geçmiş zaman yardımcı fiili"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "man": {"lemma": "man", "tr": "adam"},
+        "leave": {"lemma": "leave", "tr": "bırakmak"},
+        "a": {"lemma": "a", "tr": "bir"},
+        "folded": {"lemma": "folded", "tr": "katlanmış"},
+        "note": {"lemma": "note", "tr": "not"},
+        "about": {"lemma": "about", "tr": "hakkında"},
+        "maya's": {"lemma": "maya", "tr": "Maya'nın"},
+        "cafe": {"lemma": "cafe", "tr": "kafe"}
+      }
+    },
+    {
+      "id": 29,
+      "text": "I keep the note safe in my pocket and wait for lunch.",
+      "ru": "I keep the note safe in my pocket and wait for lunch.",
+      "ru_stressed": "I keep the note safe in my pocket and wait for lunch.",
+      "tr": "Notu cebimde güvende saklıyorum ve öğle yemeğini bekliyorum.",
+      "gloss": {
+        "i": {"lemma": "i", "tr": "ben"},
+        "keep": {"lemma": "keep", "tr": "saklıyorum / tutuyorum"},
+        "the": {"lemma": "the", "tr": "belirli artikel"},
+        "note": {"lemma": "note", "tr": "not"},
+        "safe": {"lemma": "safe", "tr": "güvende"},
+        "in": {"lemma": "in", "tr": "içinde"},
+        "my": {"lemma": "i", "tr": "benim"},
+        "pocket": {"lemma": "pocket", "tr": "cep"},
+        "and": {"lemma": "and", "tr": "ve"},
+        "wait": {"lemma": "wait", "tr": "bekliyorum"},
+        "for": {"lemma": "for", "tr": "için"},
+        "lunch": {"lemma": "lunch", "tr": "öğle yemeği"}
+      }
+    },
+    {
+      "id": 30,
+      "text": "Something strange is starting today, right here in my quiet shop.",
+      "ru": "Something strange is starting today, right here in my quiet shop.",
+      "ru_stressed": "Something strange is starting today, right here in my quiet shop.",
+      "tr": "Bugün tam burada, sessiz dükkanımda tuhaf bir şey başlıyor.",
+      "gloss": {
+        "something": {"lemma": "something", "tr": "bir şey"},
+        "strange": {"lemma": "strange", "tr": "tuhaf"},
+        "is": {"lemma": "be", "tr": "-yor"},
+        "starting": {"lemma": "start", "tr": "başlıyor"},
+        "today": {"lemma": "today", "tr": "bugün"},
+        "right": {"lemma": "right", "tr": "tam (right here = tam burada)"},
+        "here": {"lemma": "here", "tr": "burada"},
+        "in": {"lemma": "in", "tr": "-de"},
+        "my": {"lemma": "i", "tr": "benim"},
+        "quiet": {"lemma": "quiet", "tr": "sessiz"},
+        "shop": {"lemma": "shop", "tr": "dükkan"}
+      }
+    }
+  ]
+}

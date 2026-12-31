@@ -1,0 +1,2139 @@
+{
+  "mode": "sprite",
+  "engine": "edge-tts",
+  "voice_name": "Clara",
+  "sprite_file": "sprite.mp3",
+  "word_count": 426,
+  "cues": {
+    "a": {
+      "start": 0.1,
+      "end": 1.394,
+      "file": "sprite.mp3"
+    },
+    "about": {
+      "start": 1.434,
+      "end": 2.881,
+      "file": "sprite.mp3"
+    },
+    "above": {
+      "start": 2.921,
+      "end": 4.355,
+      "file": "sprite.mp3"
+    },
+    "across": {
+      "start": 4.395,
+      "end": 5.986,
+      "file": "sprite.mp3"
+    },
+    "add": {
+      "start": 6.026,
+      "end": 7.328,
+      "file": "sprite.mp3"
+    },
+    "address": {
+      "start": 7.368,
+      "end": 8.986,
+      "file": "sprite.mp3"
+    },
+    "adds": {
+      "start": 9.026,
+      "end": 10.46,
+      "file": "sprite.mp3"
+    },
+    "again": {
+      "start": 10.5,
+      "end": 11.947,
+      "file": "sprite.mp3"
+    },
+    "ago": {
+      "start": 11.987,
+      "end": 13.381,
+      "file": "sprite.mp3"
+    },
+    "ahead": {
+      "start": 13.421,
+      "end": 14.842,
+      "file": "sprite.mp3"
+    },
+    "all": {
+      "start": 14.882,
+      "end": 16.197,
+      "file": "sprite.mp3"
+    },
+    "along": {
+      "start": 16.237,
+      "end": 17.749,
+      "file": "sprite.mp3"
+    },
+    "an": {
+      "start": 17.789,
+      "end": 18.999,
+      "file": "sprite.mp3"
+    },
+    "and": {
+      "start": 19.039,
+      "end": 20.355,
+      "file": "sprite.mp3"
+    },
+    "answer": {
+      "start": 20.395,
+      "end": 21.868,
+      "file": "sprite.mp3"
+    },
+    "answers": {
+      "start": 21.908,
+      "end": 23.499,
+      "file": "sprite.mp3"
+    },
+    "any": {
+      "start": 23.539,
+      "end": 24.881,
+      "file": "sprite.mp3"
+    },
+    "are": {
+      "start": 24.921,
+      "end": 26.236,
+      "file": "sprite.mp3"
+    },
+    "aren't": {
+      "start": 26.276,
+      "end": 27.631,
+      "file": "sprite.mp3"
+    },
+    "around": {
+      "start": 27.671,
+      "end": 29.118,
+      "file": "sprite.mp3"
+    },
+    "as": {
+      "start": 29.158,
+      "end": 30.473,
+      "file": "sprite.mp3"
+    },
+    "ask": {
+      "start": 30.513,
+      "end": 31.855,
+      "file": "sprite.mp3"
+    },
+    "asks": {
+      "start": 31.895,
+      "end": 33.342,
+      "file": "sprite.mp3"
+    },
+    "at": {
+      "start": 33.382,
+      "end": 34.736,
+      "file": "sprite.mp3"
+    },
+    "back": {
+      "start": 34.776,
+      "end": 36.184,
+      "file": "sprite.mp3"
+    },
+    "be": {
+      "start": 36.224,
+      "end": 37.513,
+      "file": "sprite.mp3"
+    },
+    "because": {
+      "start": 37.553,
+      "end": 39.131,
+      "file": "sprite.mp3"
+    },
+    "been": {
+      "start": 39.171,
+      "end": 40.473,
+      "file": "sprite.mp3"
+    },
+    "before": {
+      "start": 40.513,
+      "end": 42.065,
+      "file": "sprite.mp3"
+    },
+    "behind": {
+      "start": 42.105,
+      "end": 43.618,
+      "file": "sprite.mp3"
+    },
+    "bell": {
+      "start": 43.658,
+      "end": 44.999,
+      "file": "sprite.mp3"
+    },
+    "below": {
+      "start": 45.039,
+      "end": 46.539,
+      "file": "sprite.mp3"
+    },
+    "black": {
+      "start": 46.579,
+      "end": 48.026,
+      "file": "sprite.mp3"
+    },
+    "blink": {
+      "start": 48.066,
+      "end": 49.526,
+      "file": "sprite.mp3"
+    },
+    "blinks": {
+      "start": 49.566,
+      "end": 51.118,
+      "file": "sprite.mp3"
+    },
+    "blue": {
+      "start": 51.158,
+      "end": 52.539,
+      "file": "sprite.mp3"
+    },
+    "book": {
+      "start": 52.579,
+      "end": 53.96,
+      "file": "sprite.mp3"
+    },
+    "bookshop": {
+      "start": 54.0,
+      "end": 55.552,
+      "file": "sprite.mp3"
+    },
+    "both": {
+      "start": 55.592,
+      "end": 56.947,
+      "file": "sprite.mp3"
+    },
+    "bottom": {
+      "start": 56.987,
+      "end": 58.407,
+      "file": "sprite.mp3"
+    },
+    "brass": {
+      "start": 58.447,
+      "end": 59.921,
+      "file": "sprite.mp3"
+    },
+    "break": {
+      "start": 59.961,
+      "end": 61.394,
+      "file": "sprite.mp3"
+    },
+    "brick": {
+      "start": 61.434,
+      "end": 62.855,
+      "file": "sprite.mp3"
+    },
+    "brown": {
+      "start": 62.895,
+      "end": 64.302,
+      "file": "sprite.mp3"
+    },
+    "busy": {
+      "start": 64.342,
+      "end": 65.776,
+      "file": "sprite.mp3"
+    },
+    "but": {
+      "start": 65.816,
+      "end": 67.171,
+      "file": "sprite.mp3"
+    },
+    "button": {
+      "start": 67.211,
+      "end": 68.539,
+      "file": "sprite.mp3"
+    },
+    "by": {
+      "start": 68.579,
+      "end": 69.881,
+      "file": "sprite.mp3"
+    },
+    "cafe": {
+      "start": 69.921,
+      "end": 71.368,
+      "file": "sprite.mp3"
+    },
+    "call": {
+      "start": 71.408,
+      "end": 72.789,
+      "file": "sprite.mp3"
+    },
+    "calm": {
+      "start": 0.1,
+      "end": 1.394,
+      "file": "sprite_02.mp3"
+    },
+    "can": {
+      "start": 1.434,
+      "end": 2.776,
+      "file": "sprite_02.mp3"
+    },
+    "care": {
+      "start": 2.816,
+      "end": 4.184,
+      "file": "sprite_02.mp3"
+    },
+    "careful": {
+      "start": 4.224,
+      "end": 5.763,
+      "file": "sprite_02.mp3"
+    },
+    "carefully": {
+      "start": 5.803,
+      "end": 7.394,
+      "file": "sprite_02.mp3"
+    },
+    "chance": {
+      "start": 7.434,
+      "end": 8.921,
+      "file": "sprite_02.mp3"
+    },
+    "check": {
+      "start": 8.961,
+      "end": 10.355,
+      "file": "sprite_02.mp3"
+    },
+    "city": {
+      "start": 10.395,
+      "end": 11.855,
+      "file": "sprite_02.mp3"
+    },
+    "clean": {
+      "start": 11.895,
+      "end": 13.315,
+      "file": "sprite_02.mp3"
+    },
+    "cleaning": {
+      "start": 13.355,
+      "end": 14.842,
+      "file": "sprite_02.mp3"
+    },
+    "click": {
+      "start": 14.882,
+      "end": 16.328,
+      "file": "sprite_02.mp3"
+    },
+    "clock": {
+      "start": 16.368,
+      "end": 17.842,
+      "file": "sprite_02.mp3"
+    },
+    "close": {
+      "start": 17.882,
+      "end": 19.302,
+      "file": "sprite_02.mp3"
+    },
+    "closes": {
+      "start": 19.342,
+      "end": 20.973,
+      "file": "sprite_02.mp3"
+    },
+    "clue": {
+      "start": 21.013,
+      "end": 22.421,
+      "file": "sprite_02.mp3"
+    },
+    "coat": {
+      "start": 22.461,
+      "end": 23.815,
+      "file": "sprite_02.mp3"
+    },
+    "coffee": {
+      "start": 23.855,
+      "end": 25.328,
+      "file": "sprite_02.mp3"
+    },
+    "come": {
+      "start": 25.368,
+      "end": 26.697,
+      "file": "sprite_02.mp3"
+    },
+    "coming": {
+      "start": 26.737,
+      "end": 28.171,
+      "file": "sprite_02.mp3"
+    },
+    "completely": {
+      "start": 28.211,
+      "end": 29.907,
+      "file": "sprite_02.mp3"
+    },
+    "continue": {
+      "start": 29.947,
+      "end": 31.592,
+      "file": "sprite_02.mp3"
+    },
+    "continues": {
+      "start": 31.632,
+      "end": 33.368,
+      "file": "sprite_02.mp3"
+    },
+    "corner": {
+      "start": 33.408,
+      "end": 34.855,
+      "file": "sprite_02.mp3"
+    },
+    "could": {
+      "start": 34.895,
+      "end": 36.21,
+      "file": "sprite_02.mp3"
+    },
+    "counter": {
+      "start": 36.25,
+      "end": 37.749,
+      "file": "sprite_02.mp3"
+    },
+    "course": {
+      "start": 37.789,
+      "end": 39.263,
+      "file": "sprite_02.mp3"
+    },
+    "cover": {
+      "start": 39.303,
+      "end": 40.684,
+      "file": "sprite_02.mp3"
+    },
+    "crazy": {
+      "start": 40.724,
+      "end": 42.263,
+      "file": "sprite_02.mp3"
+    },
+    "cup": {
+      "start": 42.303,
+      "end": 43.618,
+      "file": "sprite_02.mp3"
+    },
+    "daniel": {
+      "start": 43.658,
+      "end": 45.197,
+      "file": "sprite_02.mp3"
+    },
+    "dark": {
+      "start": 45.237,
+      "end": 46.644,
+      "file": "sprite_02.mp3"
+    },
+    "date": {
+      "start": 46.684,
+      "end": 48.092,
+      "file": "sprite_02.mp3"
+    },
+    "desk": {
+      "start": 48.132,
+      "end": 49.578,
+      "file": "sprite_02.mp3"
+    },
+    "dial": {
+      "start": 49.618,
+      "end": 51.065,
+      "file": "sprite_02.mp3"
+    },
+    "did": {
+      "start": 51.105,
+      "end": 52.407,
+      "file": "sprite_02.mp3"
+    },
+    "didn't": {
+      "start": 52.447,
+      "end": 53.868,
+      "file": "sprite_02.mp3"
+    },
+    "do": {
+      "start": 53.908,
+      "end": 55.289,
+      "file": "sprite_02.mp3"
+    },
+    "does": {
+      "start": 55.329,
+      "end": 56.763,
+      "file": "sprite_02.mp3"
+    },
+    "don't": {
+      "start": 56.803,
+      "end": 58.157,
+      "file": "sprite_02.mp3"
+    },
+    "door": {
+      "start": 58.197,
+      "end": 59.565,
+      "file": "sprite_02.mp3"
+    },
+    "down": {
+      "start": 59.605,
+      "end": 61.013,
+      "file": "sprite_02.mp3"
+    },
+    "downstairs": {
+      "start": 61.053,
+      "end": 62.868,
+      "file": "sprite_02.mp3"
+    },
+    "drawer": {
+      "start": 62.908,
+      "end": 64.315,
+      "file": "sprite_02.mp3"
+    },
+    "drawing": {
+      "start": 64.355,
+      "end": 65.815,
+      "file": "sprite_02.mp3"
+    },
+    "drawings": {
+      "start": 65.855,
+      "end": 67.499,
+      "file": "sprite_02.mp3"
+    },
+    "during": {
+      "start": 67.539,
+      "end": 68.921,
+      "file": "sprite_02.mp3"
+    },
+    "each": {
+      "start": 68.961,
+      "end": 70.315,
+      "file": "sprite_02.mp3"
+    },
+    "empty": {
+      "start": 70.355,
+      "end": 71.828,
+      "file": "sprite_02.mp3"
+    },
+    "even": {
+      "start": 71.868,
+      "end": 73.263,
+      "file": "sprite_02.mp3"
+    },
+    "evening": {
+      "start": 73.303,
+      "end": 74.789,
+      "file": "sprite_02.mp3"
+    },
+    "every": {
+      "start": 0.1,
+      "end": 1.46,
+      "file": "sprite_03.mp3"
+    },
+    "except": {
+      "start": 1.5,
+      "end": 3.052,
+      "file": "sprite_03.mp3"
+    },
+    "excuse": {
+      "start": 3.092,
+      "end": 4.776,
+      "file": "sprite_03.mp3"
+    },
+    "explain": {
+      "start": 4.816,
+      "end": 6.447,
+      "file": "sprite_03.mp3"
+    },
+    "explains": {
+      "start": 6.487,
+      "end": 8.276,
+      "file": "sprite_03.mp3"
+    },
+    "eye": {
+      "start": 8.316,
+      "end": 9.71,
+      "file": "sprite_03.mp3"
+    },
+    "eyes": {
+      "start": 9.75,
+      "end": 11.249,
+      "file": "sprite_03.mp3"
+    },
+    "feel": {
+      "start": 11.289,
+      "end": 12.736,
+      "file": "sprite_03.mp3"
+    },
+    "feels": {
+      "start": 12.776,
+      "end": 14.302,
+      "file": "sprite_03.mp3"
+    },
+    "fifteen": {
+      "start": 14.342,
+      "end": 15.934,
+      "file": "sprite_03.mp3"
+    },
+    "find": {
+      "start": 15.974,
+      "end": 17.421,
+      "file": "sprite_03.mp3"
+    },
+    "first": {
+      "start": 17.461,
+      "end": 18.921,
+      "file": "sprite_03.mp3"
+    },
+    "five": {
+      "start": 18.961,
+      "end": 20.447,
+      "file": "sprite_03.mp3"
+    },
+    "folded": {
+      "start": 20.487,
+      "end": 21.973,
+      "file": "sprite_03.mp3"
+    },
+    "follow": {
+      "start": 22.013,
+      "end": 23.552,
+      "file": "sprite_03.mp3"
+    },
+    "following": {
+      "start": 23.592,
+      "end": 25.171,
+      "file": "sprite_03.mp3"
+    },
+    "for": {
+      "start": 25.211,
+      "end": 26.684,
+      "file": "sprite_03.mp3"
+    },
+    "four": {
+      "start": 26.724,
+      "end": 28.197,
+      "file": "sprite_03.mp3"
+    },
+    "fourteen": {
+      "start": 28.237,
+      "end": 29.868,
+      "file": "sprite_03.mp3"
+    },
+    "freeze": {
+      "start": 29.908,
+      "end": 31.447,
+      "file": "sprite_03.mp3"
+    },
+    "freezes": {
+      "start": 31.487,
+      "end": 33.157,
+      "file": "sprite_03.mp3"
+    },
+    "friday": {
+      "start": 33.197,
+      "end": 34.723,
+      "file": "sprite_03.mp3"
+    },
+    "friend": {
+      "start": 34.763,
+      "end": 36.21,
+      "file": "sprite_03.mp3"
+    },
+    "from": {
+      "start": 36.25,
+      "end": 37.631,
+      "file": "sprite_03.mp3"
+    },
+    "front": {
+      "start": 37.671,
+      "end": 39.144,
+      "file": "sprite_03.mp3"
+    },
+    "full": {
+      "start": 39.184,
+      "end": 40.631,
+      "file": "sprite_03.mp3"
+    },
+    "give": {
+      "start": 40.671,
+      "end": 41.986,
+      "file": "sprite_03.mp3"
+    },
+    "gives": {
+      "start": 42.026,
+      "end": 43.434,
+      "file": "sprite_03.mp3"
+    },
+    "go": {
+      "start": 43.474,
+      "end": 44.815,
+      "file": "sprite_03.mp3"
+    },
+    "goes": {
+      "start": 44.855,
+      "end": 46.236,
+      "file": "sprite_03.mp3"
+    },
+    "going": {
+      "start": 46.276,
+      "end": 47.697,
+      "file": "sprite_03.mp3"
+    },
+    "good": {
+      "start": 47.737,
+      "end": 49.078,
+      "file": "sprite_03.mp3"
+    },
+    "great": {
+      "start": 49.118,
+      "end": 50.578,
+      "file": "sprite_03.mp3"
+    },
+    "green": {
+      "start": 50.618,
+      "end": 52.026,
+      "file": "sprite_03.mp3"
+    },
+    "grey": {
+      "start": 52.066,
+      "end": 53.447,
+      "file": "sprite_03.mp3"
+    },
+    "grin": {
+      "start": 53.487,
+      "end": 54.881,
+      "file": "sprite_03.mp3"
+    },
+    "had": {
+      "start": 54.921,
+      "end": 56.249,
+      "file": "sprite_03.mp3"
+    },
+    "hall": {
+      "start": 56.289,
+      "end": 57.644,
+      "file": "sprite_03.mp3"
+    },
+    "hand": {
+      "start": 57.684,
+      "end": 59.039,
+      "file": "sprite_03.mp3"
+    },
+    "handle": {
+      "start": 59.079,
+      "end": 60.578,
+      "file": "sprite_03.mp3"
+    },
+    "has": {
+      "start": 60.618,
+      "end": 62.052,
+      "file": "sprite_03.mp3"
+    },
+    "have": {
+      "start": 62.092,
+      "end": 63.421,
+      "file": "sprite_03.mp3"
+    },
+    "he": {
+      "start": 63.461,
+      "end": 64.776,
+      "file": "sprite_03.mp3"
+    },
+    "hear": {
+      "start": 64.816,
+      "end": 66.157,
+      "file": "sprite_03.mp3"
+    },
+    "heavy": {
+      "start": 66.197,
+      "end": 67.618,
+      "file": "sprite_03.mp3"
+    },
+    "hello": {
+      "start": 67.658,
+      "end": 69.144,
+      "file": "sprite_03.mp3"
+    },
+    "help": {
+      "start": 69.184,
+      "end": 70.552,
+      "file": "sprite_03.mp3"
+    },
+    "her": {
+      "start": 70.592,
+      "end": 71.881,
+      "file": "sprite_03.mp3"
+    },
+    "here": {
+      "start": 71.921,
+      "end": 73.263,
+      "file": "sprite_03.mp3"
+    },
+    "hey": {
+      "start": 73.303,
+      "end": 74.671,
+      "file": "sprite_03.mp3"
+    },
+    "hid": {
+      "start": 0.1,
+      "end": 1.342,
+      "file": "sprite_04.mp3"
+    },
+    "hide": {
+      "start": 1.382,
+      "end": 2.749,
+      "file": "sprite_04.mp3"
+    },
+    "his": {
+      "start": 2.789,
+      "end": 4.184,
+      "file": "sprite_04.mp3"
+    },
+    "home": {
+      "start": 4.224,
+      "end": 5.592,
+      "file": "sprite_04.mp3"
+    },
+    "hope": {
+      "start": 5.632,
+      "end": 6.973,
+      "file": "sprite_04.mp3"
+    },
+    "hot": {
+      "start": 7.013,
+      "end": 8.394,
+      "file": "sprite_04.mp3"
+    },
+    "how": {
+      "start": 8.434,
+      "end": 9.736,
+      "file": "sprite_04.mp3"
+    },
+    "how's": {
+      "start": 9.776,
+      "end": 11.144,
+      "file": "sprite_04.mp3"
+    },
+    "hurries": {
+      "start": 11.184,
+      "end": 12.71,
+      "file": "sprite_04.mp3"
+    },
+    "hurry": {
+      "start": 12.75,
+      "end": 14.171,
+      "file": "sprite_04.mp3"
+    },
+    "i": {
+      "start": 14.211,
+      "end": 15.605,
+      "file": "sprite_04.mp3"
+    },
+    "i'm": {
+      "start": 15.645,
+      "end": 16.894,
+      "file": "sprite_04.mp3"
+    },
+    "if": {
+      "start": 16.934,
+      "end": 18.184,
+      "file": "sprite_04.mp3"
+    },
+    "in": {
+      "start": 18.224,
+      "end": 19.473,
+      "file": "sprite_04.mp3"
+    },
+    "ink": {
+      "start": 19.513,
+      "end": 20.842,
+      "file": "sprite_04.mp3"
+    },
+    "inside": {
+      "start": 20.882,
+      "end": 22.46,
+      "file": "sprite_04.mp3"
+    },
+    "instruction": {
+      "start": 22.5,
+      "end": 24.289,
+      "file": "sprite_04.mp3"
+    },
+    "instructions": {
+      "start": 24.329,
+      "end": 26.236,
+      "file": "sprite_04.mp3"
+    },
+    "into": {
+      "start": 26.276,
+      "end": 27.749,
+      "file": "sprite_04.mp3"
+    },
+    "is": {
+      "start": 27.789,
+      "end": 29.092,
+      "file": "sprite_04.mp3"
+    },
+    "it": {
+      "start": 29.132,
+      "end": 30.342,
+      "file": "sprite_04.mp3"
+    },
+    "it's": {
+      "start": 30.382,
+      "end": 31.684,
+      "file": "sprite_04.mp3"
+    },
+    "joke": {
+      "start": 31.724,
+      "end": 33.131,
+      "file": "sprite_04.mp3"
+    },
+    "just": {
+      "start": 33.171,
+      "end": 34.513,
+      "file": "sprite_04.mp3"
+    },
+    "keep": {
+      "start": 34.553,
+      "end": 35.868,
+      "file": "sprite_04.mp3"
+    },
+    "key": {
+      "start": 35.908,
+      "end": 37.263,
+      "file": "sprite_04.mp3"
+    },
+    "know": {
+      "start": 37.303,
+      "end": 38.697,
+      "file": "sprite_04.mp3"
+    },
+    "last": {
+      "start": 38.737,
+      "end": 40.197,
+      "file": "sprite_04.mp3"
+    },
+    "later": {
+      "start": 40.237,
+      "end": 41.657,
+      "file": "sprite_04.mp3"
+    },
+    "leather": {
+      "start": 41.697,
+      "end": 43.144,
+      "file": "sprite_04.mp3"
+    },
+    "leave": {
+      "start": 43.184,
+      "end": 44.565,
+      "file": "sprite_04.mp3"
+    },
+    "left": {
+      "start": 44.605,
+      "end": 46.013,
+      "file": "sprite_04.mp3"
+    },
+    "let": {
+      "start": 46.053,
+      "end": 47.486,
+      "file": "sprite_04.mp3"
+    },
+    "librarian": {
+      "start": 47.526,
+      "end": 49.249,
+      "file": "sprite_04.mp3"
+    },
+    "library": {
+      "start": 49.289,
+      "end": 50.907,
+      "file": "sprite_04.mp3"
+    },
+    "lift": {
+      "start": 50.947,
+      "end": 52.328,
+      "file": "sprite_04.mp3"
+    },
+    "light": {
+      "start": 52.368,
+      "end": 53.828,
+      "file": "sprite_04.mp3"
+    },
+    "like": {
+      "start": 53.868,
+      "end": 55.315,
+      "file": "sprite_04.mp3"
+    },
+    "line": {
+      "start": 55.355,
+      "end": 56.776,
+      "file": "sprite_04.mp3"
+    },
+    "listen": {
+      "start": 56.816,
+      "end": 58.342,
+      "file": "sprite_04.mp3"
+    },
+    "little": {
+      "start": 58.382,
+      "end": 59.802,
+      "file": "sprite_04.mp3"
+    },
+    "lock": {
+      "start": 59.842,
+      "end": 61.276,
+      "file": "sprite_04.mp3"
+    },
+    "locked": {
+      "start": 61.316,
+      "end": 62.763,
+      "file": "sprite_04.mp3"
+    },
+    "locker": {
+      "start": 62.803,
+      "end": 64.289,
+      "file": "sprite_04.mp3"
+    },
+    "lockers": {
+      "start": 64.329,
+      "end": 65.934,
+      "file": "sprite_04.mp3"
+    },
+    "long": {
+      "start": 65.974,
+      "end": 67.421,
+      "file": "sprite_04.mp3"
+    },
+    "look": {
+      "start": 67.461,
+      "end": 68.842,
+      "file": "sprite_04.mp3"
+    },
+    "looking": {
+      "start": 68.882,
+      "end": 70.394,
+      "file": "sprite_04.mp3"
+    },
+    "looks": {
+      "start": 70.434,
+      "end": 71.894,
+      "file": "sprite_04.mp3"
+    },
+    "loud": {
+      "start": 71.934,
+      "end": 73.395,
+      "file": "sprite_04.mp3"
+    },
+    "lunch": {
+      "start": 0.1,
+      "end": 1.486,
+      "file": "sprite_05.mp3"
+    },
+    "man": {
+      "start": 1.526,
+      "end": 2.907,
+      "file": "sprite_05.mp3"
+    },
+    "many": {
+      "start": 2.947,
+      "end": 4.368,
+      "file": "sprite_05.mp3"
+    },
+    "may": {
+      "start": 4.408,
+      "end": 5.723,
+      "file": "sprite_05.mp3"
+    },
+    "maya": {
+      "start": 5.763,
+      "end": 7.197,
+      "file": "sprite_05.mp3"
+    },
+    "maya's": {
+      "start": 7.237,
+      "end": 8.789,
+      "file": "sprite_05.mp3"
+    },
+    "maybe": {
+      "start": 8.829,
+      "end": 10.263,
+      "file": "sprite_05.mp3"
+    },
+    "me": {
+      "start": 10.303,
+      "end": 11.578,
+      "file": "sprite_05.mp3"
+    },
+    "mean": {
+      "start": 11.618,
+      "end": 12.96,
+      "file": "sprite_05.mp3"
+    },
+    "means": {
+      "start": 13.0,
+      "end": 14.526,
+      "file": "sprite_05.mp3"
+    },
+    "meet": {
+      "start": 14.566,
+      "end": 15.96,
+      "file": "sprite_05.mp3"
+    },
+    "message": {
+      "start": 16.0,
+      "end": 17.618,
+      "file": "sprite_05.mp3"
+    },
+    "metal": {
+      "start": 17.658,
+      "end": 19.078,
+      "file": "sprite_05.mp3"
+    },
+    "middle": {
+      "start": 19.118,
+      "end": 20.513,
+      "file": "sprite_05.mp3"
+    },
+    "minute": {
+      "start": 20.553,
+      "end": 21.986,
+      "file": "sprite_05.mp3"
+    },
+    "minutes": {
+      "start": 22.026,
+      "end": 23.578,
+      "file": "sprite_05.mp3"
+    },
+    "moment": {
+      "start": 23.618,
+      "end": 25.131,
+      "file": "sprite_05.mp3"
+    },
+    "more": {
+      "start": 25.171,
+      "end": 26.592,
+      "file": "sprite_05.mp3"
+    },
+    "morning": {
+      "start": 26.632,
+      "end": 28.118,
+      "file": "sprite_05.mp3"
+    },
+    "mostly": {
+      "start": 28.158,
+      "end": 29.776,
+      "file": "sprite_05.mp3"
+    },
+    "my": {
+      "start": 29.816,
+      "end": 31.118,
+      "file": "sprite_05.mp3"
+    },
+    "mystery": {
+      "start": 31.158,
+      "end": 32.697,
+      "file": "sprite_05.mp3"
+    },
+    "name": {
+      "start": 32.737,
+      "end": 34.092,
+      "file": "sprite_05.mp3"
+    },
+    "near": {
+      "start": 34.132,
+      "end": 35.513,
+      "file": "sprite_05.mp3"
+    },
+    "neat": {
+      "start": 35.553,
+      "end": 36.947,
+      "file": "sprite_05.mp3"
+    },
+    "new": {
+      "start": 36.987,
+      "end": 38.381,
+      "file": "sprite_05.mp3"
+    },
+    "next": {
+      "start": 38.421,
+      "end": 39.934,
+      "file": "sprite_05.mp3"
+    },
+    "no": {
+      "start": 39.974,
+      "end": 41.368,
+      "file": "sprite_05.mp3"
+    },
+    "nobody": {
+      "start": 41.408,
+      "end": 42.96,
+      "file": "sprite_05.mp3"
+    },
+    "not": {
+      "start": 43.0,
+      "end": 44.407,
+      "file": "sprite_05.mp3"
+    },
+    "note": {
+      "start": 44.447,
+      "end": 45.802,
+      "file": "sprite_05.mp3"
+    },
+    "notebook": {
+      "start": 45.842,
+      "end": 47.407,
+      "file": "sprite_05.mp3"
+    },
+    "notice": {
+      "start": 47.447,
+      "end": 49.013,
+      "file": "sprite_05.mp3"
+    },
+    "noticed": {
+      "start": 49.053,
+      "end": 50.618,
+      "file": "sprite_05.mp3"
+    },
+    "now": {
+      "start": 50.658,
+      "end": 52.026,
+      "file": "sprite_05.mp3"
+    },
+    "number": {
+      "start": 52.066,
+      "end": 53.513,
+      "file": "sprite_05.mp3"
+    },
+    "o'clock": {
+      "start": 53.553,
+      "end": 55.131,
+      "file": "sprite_05.mp3"
+    },
+    "oclock": {
+      "start": 55.171,
+      "end": 56.749,
+      "file": "sprite_05.mp3"
+    },
+    "october": {
+      "start": 56.789,
+      "end": 58.394,
+      "file": "sprite_05.mp3"
+    },
+    "of": {
+      "start": 58.434,
+      "end": 59.644,
+      "file": "sprite_05.mp3"
+    },
+    "okay": {
+      "start": 59.684,
+      "end": 61.131,
+      "file": "sprite_05.mp3"
+    },
+    "old": {
+      "start": 61.171,
+      "end": 62.499,
+      "file": "sprite_05.mp3"
+    },
+    "older": {
+      "start": 62.539,
+      "end": 63.973,
+      "file": "sprite_05.mp3"
+    },
+    "on": {
+      "start": 64.013,
+      "end": 65.328,
+      "file": "sprite_05.mp3"
+    },
+    "one": {
+      "start": 65.368,
+      "end": 66.723,
+      "file": "sprite_05.mp3"
+    },
+    "only": {
+      "start": 66.763,
+      "end": 68.21,
+      "file": "sprite_05.mp3"
+    },
+    "open": {
+      "start": 68.25,
+      "end": 69.657,
+      "file": "sprite_05.mp3"
+    },
+    "opens": {
+      "start": 69.697,
+      "end": 71.276,
+      "file": "sprite_05.mp3"
+    },
+    "our": {
+      "start": 71.316,
+      "end": 72.618,
+      "file": "sprite_05.mp3"
+    },
+    "out": {
+      "start": 72.658,
+      "end": 73.987,
+      "file": "sprite_05.mp3"
+    },
+    "outside": {
+      "start": 0.1,
+      "end": 1.618,
+      "file": "sprite_06.mp3"
+    },
+    "over": {
+      "start": 1.658,
+      "end": 3.052,
+      "file": "sprite_06.mp3"
+    },
+    "own": {
+      "start": 3.092,
+      "end": 4.434,
+      "file": "sprite_06.mp3"
+    },
+    "owner": {
+      "start": 4.474,
+      "end": 5.842,
+      "file": "sprite_06.mp3"
+    },
+    "page": {
+      "start": 5.882,
+      "end": 7.381,
+      "file": "sprite_06.mp3"
+    },
+    "paper": {
+      "start": 7.421,
+      "end": 8.894,
+      "file": "sprite_06.mp3"
+    },
+    "past": {
+      "start": 8.934,
+      "end": 10.394,
+      "file": "sprite_06.mp3"
+    },
+    "phone": {
+      "start": 10.434,
+      "end": 11.842,
+      "file": "sprite_06.mp3"
+    },
+    "place": {
+      "start": 11.882,
+      "end": 13.328,
+      "file": "sprite_06.mp3"
+    },
+    "places": {
+      "start": 13.368,
+      "end": 15.013,
+      "file": "sprite_06.mp3"
+    },
+    "please": {
+      "start": 15.053,
+      "end": 16.499,
+      "file": "sprite_06.mp3"
+    },
+    "plenty": {
+      "start": 16.539,
+      "end": 18.052,
+      "file": "sprite_06.mp3"
+    },
+    "pocket": {
+      "start": 18.092,
+      "end": 19.605,
+      "file": "sprite_06.mp3"
+    },
+    "point": {
+      "start": 19.645,
+      "end": 21.065,
+      "file": "sprite_06.mp3"
+    },
+    "points": {
+      "start": 21.105,
+      "end": 22.644,
+      "file": "sprite_06.mp3"
+    },
+    "politely": {
+      "start": 22.684,
+      "end": 24.315,
+      "file": "sprite_06.mp3"
+    },
+    "press": {
+      "start": 24.355,
+      "end": 25.828,
+      "file": "sprite_06.mp3"
+    },
+    "problem": {
+      "start": 25.868,
+      "end": 27.368,
+      "file": "sprite_06.mp3"
+    },
+    "pull": {
+      "start": 27.408,
+      "end": 28.789,
+      "file": "sprite_06.mp3"
+    },
+    "pulls": {
+      "start": 28.829,
+      "end": 30.276,
+      "file": "sprite_06.mp3"
+    },
+    "put": {
+      "start": 30.316,
+      "end": 31.697,
+      "file": "sprite_06.mp3"
+    },
+    "puts": {
+      "start": 31.737,
+      "end": 33.144,
+      "file": "sprite_06.mp3"
+    },
+    "quickly": {
+      "start": 33.184,
+      "end": 34.723,
+      "file": "sprite_06.mp3"
+    },
+    "quiet": {
+      "start": 34.763,
+      "end": 36.276,
+      "file": "sprite_06.mp3"
+    },
+    "rain": {
+      "start": 36.316,
+      "end": 37.684,
+      "file": "sprite_06.mp3"
+    },
+    "rainy": {
+      "start": 37.724,
+      "end": 39.131,
+      "file": "sprite_06.mp3"
+    },
+    "read": {
+      "start": 39.171,
+      "end": 40.513,
+      "file": "sprite_06.mp3"
+    },
+    "reading": {
+      "start": 40.553,
+      "end": 41.999,
+      "file": "sprite_06.mp3"
+    },
+    "reads": {
+      "start": 42.039,
+      "end": 43.539,
+      "file": "sprite_06.mp3"
+    },
+    "really": {
+      "start": 43.579,
+      "end": 45.065,
+      "file": "sprite_06.mp3"
+    },
+    "remember": {
+      "start": 45.105,
+      "end": 46.684,
+      "file": "sprite_06.mp3"
+    },
+    "replies": {
+      "start": 46.724,
+      "end": 48.447,
+      "file": "sprite_06.mp3"
+    },
+    "reply": {
+      "start": 48.487,
+      "end": 50.078,
+      "file": "sprite_06.mp3"
+    },
+    "right": {
+      "start": 50.118,
+      "end": 51.565,
+      "file": "sprite_06.mp3"
+    },
+    "ring": {
+      "start": 51.605,
+      "end": 52.947,
+      "file": "sprite_06.mp3"
+    },
+    "ringing": {
+      "start": 52.987,
+      "end": 54.394,
+      "file": "sprite_06.mp3"
+    },
+    "rings": {
+      "start": 54.434,
+      "end": 55.973,
+      "file": "sprite_06.mp3"
+    },
+    "room": {
+      "start": 56.013,
+      "end": 57.381,
+      "file": "sprite_06.mp3"
+    },
+    "row": {
+      "start": 57.421,
+      "end": 58.802,
+      "file": "sprite_06.mp3"
+    },
+    "safe": {
+      "start": 58.842,
+      "end": 60.315,
+      "file": "sprite_06.mp3"
+    },
+    "sandwich": {
+      "start": 60.355,
+      "end": 62.065,
+      "file": "sprite_06.mp3"
+    },
+    "say": {
+      "start": 62.105,
+      "end": 63.513,
+      "file": "sprite_06.mp3"
+    },
+    "says": {
+      "start": 63.553,
+      "end": 65.065,
+      "file": "sprite_06.mp3"
+    },
+    "screen": {
+      "start": 65.105,
+      "end": 66.592,
+      "file": "sprite_06.mp3"
+    },
+    "second": {
+      "start": 66.632,
+      "end": 68.184,
+      "file": "sprite_06.mp3"
+    },
+    "see": {
+      "start": 68.224,
+      "end": 69.605,
+      "file": "sprite_06.mp3"
+    },
+    "she": {
+      "start": 69.645,
+      "end": 71.039,
+      "file": "sprite_06.mp3"
+    },
+    "shelf": {
+      "start": 71.079,
+      "end": 72.539,
+      "file": "sprite_06.mp3"
+    },
+    "shop": {
+      "start": 72.579,
+      "end": 73.934,
+      "file": "sprite_06.mp3"
+    },
+    "shops": {
+      "start": 73.974,
+      "end": 75.487,
+      "file": "sprite_06.mp3"
+    },
+    "should": {
+      "start": 0.1,
+      "end": 1.46,
+      "file": "sprite_07.mp3"
+    },
+    "show": {
+      "start": 1.5,
+      "end": 2.934,
+      "file": "sprite_07.mp3"
+    },
+    "silver": {
+      "start": 2.974,
+      "end": 4.526,
+      "file": "sprite_07.mp3"
+    },
+    "single": {
+      "start": 4.566,
+      "end": 6.131,
+      "file": "sprite_07.mp3"
+    },
+    "sit": {
+      "start": 6.171,
+      "end": 7.631,
+      "file": "sprite_07.mp3"
+    },
+    "sits": {
+      "start": 7.671,
+      "end": 9.197,
+      "file": "sprite_07.mp3"
+    },
+    "six": {
+      "start": 9.237,
+      "end": 10.763,
+      "file": "sprite_07.mp3"
+    },
+    "slightly": {
+      "start": 10.803,
+      "end": 12.46,
+      "file": "sprite_07.mp3"
+    },
+    "slowly": {
+      "start": 12.5,
+      "end": 14.144,
+      "file": "sprite_07.mp3"
+    },
+    "small": {
+      "start": 14.184,
+      "end": 15.684,
+      "file": "sprite_07.mp3"
+    },
+    "smell": {
+      "start": 15.724,
+      "end": 17.171,
+      "file": "sprite_07.mp3"
+    },
+    "smells": {
+      "start": 17.211,
+      "end": 18.802,
+      "file": "sprite_07.mp3"
+    },
+    "smile": {
+      "start": 18.842,
+      "end": 20.342,
+      "file": "sprite_07.mp3"
+    },
+    "smiles": {
+      "start": 20.382,
+      "end": 22.026,
+      "file": "sprite_07.mp3"
+    },
+    "so": {
+      "start": 22.066,
+      "end": 23.539,
+      "file": "sprite_07.mp3"
+    },
+    "softly": {
+      "start": 23.579,
+      "end": 25.223,
+      "file": "sprite_07.mp3"
+    },
+    "some": {
+      "start": 25.263,
+      "end": 26.671,
+      "file": "sprite_07.mp3"
+    },
+    "someone": {
+      "start": 26.711,
+      "end": 28.236,
+      "file": "sprite_07.mp3"
+    },
+    "something": {
+      "start": 28.276,
+      "end": 29.842,
+      "file": "sprite_07.mp3"
+    },
+    "sound": {
+      "start": 29.882,
+      "end": 31.328,
+      "file": "sprite_07.mp3"
+    },
+    "stair": {
+      "start": 31.368,
+      "end": 32.907,
+      "file": "sprite_07.mp3"
+    },
+    "stairs": {
+      "start": 32.947,
+      "end": 34.592,
+      "file": "sprite_07.mp3"
+    },
+    "stand": {
+      "start": 34.632,
+      "end": 36.157,
+      "file": "sprite_07.mp3"
+    },
+    "stands": {
+      "start": 36.197,
+      "end": 37.828,
+      "file": "sprite_07.mp3"
+    },
+    "stare": {
+      "start": 37.868,
+      "end": 39.407,
+      "file": "sprite_07.mp3"
+    },
+    "stares": {
+      "start": 39.447,
+      "end": 41.092,
+      "file": "sprite_07.mp3"
+    },
+    "start": {
+      "start": 41.132,
+      "end": 42.657,
+      "file": "sprite_07.mp3"
+    },
+    "starting": {
+      "start": 42.697,
+      "end": 44.289,
+      "file": "sprite_07.mp3"
+    },
+    "stay": {
+      "start": 44.329,
+      "end": 45.815,
+      "file": "sprite_07.mp3"
+    },
+    "still": {
+      "start": 45.855,
+      "end": 47.328,
+      "file": "sprite_07.mp3"
+    },
+    "stop": {
+      "start": 47.368,
+      "end": 48.828,
+      "file": "sprite_07.mp3"
+    },
+    "stopped": {
+      "start": 48.868,
+      "end": 50.394,
+      "file": "sprite_07.mp3"
+    },
+    "straight": {
+      "start": 50.434,
+      "end": 51.973,
+      "file": "sprite_07.mp3"
+    },
+    "strange": {
+      "start": 52.013,
+      "end": 53.644,
+      "file": "sprite_07.mp3"
+    },
+    "street": {
+      "start": 53.684,
+      "end": 55.197,
+      "file": "sprite_07.mp3"
+    },
+    "suddenly": {
+      "start": 55.237,
+      "end": 56.881,
+      "file": "sprite_07.mp3"
+    },
+    "sure": {
+      "start": 56.921,
+      "end": 58.381,
+      "file": "sprite_07.mp3"
+    },
+    "surprise": {
+      "start": 58.421,
+      "end": 60.197,
+      "file": "sprite_07.mp3"
+    },
+    "swing": {
+      "start": 60.237,
+      "end": 61.684,
+      "file": "sprite_07.mp3"
+    },
+    "swings": {
+      "start": 61.724,
+      "end": 63.355,
+      "file": "sprite_07.mp3"
+    },
+    "table": {
+      "start": 63.395,
+      "end": 64.842,
+      "file": "sprite_07.mp3"
+    },
+    "tables": {
+      "start": 64.882,
+      "end": 66.46,
+      "file": "sprite_07.mp3"
+    },
+    "take": {
+      "start": 66.5,
+      "end": 67.894,
+      "file": "sprite_07.mp3"
+    },
+    "takes": {
+      "start": 67.934,
+      "end": 69.381,
+      "file": "sprite_07.mp3"
+    },
+    "tea": {
+      "start": 69.421,
+      "end": 70.763,
+      "file": "sprite_07.mp3"
+    },
+    "tell": {
+      "start": 70.803,
+      "end": 72.184,
+      "file": "sprite_07.mp3"
+    },
+    "ten": {
+      "start": 72.224,
+      "end": 73.578,
+      "file": "sprite_07.mp3"
+    },
+    "thank": {
+      "start": 73.618,
+      "end": 75.026,
+      "file": "sprite_07.mp3"
+    },
+    "thanks": {
+      "start": 75.066,
+      "end": 76.565,
+      "file": "sprite_07.mp3"
+    },
+    "that": {
+      "start": 76.605,
+      "end": 78.066,
+      "file": "sprite_07.mp3"
+    },
+    "the": {
+      "start": 0.1,
+      "end": 1.263,
+      "file": "sprite_08.mp3"
+    },
+    "then": {
+      "start": 1.303,
+      "end": 2.671,
+      "file": "sprite_08.mp3"
+    },
+    "there": {
+      "start": 2.711,
+      "end": 4.078,
+      "file": "sprite_08.mp3"
+    },
+    "they": {
+      "start": 4.118,
+      "end": 5.447,
+      "file": "sprite_08.mp3"
+    },
+    "third": {
+      "start": 5.487,
+      "end": 6.789,
+      "file": "sprite_08.mp3"
+    },
+    "thirty": {
+      "start": 6.829,
+      "end": 8.223,
+      "file": "sprite_08.mp3"
+    },
+    "this": {
+      "start": 8.263,
+      "end": 9.644,
+      "file": "sprite_08.mp3"
+    },
+    "tie": {
+      "start": 9.684,
+      "end": 11.065,
+      "file": "sprite_08.mp3"
+    },
+    "tied": {
+      "start": 11.105,
+      "end": 12.526,
+      "file": "sprite_08.mp3"
+    },
+    "time": {
+      "start": 12.566,
+      "end": 13.96,
+      "file": "sprite_08.mp3"
+    },
+    "to": {
+      "start": 14.0,
+      "end": 15.197,
+      "file": "sprite_08.mp3"
+    },
+    "today": {
+      "start": 15.237,
+      "end": 16.671,
+      "file": "sprite_08.mp3"
+    },
+    "today's": {
+      "start": 16.711,
+      "end": 18.263,
+      "file": "sprite_08.mp3"
+    },
+    "tomorrow": {
+      "start": 18.303,
+      "end": 19.921,
+      "file": "sprite_08.mp3"
+    },
+    "touch": {
+      "start": 19.961,
+      "end": 21.434,
+      "file": "sprite_08.mp3"
+    },
+    "touched": {
+      "start": 21.474,
+      "end": 22.973,
+      "file": "sprite_08.mp3"
+    },
+    "toward": {
+      "start": 23.013,
+      "end": 24.394,
+      "file": "sprite_08.mp3"
+    },
+    "trouble": {
+      "start": 24.434,
+      "end": 25.881,
+      "file": "sprite_08.mp3"
+    },
+    "try": {
+      "start": 25.921,
+      "end": 27.315,
+      "file": "sprite_08.mp3"
+    },
+    "trying": {
+      "start": 27.355,
+      "end": 28.815,
+      "file": "sprite_08.mp3"
+    },
+    "tuesday": {
+      "start": 28.855,
+      "end": 30.407,
+      "file": "sprite_08.mp3"
+    },
+    "turn": {
+      "start": 30.447,
+      "end": 31.763,
+      "file": "sprite_08.mp3"
+    },
+    "turns": {
+      "start": 31.803,
+      "end": 33.302,
+      "file": "sprite_08.mp3"
+    },
+    "twenty": {
+      "start": 33.342,
+      "end": 34.815,
+      "file": "sprite_08.mp3"
+    },
+    "umbrella": {
+      "start": 34.855,
+      "end": 36.407,
+      "file": "sprite_08.mp3"
+    },
+    "unlock": {
+      "start": 36.447,
+      "end": 37.96,
+      "file": "sprite_08.mp3"
+    },
+    "unlocks": {
+      "start": 38.0,
+      "end": 39.618,
+      "file": "sprite_08.mp3"
+    },
+    "until": {
+      "start": 39.658,
+      "end": 41.236,
+      "file": "sprite_08.mp3"
+    },
+    "up": {
+      "start": 41.276,
+      "end": 42.486,
+      "file": "sprite_08.mp3"
+    },
+    "us": {
+      "start": 42.526,
+      "end": 43.789,
+      "file": "sprite_08.mp3"
+    },
+    "use": {
+      "start": 43.829,
+      "end": 45.236,
+      "file": "sprite_08.mp3"
+    },
+    "used": {
+      "start": 45.276,
+      "end": 46.657,
+      "file": "sprite_08.mp3"
+    },
+    "very": {
+      "start": 46.697,
+      "end": 48.118,
+      "file": "sprite_08.mp3"
+    },
+    "voice": {
+      "start": 48.158,
+      "end": 49.644,
+      "file": "sprite_08.mp3"
+    },
+    "wait": {
+      "start": 49.684,
+      "end": 51.105,
+      "file": "sprite_08.mp3"
+    },
+    "walk": {
+      "start": 51.145,
+      "end": 52.592,
+      "file": "sprite_08.mp3"
+    },
+    "walks": {
+      "start": 52.632,
+      "end": 54.144,
+      "file": "sprite_08.mp3"
+    },
+    "wall": {
+      "start": 54.184,
+      "end": 55.578,
+      "file": "sprite_08.mp3"
+    },
+    "want": {
+      "start": 55.618,
+      "end": 57.013,
+      "file": "sprite_08.mp3"
+    },
+    "wanted": {
+      "start": 57.053,
+      "end": 58.526,
+      "file": "sprite_08.mp3"
+    },
+    "warm": {
+      "start": 58.566,
+      "end": 59.947,
+      "file": "sprite_08.mp3"
+    },
+    "watch": {
+      "start": 59.987,
+      "end": 61.447,
+      "file": "sprite_08.mp3"
+    },
+    "wave": {
+      "start": 61.487,
+      "end": 62.868,
+      "file": "sprite_08.mp3"
+    },
+    "waves": {
+      "start": 62.908,
+      "end": 64.381,
+      "file": "sprite_08.mp3"
+    },
+    "we": {
+      "start": 64.421,
+      "end": 65.71,
+      "file": "sprite_08.mp3"
+    },
+    "we'll": {
+      "start": 65.75,
+      "end": 67.092,
+      "file": "sprite_08.mp3"
+    },
+    "we're": {
+      "start": 67.132,
+      "end": 68.499,
+      "file": "sprite_08.mp3"
+    },
+    "wear": {
+      "start": 68.539,
+      "end": 69.921,
+      "file": "sprite_08.mp3"
+    },
+    "wearing": {
+      "start": 69.961,
+      "end": 71.407,
+      "file": "sprite_08.mp3"
+    },
+    "wet": {
+      "start": 71.447,
+      "end": 72.895,
+      "file": "sprite_08.mp3"
+    },
+    "what": {
+      "start": 0.1,
+      "end": 1.447,
+      "file": "sprite_09.mp3"
+    },
+    "where": {
+      "start": 1.487,
+      "end": 2.868,
+      "file": "sprite_09.mp3"
+    },
+    "whisper": {
+      "start": 2.908,
+      "end": 4.447,
+      "file": "sprite_09.mp3"
+    },
+    "whispers": {
+      "start": 4.487,
+      "end": 6.144,
+      "file": "sprite_09.mp3"
+    },
+    "whole": {
+      "start": 6.184,
+      "end": 7.578,
+      "file": "sprite_09.mp3"
+    },
+    "why": {
+      "start": 7.618,
+      "end": 8.96,
+      "file": "sprite_09.mp3"
+    },
+    "wide": {
+      "start": 9.0,
+      "end": 10.421,
+      "file": "sprite_09.mp3"
+    },
+    "will": {
+      "start": 10.461,
+      "end": 11.802,
+      "file": "sprite_09.mp3"
+    },
+    "window": {
+      "start": 11.842,
+      "end": 13.342,
+      "file": "sprite_09.mp3"
+    },
+    "with": {
+      "start": 13.382,
+      "end": 14.684,
+      "file": "sprite_09.mp3"
+    },
+    "woman": {
+      "start": 14.724,
+      "end": 16.171,
+      "file": "sprite_09.mp3"
+    },
+    "woman's": {
+      "start": 16.211,
+      "end": 17.815,
+      "file": "sprite_09.mp3"
+    },
+    "wooden": {
+      "start": 17.855,
+      "end": 19.236,
+      "file": "sprite_09.mp3"
+    },
+    "work": {
+      "start": 19.276,
+      "end": 20.684,
+      "file": "sprite_09.mp3"
+    },
+    "works": {
+      "start": 20.724,
+      "end": 22.197,
+      "file": "sprite_09.mp3"
+    },
+    "worry": {
+      "start": 22.237,
+      "end": 23.671,
+      "file": "sprite_09.mp3"
+    },
+    "would": {
+      "start": 23.711,
+      "end": 25.052,
+      "file": "sprite_09.mp3"
+    },
+    "write": {
+      "start": 25.092,
+      "end": 26.539,
+      "file": "sprite_09.mp3"
+    },
+    "wrote": {
+      "start": 26.579,
+      "end": 27.947,
+      "file": "sprite_09.mp3"
+    },
+    "year": {
+      "start": 27.987,
+      "end": 29.407,
+      "file": "sprite_09.mp3"
+    },
+    "years": {
+      "start": 29.447,
+      "end": 30.934,
+      "file": "sprite_09.mp3"
+    },
+    "yellow": {
+      "start": 30.974,
+      "end": 32.473,
+      "file": "sprite_09.mp3"
+    },
+    "yes": {
+      "start": 32.513,
+      "end": 34.013,
+      "file": "sprite_09.mp3"
+    },
+    "you": {
+      "start": 34.053,
+      "end": 35.421,
+      "file": "sprite_09.mp3"
+    },
+    "young": {
+      "start": 35.461,
+      "end": 36.842,
+      "file": "sprite_09.mp3"
+    },
+    "your": {
+      "start": 36.882,
+      "end": 38.289,
+      "file": "sprite_09.mp3"
+    }
+  }
+}

@@ -14,7 +14,13 @@ from app.tts import build_episode_audio
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Rusça bölümler için Aida ses dosyalarını üret."
+        description="Bölümler için ses dosyalarını üret."
+    )
+    parser.add_argument(
+        "--lang",
+        choices=["ru", "en"],
+        default="ru",
+        help="Hedef dil (ru veya en).",
     )
     parser.add_argument(
         "--force",
@@ -25,12 +31,16 @@ def main() -> int:
         "--episode",
         type=str,
         default="",
-        help="Sadece belirtilen bölüm ID'sini üret (ör: ep001).",
+        help="Sadece belirtilen bölüm ID'sini üret (ör: ep001 veya en001).",
     )
     args = parser.parse_args()
 
-    episodes_dir = ROOT_DIR / "content" / "episodes"
-    audio_dir = ROOT_DIR / "audio"
+    if args.lang == "en":
+        episodes_dir = ROOT_DIR / "content" / "en" / "episodes"
+        audio_dir = ROOT_DIR / "audio" / "en"
+    else:
+        episodes_dir = ROOT_DIR / "content" / "episodes"
+        audio_dir = ROOT_DIR / "audio"
 
     episode_files = sorted(episodes_dir.glob("*.json"))
     if args.episode:
@@ -43,8 +53,8 @@ def main() -> int:
     for idx, ep_path in enumerate(episode_files):
         if idx > 0:
             time.sleep(2.0)
-        print(f"Ses üretiliyor: {ep_path.stem} ...", flush=True)
-        manifest = build_episode_audio(ep_path, audio_dir, force=args.force)
+        print(f"[{args.lang}] Ses üretiliyor: {ep_path.stem} ...", flush=True)
+        manifest = build_episode_audio(ep_path, audio_dir, force=args.force, lang=args.lang)
         mode = str(manifest.get("mode", "files"))
         if mode == "segments":
             seg_count = len(manifest.get("segments", []))

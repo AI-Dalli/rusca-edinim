@@ -1003,7 +1003,8 @@ textarea:focus {
 .word-popover {
   position: fixed;
   z-index: 60;
-  max-width: 280px;
+  min-width: 225px;
+  max-width: 300px;
   background: var(--surface);
   border: 1px solid var(--accent);
   border-radius: 12px;
@@ -1062,14 +1063,64 @@ textarea:focus {
   font-weight: 600;
 }
 
+.popover-bottom {
+  margin-top: 9px;
+  padding-top: 7px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .popover-foot {
-  margin-top: 5px;
+  margin-top: 0;
   font-size: 0.72rem;
+  color: var(--text-muted);
+  min-height: 1em;
+}
+
+.popover-foot.in-dict {
   color: var(--accent);
+  font-weight: 600;
 }
 
 .popover-foot.known-foot {
   color: var(--text-muted);
+}
+
+.popover-dict-btn {
+  margin-left: auto;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 4px 9px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.popover-dict-btn:hover {
+  background: var(--accent-hover);
+}
+
+.popover-dict-btn.is-in-dict {
+  background: var(--surface-alt);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.popover-dict-btn.is-in-dict:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.lang-switch .seg-btn {
+  padding: 5px 11px;
+  font-size: 0.8rem;
 }
 
 /* Toast */

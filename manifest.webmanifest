@@ -1,7 +1,7 @@
 {
-  "name": "Rusça Edinim · Aida",
-  "short_name": "Rusça Edinim",
-  "description": "Gündelik bilim kurgu hikâyeleri ve Aida seslendirmesiyle anlaşılabilir Rusça edinim uygulaması.",
+  "name": "Dil Edinim · Rusça & İngilizce",
+  "short_name": "Dil Edinim",
+  "description": "Gündelik hikâyeler ve doğal seslendirmeyle anlaşılabilir Rusça (45 dk) ve İngilizce (25 dk) edinim uygulaması.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
